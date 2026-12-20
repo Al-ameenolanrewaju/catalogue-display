@@ -17,7 +17,7 @@ from app.blueprints.admin.forms import (
 from app.services.analytics_service import get_dashboard_metrics
 from app.services.storage import save_image_file
 from app.services.whatsapp import clean_phone_number
-from app.services.pdf_service import generate_enquiry_pdf
+from app.services.pdf_service import generate_enquiry_pdf, generate_payment_invoice_pdf
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -594,6 +594,26 @@ def enquiry_pdf(enquiry_id):
         pdf_buffer,
         as_attachment=True,
         download_name=f"Quotation_{enquiry.reference_code}.pdf",
+        mimetype='application/pdf'
+    )
+
+
+@admin_bp.route('/enquiries/<int:enquiry_id>/invoice')
+@login_required
+def enquiry_invoice(enquiry_id):
+    enquiry = db.get_or_404(Enquiry, enquiry_id)
+    stage = request.args.get('stage', 'deposit').strip().lower()
+    if stage not in {'deposit', 'balance'}:
+        abort(400)
+    try:
+        pdf_buffer = generate_payment_invoice_pdf(enquiry, stage=stage)
+    except ValueError as exc:
+        flash(str(exc), 'warning')
+        return redirect(url_for('admin.enquiry_detail', enquiry_id=enquiry.id))
+    return send_file(
+        pdf_buffer,
+        as_attachment=True,
+        download_name=f"Invoice_{enquiry.reference_code}_{stage}.pdf",
         mimetype='application/pdf'
     )
 
