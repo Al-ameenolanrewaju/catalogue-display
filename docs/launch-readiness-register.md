@@ -101,5 +101,7 @@ Before presenting these as client-ready examples:
 - Draft PR: https://github.com/Al-ameenolanrewaju/catalogue-display/pull/1
 - Latest observed CI run for PR #1: success; Flask test suite reports **13 passed**.
 - PR remains draft, unmerged; master unchanged by this work.
+- Render production service is configured to deploy from `master`; automatic deploy is enabled, and PR previews are disabled. The currently live deploy is still on the existing `master` commit (`2ae5bac24f98fa34d8f584b273860b3310dbf610`).
+- A separate staging service/environment is not currently available in the connected Render workspace. Do not merge until a safe staging path and isolated database are arranged.
 - Render production deployment: not triggered.
 
