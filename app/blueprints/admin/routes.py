@@ -684,9 +684,9 @@ def settings():
     default_faqs = [
         ("How long does it take to deliver my website?", "Delivery time depends on the selected package and confirmed project scope. The delivery clock starts after the commitment deposit and receipt of the required logos, text, product photos, and business details."),
         ("Can I request custom features not shown in the catalogue?", "Absolutely! Our catalogue showcases proven starting points, but every project can be customized with specific payment gateways, wholesale pricing, booking engines, or custom dashboards."),
-        ("Will my website work properly on mobile phones?", "Yes. In Nigeria and globally, over 80% of e-commerce traffic originates from mobile devices. Every website we build is rigorously tested across iPhones, Android devices, tablets, and desktop computers."),
+        ("Will my website work properly on mobile phones?", "Yes. We build responsive layouts and check the agreed pages across common mobile, tablet, and desktop screen sizes before launch."),
         ("Can I update prices and upload new products myself later?", "Content-management access depends on the selected package and agreed scope. A dedicated admin dashboard is available as a separately priced add-on or as part of a custom project; it is not included in every package."),
-        ("How does payment work?", "We typically operate on a milestone structure: 50% commitment deposit to commence work, and the remaining 50% upon final staging review and handover of your live domain.")
+        ("How does payment work?", "We require a 50% deposit before work begins. The remaining 50% is due after you approve the staging version and before production launch and final handover.")
     ]
 
     if form.validate_on_submit():
