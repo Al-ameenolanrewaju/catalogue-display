@@ -24,7 +24,7 @@ A missing website in search results is not proof that the business has no websit
 - **Public channels:** Instagram @daggashautos; X @DaggashAutos.
 - **Website check:** No standalone domain surfaced in the reviewed sources; verify with the business before proposing a new site.
 - **Best pitch:** Vehicle catalogue with filters (make, model, year, price band, condition), detailed vehicle pages, inspection enquiries and WhatsApp CTA. Frequent stock updates may require the ₦50,000 admin-dashboard add-on or a custom inventory workflow.
-- **Sources:** https://www.instagram.com/daggashautos/ ; https://nitter.jaydenha.uk/daggashautos ; public business listing: https://www.google.com/maps/search/?api=1&query=Daggash+Autos+Abuja
+- **Sources:** https://www.instagram.com/daggashautos/ ; https://nitter.jaydenha.uk/daggashautos
 
 ### 2. TeekayWheels — vehicle catalogue
 
@@ -42,7 +42,7 @@ A missing website in search results is not proof that the business has no websit
 - **Public contact:** +234 906 699 8825.
 - **Public email:** royallinkgadgets@gmail.com.
 - **Location:** Emab Plaza, Wuse 2, Abuja, FCT, Nigeria.
-- **Public channels:** WhatsApp business profile https://wa.me/royallinkgadgets ; Instagram https://www.instagram.com/royallinkgadgets/ ; Jiji https://jiji.ng/shop/royallinkgadgets
+- **Public channels:** WhatsApp business profile https://wa.me/royallinkgadgets ; Jiji https://jiji.ng/shop/royallinkgadgets
 - **Website check:** No standalone domain surfaced in the reviewed sources.
 - **Best pitch:** Product catalogue organised by phones, laptops, accessories, gaming and wearables, with specs/condition and WhatsApp enquiry. Frequent product updates may justify the admin-dashboard add-on.
 
@@ -54,7 +54,7 @@ A missing website in search results is not proof that the business has no websit
 - **Public channel:** https://linktr.ee/everythinggadgetabuja
 - **Website check:** No standalone domain surfaced in the reviewed sources; verify before outreach.
 - **Best pitch:** Brand/category catalogue with model specifications, product condition, price-on-request and WhatsApp enquiry. Ask how stock is updated before quoting an admin dashboard.
-- **Sources:** https://linktr.ee/everythinggadgetabuja ; public business listing: https://www.google.com/maps/search/?api=1&query=Everything+Gadget+Nigeria+Limited+Abuja
+- **Sources:** https://linktr.ee/everythinggadgetabuja
 
 ### 5. Ashmad Furniture & Interior — furniture catalogue
 
@@ -73,7 +73,7 @@ A missing website in search results is not proof that the business has no websit
 - **Location:** New Banex Plaza, GBE 9/32, Plot 741 Aminu Kano Crescent, Wuse 2, Abuja, FCT, Nigeria.
 - **Website check:** No standalone domain surfaced in the reviewed business listing; confirm before outreach.
 - **Best pitch:** Fashion catalogue with categories, collection highlights, size/colour details and WhatsApp enquiry. Do not promise checkout or stock management in the base package.
-- **Source:** https://www.finelib.com/listing/Xquisite-Couture-Fashion-Abuja
+- **Source:** Public business listing returned in local business search; no official website URL surfaced.
 
 ## Suggested first outreach order
 
