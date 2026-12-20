@@ -6,6 +6,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 from app.models.settings import SiteSetting
+from xml.sax.saxutils import escape
 
 
 def generate_enquiry_pdf(enquiry) -> io.BytesIO:
@@ -388,10 +389,10 @@ def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
         Paragraph(f"<b>Payment due:</b> {due_text}", body_style),
         Spacer(1, 12),
         Paragraph("<b>BILL TO</b>", heading_style),
-        Paragraph(f"<b>{enquiry.full_name}</b><br/>{enquiry.business_name}<br/>{enquiry.email or 'Email not provided'}<br/>{enquiry.whatsapp_number}", body_style),
+        Paragraph(f"<b>{escape(enquiry.full_name)}</b><br/>{escape(enquiry.business_name)}<br/>{escape(enquiry.email or 'Email not provided')}<br/>{escape(enquiry.whatsapp_number)}", body_style),
         Spacer(1, 10),
         Paragraph("<b>PROJECT</b>", heading_style),
-        Paragraph(f"Enquiry reference: {enquiry.reference_code}<br/>Selected package: {enquiry.package.name if enquiry.package else 'Custom project'}", body_style),
+        Paragraph(f"Enquiry reference: {escape(enquiry.reference_code)}<br/>Selected package: {escape(enquiry.package.name if enquiry.package else 'Custom project')}", body_style),
         Spacer(1, 12),
     ]
 
@@ -402,14 +403,14 @@ def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
     if enquiry.package:
         package_component = max(project_total - addon_total, 0)
         item_rows.append([
-            Paragraph(enquiry.package.name, body_style),
+            Paragraph(escape(enquiry.package.name), body_style),
             Paragraph(f"{currency_symbol}{package_component:,.2f}", right_style),
         ])
     for ea in enquiry.addons:
         addon_name = ea.add_on.name if ea.add_on else "Custom add-on"
         addon_price = float(ea.price_at_enquiry or (ea.add_on.price if ea.add_on else 0) or 0)
         item_rows.append([
-            Paragraph(f"Add-on: {addon_name}", body_style),
+            Paragraph(f"Add-on: {escape(addon_name)}", body_style),
             Paragraph(f"{currency_symbol}{addon_price:,.2f}", right_style),
         ])
     item_rows.append([
@@ -434,10 +435,10 @@ def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
         Paragraph(f"Project total: {currency_symbol}{project_total:,.2f}<br/>Amount due in this request: {currency_symbol}{amount_due:,.2f}", muted_style),
         Paragraph("PAYMENT DETAILS", heading_style),
         Paragraph(
-            f"<b>Bank:</b> {bank_name or 'Confirm with ApexCraft'}<br/>"
-            f"<b>Account name:</b> {account_name}<br/>"
-            f"<b>Account number:</b> {account_number or 'Confirm with ApexCraft'}<br/>"
-            f"<b>Payment narration:</b> {invoice_number}",
+            f"<b>Bank:</b> {escape(bank_name or 'Confirm with ApexCraft')}<br/>"
+            f"<b>Account name:</b> {escape(account_name)}<br/>"
+            f"<b>Account number:</b> {escape(account_number or 'Confirm with ApexCraft')}<br/>"
+            f"<b>Payment narration:</b> {escape(invoice_number)}",
             body_style,
         ),
         Spacer(1, 10),
