@@ -39,7 +39,7 @@
 
 ## 4. Showroom and sample websites
 
-The five planned showcase concepts are clothing, furniture, phones/gadgets, electronics and cars.
+The five actual catalogue repositories are clothing, furniture, phones/gadgets, electronics and cars. See docs/showcase-repository-verification.md. The current seed data contains fictional showroom concepts with third-party ThemeForest preview URLs; these are not the five actual projects and must not be presented as ApexCraft-built live demos.
 
 | Showcase | Repository | Current verification |
 |---|---|---|
@@ -62,7 +62,7 @@ Before presenting these as client-ready examples:
 |---|---|---|
 | About, FAQs and legal routes | Added on PR branch | Staging review and legal review. |
 | Contact page and enquiry form | Updated on PR branch | Verify form delivery, WhatsApp number, email, spam protection and consent text. |
-| Portfolio/showcase | Existing catalogue project | Confirm all five examples load correctly and are labelled as demos. |
+| Portfolio/showcase | Needs correction | Five real repositories are documented in docs/showcase-repository-verification.md, but public deployment URLs are not verified. Existing seeded ThemeForest concepts/testimonial-like records require audit before public launch. |
 | Google Business Profile | Not confirmed | Create/claim only if eligible; verify name, address/service area and contact details. |
 | Instagram | Not confirmed | Create/optimise professional profile and add showroom link. |
 | TikTok | Not confirmed | Create/optimise profile and publish genuine screen-recorded demos. |
@@ -89,7 +89,7 @@ Before presenting these as client-ready examples:
 4. Legal professional reviews Terms, Privacy Policy and Agreement.
 5. Confirm business identity, contact details, tax and invoice particulars.
 6. Verify all five showcase repositories and their deployment configuration; review the four open draft PRs separately.
-7. Deploy to a staging environment, not production, and test the complete customer journey.
+7. Create an isolated staging service and separate staging PostgreSQL database following docs/staging-environment-runbook.md; do not use production credentials or data. Then test the complete customer journey.
 8. Update existing production package/add-on records via Admin only after approved release; never rely on seed data to overwrite existing records.
 9. Confirm backup and rollback plan, environment variables, domain/SSL, email delivery and monitoring.
 10. Obtain explicit release approval before merging to master or triggering production deployment.
@@ -102,6 +102,7 @@ Before presenting these as client-ready examples:
 - Latest observed CI run for PR #1: success; Flask test suite reports **13 passed**.
 - PR remains draft, unmerged; master unchanged by this work.
 - Render production service is configured to deploy from `master`; automatic deploy is enabled, and PR previews are disabled. The currently live deploy is still on the existing `master` commit (`2ae5bac24f98fa34d8f584b273860b3310dbf610`).
-- A separate staging service/environment is not currently available in the connected Render workspace. Do not merge until a safe staging path and isolated database are arranged.
+- A separate staging service/environment is not currently available in the connected Render workspace. Staging setup requirements and safety runbook are documented in docs/staging-environment-runbook.md. Do not merge until a safe staging service and isolated database are provisioned.
+- The existing seed showroom records use third-party ThemeForest preview URLs and fictional concepts; these do not represent the five actual catalogue repositories. See docs/showcase-repository-verification.md.
 - Render production deployment: not triggered.
 
