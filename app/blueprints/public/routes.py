@@ -202,6 +202,17 @@ def enquire():
         package_id = int(package_id_val) if package_id_val and package_id_val.isdigit() else None
 
         additional_requirements = request.form.get('additional_requirements', '').strip()
+        intake_fields = [
+            ("Industry", request.form.get('industry', '').strip()),
+            ("Primary website goal", request.form.get('primary_goal', '').strip()),
+            ("Current domain", request.form.get('current_domain', '').strip()),
+            ("Content readiness", request.form.get('content_readiness', '').strip()),
+            ("Initial catalogue size", request.form.get('catalogue_size', '').strip()),
+            ("Target launch date", request.form.get('target_launch_date', '').strip()),
+            ("Reference website", request.form.get('reference_website', '').strip()),
+        ]
+        structured_brief = "\\n".join(f"{label}: {value}" for label, value in intake_fields if value)
+        additional_requirements = "\\n\\n".join(part for part in (structured_brief, additional_requirements) if part)
         estimated_budget = request.form.get('estimated_budget', '').strip() or None
 
         # Validation
