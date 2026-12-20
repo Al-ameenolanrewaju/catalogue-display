@@ -200,6 +200,34 @@ def test_enquiry_submission_and_whatsapp(client):
     assert package.name in wa_msg
 
 
+def test_admin_can_download_deposit_and_balance_invoices(client, app):
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    with app.app_context():
+        package = Package.query.filter_by(slug='standard').first()
+        enquiry = Enquiry(
+            reference_code='ENQ-INVOICE-001',
+            full_name='Invoice Client',
+            business_name='Invoice Business',
+            whatsapp_number='08011112222',
+            package_id=package.id,
+            calculated_estimate=50000.0,
+            status=EnquiryStatus.NEW
+        )
+        db.session.add(enquiry)
+        db.session.commit()
+        enquiry_id = enquiry.id
+
+    deposit = client.get(f'/admin/enquiries/{enquiry_id}/invoice?stage=deposit')
+    assert deposit.status_code == 200
+    assert deposit.mimetype == 'application/pdf'
+    assert deposit.data.startswith(b'%PDF')
+
+    balance = client.get(f'/admin/enquiries/{enquiry_id}/invoice?stage=balance')
+    assert balance.status_code == 200
+    assert balance.mimetype == 'application/pdf'
+    assert balance.data.startswith(b'%PDF')
+
+
 def test_admin_authentication_and_dashboard(client):
     """Tests admin authentication, session guarding, and dashboard metrics."""
     # Attempt unauthorized access
