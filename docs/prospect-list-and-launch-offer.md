@@ -54,7 +54,7 @@ A missing website in search results is not proof that the business has no websit
 - **Public channel:** https://linktr.ee/everythinggadgetabuja
 - **Website check:** No standalone domain surfaced in the reviewed sources; verify before outreach.
 - **Best pitch:** Brand/category catalogue with model specifications, product condition, price-on-request and WhatsApp enquiry. Ask how stock is updated before quoting an admin dashboard.
-- **Sources:** https://linktr.ee/everythinggadgetabuja ; https://www.jiji.ng/shop/everythinggadgetabuja ; public business listing: https://www.google.com/maps/search/?api=1&query=Everything+Gadget+Nigeria+Limited+Abuja
+- **Sources:** https://linktr.ee/everythinggadgetabuja ; public business listing: https://www.google.com/maps/search/?api=1&query=Everything+Gadget+Nigeria+Limited+Abuja
 
 ### 5. Ashmad Furniture & Interior — furniture catalogue
 
@@ -73,7 +73,7 @@ A missing website in search results is not proof that the business has no websit
 - **Location:** New Banex Plaza, GBE 9/32, Plot 741 Aminu Kano Crescent, Wuse 2, Abuja, FCT, Nigeria.
 - **Website check:** No standalone domain surfaced in the reviewed business listing; confirm before outreach.
 - **Best pitch:** Fashion catalogue with categories, collection highlights, size/colour details and WhatsApp enquiry. Do not promise checkout or stock management in the base package.
-- **Source:** https://www.google.com/maps/search/?api=1&query=Xquisite+Couture+Fashion+Abuja
+- **Source:** https://www.finelib.com/listing/Xquisite-Couture-Fashion-Abuja
 
 ## Suggested first outreach order
 
