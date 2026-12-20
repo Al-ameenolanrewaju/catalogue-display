@@ -34,8 +34,8 @@
 | Project tracking | Proposed | Use GitHub Projects/Issues with a client project board and clear status/owners. Create the actual board and templates. |
 | Client content collection | Documented | Intake checklist includes logo, copy, product data, image rights, domain and reference sites. |
 | Revision and approval process | Documented | Consolidated feedback per revision round; staging approval before final payment. |
-| QA and handover | Documented | Responsive checks, forms, links, filters, SEO basics, backup, production smoke tests and credentials handover. |
-| Maintenance delivery | Documented | Separate opt-in monthly service and scope limits. Create maintenance acceptance and monthly report templates. |
+| QA and handover | Documented | Repeatable release checklist added in docs/project-qa-and-handover-checklist.md; complete it with evidence for each client project. |
+| Maintenance delivery | Documented | Separate opt-in monthly service; acceptance and monthly report templates now added in docs/maintenance-service-acceptance.md and docs/monthly-maintenance-report.md. |
 
 ## 4. Showroom and sample websites
 
