@@ -163,7 +163,14 @@ def test_enquiry_submission_and_whatsapp(client):
         'package_id': str(package.id),
         'addon_ids': [str(addon.id)],
         'additional_requirements': 'Need payment integration with Paystack.',
-        'estimated_budget': '₦200,000 - ₦400,000'
+        'industry': 'Fashion retail',
+        'primary_goal': 'Show products and receive enquiries',
+        'current_domain': 'example.ng',
+        'content_readiness': 'Some content is ready',
+        'catalogue_size': '11–30 items',
+        'target_launch_date': '2027-01-15',
+        'reference_website': 'https://example.com',
+        'estimated_budget': '₦50,000 - ₦80,000'
     }
 
     res = client.post('/enquire', data=post_data, follow_redirects=True)
@@ -178,6 +185,8 @@ def test_enquiry_submission_and_whatsapp(client):
     assert enquiry.package_id == package.id
     assert enquiry.website_id == project.id
     assert enquiry.status == EnquiryStatus.NEW
+    assert 'Industry: Fashion retail' in enquiry.additional_requirements
+    assert 'Initial catalogue size: 11–30 items' in enquiry.additional_requirements
     assert len(enquiry.addons) == 1
 
     # Verify calculated estimate
