@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}About ApexCraft Studios | {{ brand_name }}{% endblock %}
+{% block meta_description %}Learn how {{ brand_name }} helps businesses present products and services through clear, responsive websites and catalogue experiences.{% endblock %}
+{% block content %}
+<section class="py-5 bg-warm-surface border-bottom border-subtle">
+  <div class="container py-4 text-center">
+    <span class="badge bg-white text-charcoal border mb-3">ABOUT THE STUDIO</span>
+    <h1 class="display-5 fw-bold font-heading text-charcoal mb-3">About ApexCraft Studios</h1>
+    <p class="lead text-muted mx-auto fs-6" style="max-width: 760px;">We help businesses turn scattered product information and social-media-only storefronts into clear, professional websites customers can browse and use to make enquiries.</p>
+  </div>
+</section>
+<section class="py-5 bg-white">
+  <div class="container py-3" style="max-width: 980px;">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-7">
+        <h2 class="h3 fw-bold font-heading text-charcoal mb-3">A practical approach to business websites</h2>
+        <p class="text-muted">ApexCraft Studios focuses on catalogue websites, business websites and custom digital projects. We start with the business goal, select a suitable design direction, agree the scope and price, then build and test the website against that agreed scope.</p>
+        <p class="text-muted">Our catalogue is a collection of design directions and working project concepts. It helps clients see what a website for their industry could look like before committing to a project.</p>
+        <p class="text-muted">We keep project expectations clear: pages and content limits, revision rounds, delivery estimates, payment milestones, domain and hosting responsibilities, and post-launch support are recorded in the accepted quotation and project agreement.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="bg-warm-surface rounded-4 border border-subtle p-4">
+          <h3 class="h5 fw-bold font-heading text-charcoal mb-3">What we focus on</h3>
+          <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+            <li class="d-flex gap-2"><i class="bi bi-grid-1x2 text-warning fs-5"></i><span class="small text-muted">Product and service catalogues that are easy to browse.</span></li>
+            <li class="d-flex gap-2"><i class="bi bi-phone text-warning fs-5"></i><span class="small text-muted">Responsive experiences for mobile, tablet and desktop.</span></li>
+            <li class="d-flex gap-2"><i class="bi bi-chat-dots text-warning fs-5"></i><span class="small text-muted">Clear enquiry and WhatsApp contact journeys.</span></li>
+            <li class="d-flex gap-2"><i class="bi bi-clipboard-check text-warning fs-5"></i><span class="small text-muted">Defined scope, review stages and practical handover.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-5 bg-warm-main border-top border-subtle">
+  <div class="container py-3">
+    <div class="text-center mb-4">
+      <h2 class="h3 fw-bold font-heading text-charcoal">How a project moves forward</h2>
+      <p class="text-muted small">A clear process from first brief to launch.</p>
+    </div>
+    <div class="row g-3">
+      {% for title, description in [
+        ("Explore", "Choose a catalogue concept or describe the website your business needs."),
+        ("Scope and quote", "We confirm pages, content limits, features, timeline and total price in writing."),
+        ("Build and review", "Work begins after the deposit and receipt of required content. You review the staging website within the agreed revision allowance."),
+        ("Launch and handover", "After final payment and approval, we deploy the agreed website and provide the handover details.")
+      ] %}
+      <div class="col-md-6 col-lg-3">
+        <div class="bg-white border border-subtle rounded-4 p-3 h-100">
+          <span class="text-warning fw-bold small">0{{ loop.index }}</span>
+          <h3 class="h6 fw-bold font-heading text-charcoal mt-2">{{ title }}</h3>
+          <p class="small text-muted mb-0">{{ description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4 d-flex flex-wrap gap-2 justify-content-center">
+      <a href="{{ url_for('public.catalogue') }}" class="btn btn-outline-dark">Explore the Catalogue</a>
+      <a href="{{ url_for('public.enquire') }}" class="btn btn-gold">Discuss a Website</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
