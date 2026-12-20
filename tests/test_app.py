@@ -60,7 +60,28 @@ def test_public_routes(client):
     assert res.status_code == 200
     assert b"Request Your Website Quotation" in res.data
 
-    # 5. Robots & Sitemap
+    # 5. Legal information pages
+    terms_res = client.get('/terms')
+    assert terms_res.status_code == 200
+    assert b"Terms &amp; Conditions" in terms_res.data
+    assert b"Federal Republic of Nigeria" in terms_res.data
+
+    privacy_res = client.get('/privacy')
+    assert privacy_res.status_code == 200
+    assert b"Privacy Policy" in privacy_res.data
+    assert b"Your rights" in privacy_res.data
+
+    agreement_res = client.get('/client-agreement')
+    assert agreement_res.status_code == 200
+    assert b"Website Development Agreement" in agreement_res.data
+    assert b"Project Scope Schedule" in agreement_res.data
+
+    # Legal links are available in the shared footer.
+    assert b"/terms" in terms_res.data
+    assert b"/privacy" in privacy_res.data
+    assert b"/client-agreement" in agreement_res.data
+
+    # 6. Robots & Sitemap
     assert client.get('/robots.txt').status_code == 200
     assert client.get('/sitemap.xml').status_code == 200
 
