@@ -42,6 +42,15 @@ def test_public_routes(client):
     assert b"Featured Website Showcases" in res.data
     assert b"Frequently Asked Questions" in res.data
 
+    # About and dedicated FAQ pages
+    about_res = client.get('/about')
+    assert about_res.status_code == 200
+    assert b"About ApexCraft" in about_res.data
+    faqs_res = client.get('/faqs')
+    assert faqs_res.status_code == 200
+    assert b"Frequently Asked Questions" in faqs_res.data
+    assert b"50% deposit" in faqs_res.data
+
     # 2. Catalogue
     res = client.get('/catalogue')
     assert res.status_code == 200
