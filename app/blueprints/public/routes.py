@@ -293,6 +293,21 @@ def enquiry_confirmation(reference_code):
     )
 
 
+@public_bp.route('/terms')
+def terms():
+    return render_template('public/terms.html')
+
+
+@public_bp.route('/privacy')
+def privacy():
+    return render_template('public/privacy.html')
+
+
+@public_bp.route('/client-agreement')
+def client_agreement():
+    return render_template('public/client_agreement.html')
+
+
 @public_bp.route('/robots.txt')
 def robots():
     content = "User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: " + request.url_root.rstrip('/') + "/sitemap.xml\n"
