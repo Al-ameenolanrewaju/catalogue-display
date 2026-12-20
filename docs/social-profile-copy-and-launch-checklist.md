@@ -54,6 +54,8 @@ Only publish screenshots and links after each demo has passed QA and is publicly
 - [ ] Confirm About, Catalogue, Packages, FAQs, Contact, Terms, Privacy and Client Agreement pages load.
 - [ ] Confirm footer and navigation links on desktop and mobile.
 - [ ] Confirm package prices, add-ons and all exclusions are consistent.
+- [ ] After deployment, update existing production package records through Admin → Packages; the seed routine does not overwrite existing records.
+- [ ] Update the live Monthly Maintenance add-on description through Admin → Add-ons and verify the public page and calculator.
 - [ ] Confirm contact details, WhatsApp number, email and bank details are correct.
 - [ ] Confirm the promo banner does not promise free domain/hosting unless a real offer is active.
 
