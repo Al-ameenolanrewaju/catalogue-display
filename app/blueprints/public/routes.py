@@ -211,8 +211,8 @@ def enquire():
             ("Target launch date", request.form.get('target_launch_date', '').strip()),
             ("Reference website", request.form.get('reference_website', '').strip()),
         ]
-        structured_brief = "\\n".join(f"{label}: {value}" for label, value in intake_fields if value)
-        additional_requirements = "\\n\\n".join(part for part in (structured_brief, additional_requirements) if part)
+        structured_brief = "\n".join(f"{label}: {value}" for label, value in intake_fields if value)
+        additional_requirements = "\n\n".join(part for part in (structured_brief, additional_requirements) if part)
         estimated_budget = request.form.get('estimated_budget', '').strip() or None
 
         # Validation
