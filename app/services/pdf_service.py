@@ -318,3 +318,138 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     doc.build(story)
     buffer.seek(0)
     return buffer
+
+
+
+def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
+    """Generate a deposit or final-balance payment request for a priced enquiry."""
+    if stage not in {"deposit", "balance"}:
+        raise ValueError("Invoice stage must be 'deposit' or 'balance'.")
+
+    addon_total = sum(
+        float(ea.price_at_enquiry or (ea.add_on.price if ea.add_on else 0) or 0)
+        for ea in enquiry.addons
+    )
+    if enquiry.calculated_estimate is not None:
+        project_total = float(enquiry.calculated_estimate)
+    else:
+        package_total = float(enquiry.package.price or 0) if enquiry.package else 0.0
+        project_total = package_total + addon_total
+
+    if project_total <= 0:
+        raise ValueError("This enquiry does not have a confirmed numeric estimate.")
+
+    deposit_amount = round(project_total * 0.5, 2)
+    balance_amount = round(project_total - deposit_amount, 2)
+    amount_due = deposit_amount if stage == "deposit" else balance_amount
+    stage_label = "50% Commitment Deposit" if stage == "deposit" else "50% Final Balance"
+    invoice_label = "Deposit Payment Request" if stage == "deposit" else "Final Balance Payment Request"
+
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buffer, pagesize=A4, rightMargin=42, leftMargin=42, topMargin=42, bottomMargin=42
+    )
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        "PaymentInvoiceTitle", parent=styles["Title"], fontName="Helvetica-Bold",
+        fontSize=19, leading=24, textColor=colors.HexColor("#171514"), alignment=0
+    )
+    heading_style = ParagraphStyle(
+        "PaymentInvoiceHeading", parent=styles["Heading2"], fontName="Helvetica-Bold",
+        fontSize=10, leading=13, textColor=colors.HexColor("#171514"), spaceBefore=10, spaceAfter=5
+    )
+    body_style = ParagraphStyle(
+        "PaymentInvoiceBody", parent=styles["BodyText"], fontName="Helvetica",
+        fontSize=9, leading=13, textColor=colors.HexColor("#292524")
+    )
+    muted_style = ParagraphStyle(
+        "PaymentInvoiceMuted", parent=body_style, fontSize=8, leading=11,
+        textColor=colors.HexColor("#57534E")
+    )
+    right_style = ParagraphStyle(
+        "PaymentInvoiceRight", parent=body_style, alignment=2, fontName="Helvetica-Bold"
+    )
+    currency_symbol = SiteSetting.get("currency_symbol", "₦")
+    brand_name = SiteSetting.get("brand_name", "ApexCraft Studios")
+    contact_email = SiteSetting.get("contact_email", "")
+    contact_phone = SiteSetting.get("contact_phone", "")
+    bank_name = SiteSetting.get("bank_name", "")
+    account_number = SiteSetting.get("account_number", "")
+    account_name = SiteSetting.get("account_name", brand_name)
+    issued = datetime.now(timezone.utc)
+    due_text = "Before development begins" if stage == "deposit" else "Before production launch and final handover"
+    invoice_number = f"AC-{enquiry.reference_code}-{stage.upper()}"
+
+    story = [
+        Paragraph(brand_name, title_style),
+        Paragraph(invoice_label.upper(), heading_style),
+        Paragraph(f"<b>Invoice number:</b> {invoice_number}", body_style),
+        Paragraph(f"<b>Issued:</b> {issued.strftime('%B %d, %Y')}", body_style),
+        Paragraph(f"<b>Payment due:</b> {due_text}", body_style),
+        Spacer(1, 12),
+        Paragraph("<b>BILL TO</b>", heading_style),
+        Paragraph(f"<b>{enquiry.full_name}</b><br/>{enquiry.business_name}<br/>{enquiry.email or 'Email not provided'}<br/>{enquiry.whatsapp_number}", body_style),
+        Spacer(1, 10),
+        Paragraph("<b>PROJECT</b>", heading_style),
+        Paragraph(f"Enquiry reference: {enquiry.reference_code}<br/>Selected package: {enquiry.package.name if enquiry.package else 'Custom project'}", body_style),
+        Spacer(1, 12),
+    ]
+
+    item_rows = [[
+        Paragraph("<b>Description</b>", body_style),
+        Paragraph("<b>Project amount</b>", body_style),
+    ]]
+    if enquiry.package:
+        package_component = max(project_total - addon_total, 0)
+        item_rows.append([
+            Paragraph(enquiry.package.name, body_style),
+            Paragraph(f"{currency_symbol}{package_component:,.2f}", right_style),
+        ])
+    for ea in enquiry.addons:
+        addon_name = ea.add_on.name if ea.add_on else "Custom add-on"
+        addon_price = float(ea.price_at_enquiry or (ea.add_on.price if ea.add_on else 0) or 0)
+        item_rows.append([
+            Paragraph(f"Add-on: {addon_name}", body_style),
+            Paragraph(f"{currency_symbol}{addon_price:,.2f}", right_style),
+        ])
+    item_rows.append([
+        Paragraph("<b>Total agreed project estimate</b>", body_style),
+        Paragraph(f"<b>{currency_symbol}{project_total:,.2f}</b>", right_style),
+    ])
+    items = Table(item_rows, colWidths=[350, 130])
+    items.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F8F7F4")),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E7E3DC")),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F8F7F4")),
+    ]))
+    story.extend([
+        items,
+        Spacer(1, 16),
+        Paragraph(f"<b>{stage_label} due now: {currency_symbol}{amount_due:,.2f}</b>", title_style),
+        Paragraph(f"Project total: {currency_symbol}{project_total:,.2f}<br/>Amount due in this request: {currency_symbol}{amount_due:,.2f}", muted_style),
+        Paragraph("PAYMENT DETAILS", heading_style),
+        Paragraph(
+            f"<b>Bank:</b> {bank_name or 'Confirm with ApexCraft'}<br/>"
+            f"<b>Account name:</b> {account_name}<br/>"
+            f"<b>Account number:</b> {account_number or 'Confirm with ApexCraft'}<br/>"
+            f"<b>Payment narration:</b> {invoice_number}",
+            body_style,
+        ),
+        Spacer(1, 10),
+        Paragraph(
+            "The deposit is due before work starts. The final balance is due after staging approval "
+            "and before production launch and final handover. Domain registration, hosting, paid APIs "
+            "and other third-party costs are excluded unless expressly included in the accepted quotation.",
+            muted_style,
+        ),
+        Spacer(1, 12),
+        Paragraph(f"<b>Questions?</b> {contact_email} {contact_phone}", muted_style),
+    ])
+    doc.build(story)
+    buffer.seek(0)
+    return buffer
