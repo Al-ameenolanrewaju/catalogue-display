@@ -183,7 +183,7 @@ def seed_database():
         ('Client Admin Content Dashboard', 'Simple web dashboard allowing your non-technical team to upload new products, change prices, and post updates.', 50000.0, 6),
         ('Advanced Analytics & Sales Conversion Tracking', 'Google Tag Manager, Meta Pixel, and visual weekly sales reporting to see where your customers come from.', 30000.0, 7),
         ('Additional Custom Pages (Batch of 3)', 'Three extra custom designed pages (e.g. Careers, Case Studies, Terms, FAQ, Pricing breakdown).', 25000.0, 8),
-        ('Monthly Maintenance & Security Retainer', 'Routine cloud backups, plugin updates, uptime monitoring, and 3 hours of on-demand monthly updates.', 30000.0, 9),
+        ('Monthly Maintenance & Security Retainer', '₦30,000 per month. Includes routine application and dependency updates where applicable, scheduled backups, uptime checks, basic security checks, and up to 3 hours of minor content or configuration updates per month. Excludes hosting, domain renewals, paid third-party services, new features, and major redesigns.', 30000.0, 9),
     ]
 
     for aname, adesc, aprice, aorder in addons_data:
