@@ -477,7 +477,8 @@ def test_promo_banner_functionality(client):
     res = client.get('/')
     assert res.status_code == 200
     assert b"sitePromoBanner" in res.data
-    assert b"Special Offer" in res.data
+    assert b"Introductory catalogue website pricing" in res.data
+    assert b"Domain registration and hosting are billed separately" in res.data
 
     # 2. Admin disables promo banner (checkbox unchecked in browser means key is omitted)
     client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
