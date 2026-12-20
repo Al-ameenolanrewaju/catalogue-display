@@ -204,11 +204,19 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
 
     subtotal = 0.0
 
-    # Package item
+    # Package item. Derive the package component from the stored enquiry total so
+    # later admin price edits do not silently rewrite an earlier quotation.
+    quoted_addons_total = sum((ea.price_at_enquiry or 0.0) for ea in enquiry.addons)
     if enquiry.package:
-        pkg_price = enquiry.package.price or 0.0
+        current_package_price = enquiry.package.price or 0.0
+        if enquiry.calculated_estimate is not None:
+            pkg_price = max(float(enquiry.calculated_estimate) - quoted_addons_total, 0.0)
+        else:
+            pkg_price = current_package_price
         subtotal += pkg_price
-        pkg_desc = f"<b>{enquiry.package.name}</b><br/><font color='#57534E'>{enquiry.package.description or 'Core platform infrastructure, responsive layouts, and content setup.'}</font>"
+        included_features = [feature.feature_text for feature in enquiry.package.features if feature.is_included]
+        feature_markup = '<br/><br/><b>Included scope:</b><br/>' + '<br/>'.join(f'&bull; {feature}' for feature in included_features) if included_features else ''
+        pkg_desc = f"<b>{enquiry.package.name}</b><br/><font color='#57534E'>{enquiry.package.description or 'Website design and development.'}</font>{feature_markup}"
         table_data.append([
             Paragraph(pkg_desc, table_cell),
             Paragraph("Base Package", table_cell),
@@ -272,9 +280,10 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     # 5. Terms, Payment Milestone & Bank Instructions
     terms_text = [
         Paragraph("<b>DELIVERY &amp; PAYMENT TERMS:</b>", section_heading),
-        Paragraph("&bull; <b>Turnaround Time:</b> 5 to 10 business days upon provision of logos, text, and photos.", body_muted),
-        Paragraph("&bull; <b>Milestone Schedule:</b> 50% commitment deposit to commence design; remaining 50% upon final staging review and handover of live domain.", body_muted),
-        Paragraph("&bull; <b>Handover Deliverables:</b> Live hosted website, SSL certificate, admin dashboard access, and 30 days post-launch support.", body_muted),
+        Paragraph("&bull; <b>Delivery:</b> The timeline and deliverables are those listed in the selected package and confirmed project scope. The delivery clock starts after the deposit and receipt of required content.", body_muted),
+        Paragraph("&bull; <b>Payment:</b> 50% commitment deposit to commence work; remaining 50% is due before production launch and final handover.", body_muted),
+        Paragraph("&bull; <b>Hosting &amp; domain:</b> Domain registration and hosting subscription are paid separately by the client unless expressly included in this quotation. SSL configuration is provided where supported by the hosting platform.", body_muted),
+        Paragraph("&bull; <b>Support &amp; changes:</b> Post-launch bug-fix support follows the selected package. New features, extra content uploads, and changes outside the agreed scope are quoted separately.", body_muted),
     ]
 
     bank_info = [
