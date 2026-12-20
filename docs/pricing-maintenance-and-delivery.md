@@ -75,7 +75,11 @@ These are planning estimates for adapting one of the prepared catalogue template
 
 These figures are gross revenue before tax, software, hosting, payment fees, sales time and other overhead. Track actual hours per project. If the first projects exceed the estimated hours, reduce included work or revise prices for future customers rather than silently extending scope.
 
-## 6. Commercial safeguards
+## 6. Existing database update note
+
+The seed routine creates missing package and add-on records but does not overwrite existing records. After the code is deployed, update the live Basic, Standard, Premium and Enterprise package records through Admin → Packages, and update the Monthly Maintenance add-on description through Admin → Add-ons. Verify the public package page, estimator and generated quotation before accepting new enquiries. Do not assume changing seed data updates an existing production database.
+
+## 7. Commercial safeguards
 
 - A revision round is one consolidated feedback submission.
 - Product limits apply to initial setup; extra uploads are quoted.
