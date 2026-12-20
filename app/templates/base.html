@@ -347,6 +347,12 @@
 
       <hr class="border-secondary opacity-25">
 
+      <div class="d-flex flex-wrap justify-content-center gap-3 py-3 small border-top border-secondary border-opacity-25">
+        <a href="{{ url_for('public.terms') }}" class="footer-link">Terms &amp; Conditions</a>
+        <a href="{{ url_for('public.privacy') }}" class="footer-link">Privacy Policy</a>
+        <a href="{{ url_for('public.client_agreement') }}" class="footer-link">Client Agreement</a>
+      </div>
+
       <div class="text-center pt-3 small footer-bottom-bar">
         &copy; {{ current_year if current_year else 2026 }} {{ brand_name }}. All rights reserved. Built as a Client
         Acquisition Showroom.
