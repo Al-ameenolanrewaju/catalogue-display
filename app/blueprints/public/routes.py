@@ -21,7 +21,7 @@ def inject_site_settings():
         ("How long does it take to deliver my website?", "Delivery time depends on the selected package and confirmed project scope. The delivery clock starts after the commitment deposit and receipt of the required logos, text, product photos, and business details."),
         ("Can I request custom features not shown in the catalogue?", "Absolutely! Our catalogue showcases proven starting points, but every project can be customized with specific payment gateways, wholesale pricing, booking engines, or custom dashboards."),
         ("Will my website work properly on mobile phones?", "Yes. In Nigeria and globally, over 80% of e-commerce traffic originates from mobile devices. Every website we build is rigorously tested across iPhones, Android devices, tablets, and desktop computers."),
-        ("Can I update prices and upload new products myself later?", "Yes. We provide an intuitive administrative dashboard where you or your staff can add products, change prices, update phone numbers, and view customer inquiries without touching any code."),
+        ("Can I update prices and upload new products myself later?", "Content-management access depends on the selected package and agreed scope. A dedicated admin dashboard is available as a separately priced add-on or as part of a custom project; it is not included in every package."),
         ("How does payment work?", "We typically operate on a milestone structure: 50% commitment deposit to commence work, and the remaining 50% upon final staging review and handover of your live domain.")
     ]
     faqs = []
@@ -47,7 +47,7 @@ def inject_site_settings():
         'facebook_url': SiteSetting.get('facebook_url', '#'),
         'faqs': faqs,
         'promo_banner_active': SiteSetting.get('promo_banner_active', 'true').lower() == 'true',
-        'promo_banner_text': SiteSetting.get('promo_banner_text', 'Special Offer: Free Domain Name & SSL Included With Any Package This Month!'),
+        'promo_banner_text': SiteSetting.get('promo_banner_text', 'Introductory catalogue website pricing. Domain registration and hosting are billed separately.'),
         'promo_banner_badge': SiteSetting.get('promo_banner_badge', 'LIMITED PROMO'),
         'promo_banner_link': SiteSetting.get('promo_banner_link', '/calculator'),
     }
