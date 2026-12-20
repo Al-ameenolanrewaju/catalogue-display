@@ -9,7 +9,7 @@
       <span class="badge bg-white text-charcoal border small mb-2">CLIENT ACQUISITION INTAKE</span>
       <h1 class="display-5 fw-bold font-heading text-charcoal mb-2">Request Your Website Quotation</h1>
       <p class="text-muted mb-0">
-        Tell us about your business and website goals. Receive an exact scope breakdown, timeline, and WhatsApp follow-up today.
+        Tell us about your business, content and website goals. We will review your brief and confirm the scope, estimate and next steps.
       </p>
     </div>
   </div>
@@ -120,6 +120,57 @@
                 <span>Project Brief & Budget Range</span>
               </h5>
 
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-charcoal">Industry / Business Type</label>
+                  <input type="text" name="industry" class="form-control" placeholder="e.g. Fashion retail, furniture, automotive">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-charcoal">Main Website Goal</label>
+                  <select name="primary_goal" class="form-select">
+                    <option value="">-- Select main goal --</option>
+                    <option value="Show products and receive enquiries">Show products and receive enquiries</option>
+                    <option value="Generate service leads">Generate service leads</option>
+                    <option value="Sell online with checkout">Sell online with checkout</option>
+                    <option value="Bookings and reservations">Bookings and reservations</option>
+                    <option value="Portfolio and brand presence">Portfolio and brand presence</option>
+                    <option value="Custom web application">Custom web application</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-charcoal">Do you already own a domain?</label>
+                  <input type="text" name="current_domain" class="form-control" placeholder="e.g. yourbusiness.com or Not yet">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-charcoal">Content Readiness</label>
+                  <select name="content_readiness" class="form-select">
+                    <option value="">-- Select status --</option>
+                    <option value="Logo, text and product photos are ready">Logo, text and product photos are ready</option>
+                    <option value="Some content is ready">Some content is ready</option>
+                    <option value="Need help preparing content">Need help preparing content</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-charcoal">Expected Initial Catalogue Size</label>
+                  <select name="catalogue_size" class="form-select">
+                    <option value="">-- Select quantity --</option>
+                    <option value="Up to 10 items">Up to 10 items</option>
+                    <option value="11–30 items">11–30 items</option>
+                    <option value="31–60 items">31–60 items</option>
+                    <option value="More than 60 items">More than 60 items</option>
+                    <option value="No product catalogue">No product catalogue</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-charcoal">Preferred Launch Date</label>
+                  <input type="date" name="target_launch_date" class="form-control">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-bold text-charcoal">Reference Website (Optional)</label>
+                  <input type="url" name="reference_website" class="form-control" placeholder="https://example.com">
+                </div>
+              </div>
+
               <div class="mb-3">
                 <label class="form-label small fw-bold text-charcoal">Describe any additional requirements or questions:</label>
                 <textarea name="additional_requirements" rows="4" class="form-control" placeholder="Tell us about special integrations, reference links, target launch date, or specific pages you need..."></textarea>
@@ -130,10 +181,10 @@
                   <label class="form-label small fw-bold text-charcoal">Estimated Budget Range <span class="text-muted fw-normal">(Optional)</span></label>
                   <select name="estimated_budget" class="form-select">
                     <option value="">-- Select Budget Range --</option>
-                    <option value="₦100,000 - ₦200,000">₦100,000 - ₦200,000</option>
-                    <option value="₦200,000 - ₦400,000">₦200,000 - ₦400,000</option>
-                    <option value="₦400,000 - ₦800,000">₦400,000 - ₦800,000</option>
-                    <option value="₦800,000 - ₦1,500,000+">₦800,000 - ₦1,500,000+</option>
+                    <option value="₦30,000 - ₦50,000">₦30,000 - ₦50,000</option>
+                    <option value="₦50,000 - ₦80,000">₦50,000 - ₦80,000</option>
+                    <option value="₦80,000 - ₦150,000">₦80,000 - ₦150,000</option>
+                    <option value="₦150,000+">₦150,000+</option>
                     <option value="Custom Enterprise">Custom Enterprise</option>
                   </select>
                 </div>
@@ -176,7 +227,7 @@
             <h5 class="fw-bold font-heading text-charcoal mb-0">Direct WhatsApp Inquiry</h5>
           </div>
           <p class="text-muted small mb-3">
-            Prefer a direct conversation? You can chat directly with our lead website strategist right now on WhatsApp.
+            Prefer a direct conversation? Send us a WhatsApp message and tell us what you need.
           </p>
           <a href="https://wa.me/{{ whatsapp_number }}?text=Hello%20{{ brand_name }},%20I%20am%20interested%20in%20a%20website%20consultation." target="_blank" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center gap-2">
             <i class="bi bi-whatsapp"></i>
@@ -189,7 +240,7 @@
           <ul class="list-unstyled small text-muted d-flex flex-column gap-2 mb-0">
             <li class="d-flex align-items-start gap-2">
               <i class="bi bi-check-circle text-success mt-1"></i>
-              <span>Guaranteed response within 2 hours during business hours.</span>
+              <span>Clear written scope and payment milestones before work begins.</span>
             </li>
             <li class="d-flex align-items-start gap-2">
               <i class="bi bi-check-circle text-success mt-1"></i>
@@ -197,7 +248,7 @@
             </li>
             <li class="d-flex align-items-start gap-2">
               <i class="bi bi-check-circle text-success mt-1"></i>
-              <span>Full ownership of code, assets, and administrative access.</span>
+              <span>Handover of agreed deliverables and access after final payment, subject to third-party licences.</span>
             </li>
           </ul>
         </div>
