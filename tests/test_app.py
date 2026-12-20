@@ -53,7 +53,7 @@ def test_public_routes(client):
     assert res.status_code == 200
     assert b"Website Packages & Transparent Pricing" in res.data
     assert b"Basic Website" in res.data
-    assert b"Standard E-commerce" in res.data
+    assert b"Standard Website" in res.data
 
     # 4. Contact / Enquiry page
     res = client.get('/contact')
@@ -84,6 +84,24 @@ def test_public_routes(client):
     # 6. Robots & Sitemap
     assert client.get('/robots.txt').status_code == 200
     assert client.get('/sitemap.xml').status_code == 200
+
+
+def test_package_pricing_and_scope_are_seeded(client, app):
+    """Keeps the published entry packages aligned with the approved price and scope."""
+    with app.app_context():
+        expected = {
+            'basic': (30000.0, 'Up to 3 custom pages'),
+            'standard': (50000.0, 'Up to 5 custom pages'),
+            'premium': (80000.0, 'Up to 8 custom pages'),
+        }
+        for slug, (price, feature_text) in expected.items():
+            package = Package.query.filter_by(slug=slug).first()
+            assert package is not None
+            assert package.price == price
+            assert feature_text in [feature.feature_text for feature in package.features]
+        enterprise = Package.query.filter_by(slug='custom').first()
+        assert enterprise is not None
+        assert enterprise.price is None
 
 
 def test_catalogue_search_and_filter(client):
