@@ -471,12 +471,12 @@ def test_pdf_proposal_generation(client):
     pkg = Package.query.filter_by(slug='standard').first()
     enquiry = Enquiry(
         reference_code=Enquiry.generate_reference(),
-        full_name='Folake Coker',
-        business_name='Tiffany Couture',
+        full_name='Folake <b> Coker',
+        business_name='Tiffany <b>Couture',
         whatsapp_number='2348011122233',
         email='folake@tiffanycouture.com',
         package_id=pkg.id if pkg else None,
-        additional_requirements='Bespoke luxury fashion showcase with currency switcher.'
+        additional_requirements='Bespoke showcase <b>with untrusted markup and no closing tag.'
     )
     db.session.add(enquiry)
     db.session.commit()
