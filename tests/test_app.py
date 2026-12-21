@@ -200,6 +200,36 @@ def test_enquiry_submission_and_whatsapp(client):
     assert package.name in wa_msg
 
 
+def test_enquiry_rejects_invalid_email_and_unavailable_selections(client, app):
+    """Rejects malformed contact details and IDs that are not publicly selectable."""
+    package = Package.query.filter_by(slug='standard').first()
+    addon = AddOn.query.first()
+    base_data = {
+        'full_name': 'Test Lead',
+        'business_name': 'Test Business',
+        'whatsapp_number': '08012345678',
+        'package_id': str(package.id),
+    }
+
+    invalid_email = dict(base_data, email='not-an-email')
+    response = client.post('/enquire', data=invalid_email, follow_redirects=True)
+    assert response.status_code == 200
+    assert b'valid email address' in response.data
+
+    invalid_package = dict(base_data, email='', package_id='99999999')
+    response = client.post('/enquire', data=invalid_package, follow_redirects=True)
+    assert response.status_code == 200
+    assert b'selected package is unavailable' in response.data
+
+    invalid_addon = dict(base_data, email='', addon_ids=['99999999'])
+    response = client.post('/enquire', data=invalid_addon, follow_redirects=True)
+    assert response.status_code == 200
+    assert b'selected add-ons are unavailable' in response.data
+
+    with app.app_context():
+        assert Enquiry.query.count() == 0
+
+
 def test_admin_can_download_deposit_and_balance_invoices(client, app):
     client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
     with app.app_context():
