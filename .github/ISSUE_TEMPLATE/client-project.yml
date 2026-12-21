@@ -1,7 +1,6 @@
 name: Client project
 description: Track a client website project without storing sensitive client information.
 title: "[CLIENT PROJECT] "
-labels: ["client-project"]
 body:
   - type: markdown
     attributes:
