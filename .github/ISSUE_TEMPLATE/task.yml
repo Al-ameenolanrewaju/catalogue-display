@@ -1,7 +1,6 @@
 name: Delivery task
 description: Track an implementation, content, QA or handover task.
 title: "[TASK] "
-labels: ["task"]
 body:
   - type: input
     id: project_ref
