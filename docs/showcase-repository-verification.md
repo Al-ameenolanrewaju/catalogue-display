@@ -32,11 +32,11 @@ Passing CI does not establish production readiness. Review each diff, configurat
 
 The current `seeds/seed_data.py` contains fictional concepts such as Aura Atelier, VoltGear, NordicLiving and Velocity Apex. Their `live_demo_url` values point to ThemeForest third-party preview pages, not to the five repositories above. They must not be presented as ApexCraft-built, deployed customer-ready demos.
 
-The seed also includes additional fictional concepts and generated testimonial-like content. Before launch:
+The current feature branch no longer seeds fictional showcase projects or testimonials in normal application runs. Synthetic showcase fixtures are created only when Flask is explicitly in TESTING mode so route tests can exercise catalogue, detail, preview and enquiry flows. The homepage and catalogue now show a transparent empty state when there are no verified published projects. Existing database records are not modified by these code changes. Before launch:
 1. Audit existing showcase and testimonial rows through a reviewed, read-only Admin inspection; do not alter database records as part of this preparation work.
-2. Remove or clearly label fictional concepts as illustrative design concepts only after a separately approved correction plan.
+2. Plan any correction of existing fictional showcase/testimonial records through a separately approved Admin workflow after a backup and rollback review.
 3. Do not present third-party template previews as ApexCraft live projects.
-4. Replace the showroom portfolio with the five real catalogue projects only after their public URLs are deployed and verified.
+4. Add the five real catalogue projects only after their public URLs are deployed and verified.
 5. Use genuine testimonials only with the customer's permission.
 
 The seed function only inserts missing records; editing seed data will not update existing production rows. Perform any approved production data correction through a reviewed admin workflow or explicit database migration with backup and rollback.
@@ -58,6 +58,6 @@ The seed function only inserts missing records; editing seed data will not updat
 
 ## Current result
 
-The five code repositories are identified, but five public demo URLs have not been verified. All five GitHub repository metadata records have no homepage URL set. Three draft PRs have passing CI; the electronics repository has no Actions runs returned; the cars repository's recent main workflows passed. The existing showroom's ThemeForest preview links are not substitutes. No showcase PR was merged and no deployment was performed. Showcase readiness remains **in progress**.
+The five code repositories are identified, but five public demo URLs have not been verified. The Render workspace was checked: it currently lists the catalogue-display service and three unrelated services; no web service corresponding to the five showcase repositories was found. The catalogue-display service is not a substitute for the five demo deployments. All five GitHub repository metadata records have no homepage URL set. Three draft PRs have passing CI; the electronics repository has no Actions runs returned; the cars repository's recent main workflows passed. The existing showroom's ThemeForest preview links are not substitutes. No showcase PR was merged and no deployment was performed. The catalogue feature branch now avoids seeding fictional public showcase entries and uses test-only synthetic fixtures. Showcase readiness remains **in progress**.
 
 **Infrastructure constraint:** no database may be created or provisioned for this work. Do not deploy or alter infrastructure merely to obtain a demo URL. Record existing approved resources only if they are independently verified and safe.
