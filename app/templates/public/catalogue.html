@@ -9,7 +9,7 @@
       <div class="col-lg-6">
         <span class="badge bg-white text-charcoal border small mb-2">DIGITAL SHOWROOM</span>
         <h1 class="display-6 fw-bold font-heading text-charcoal mb-2">Explore Website Designs</h1>
-        <p class="text-muted mb-0">Browse completed, approved website concepts ready to be customized and launched for your business.</p>
+        <p class="text-muted mb-0">Browse verified projects and working demos. We publish a showcase only after the project is built and approved.</p>
       </div>
 
       <!-- Live Search & Filters -->
@@ -130,9 +130,9 @@
     {% else %}
     <div class="text-center py-5 bg-white rounded-4 border border-subtle my-4">
       <div class="text-muted fs-1 mb-3"><i class="bi bi-folder-x"></i></div>
-      <h4 class="fw-bold text-charcoal mb-2">No Websites Found</h4>
-      <p class="text-muted mb-4">We could not find any design matching your criteria. Try adjusting your search term or category.</p>
-      <a href="{{ url_for('public.catalogue') }}" class="btn btn-gold">View All Showroom Designs</a>
+      <h4 class="fw-bold text-charcoal mb-2">No Verified Showcases Yet</h4>
+      <p class="text-muted mb-4">Our verified public showcase is being prepared. Contact us to discuss your website requirements.</p>
+      <a href="{{ url_for('public.contact') }}" class="btn btn-gold">Discuss Your Website</a>
     </div>
     {% endif %}
   </div>
