@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import re
 from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, jsonify, make_response, send_file
 from sqlalchemy import or_
 from app.extensions import db
@@ -7,7 +8,7 @@ from app.models import (
     Enquiry, EnquiryAddOn, EnquiryStatus, SiteSetting, Testimonial
 )
 from app.services.analytics_service import record_project_view
-from app.services.whatsapp import build_whatsapp_link, generate_whatsapp_message
+from app.services.whatsapp import build_whatsapp_link, generate_whatsapp_message, clean_phone_number
 from app.services.email_service import send_admin_enquiry_alert, send_client_confirmation_email
 from app.services.pdf_service import generate_enquiry_pdf
 
@@ -18,11 +19,11 @@ public_bp = Blueprint('public', __name__)
 def inject_site_settings():
     """Makes configurable branding and settings available to all Jinja templates."""
     default_faqs = [
-        ("How long does it take to deliver my website?", "Starter and standard catalog websites are typically completed within 5 to 10 business days once you supply your logos, product photos, and business details. Complex custom web applications take 2 to 4 weeks depending on scope."),
+        ("How long does it take to deliver my website?", "Delivery time depends on the selected package and confirmed project scope. The delivery clock starts after the commitment deposit and receipt of the required logos, text, product photos, and business details."),
         ("Can I request custom features not shown in the catalogue?", "Absolutely! Our catalogue showcases proven starting points, but every project can be customized with specific payment gateways, wholesale pricing, booking engines, or custom dashboards."),
-        ("Will my website work properly on mobile phones?", "Yes. In Nigeria and globally, over 80% of e-commerce traffic originates from mobile devices. Every website we build is rigorously tested across iPhones, Android devices, tablets, and desktop computers."),
-        ("Can I update prices and upload new products myself later?", "Yes. We provide an intuitive administrative dashboard where you or your staff can add products, change prices, update phone numbers, and view customer inquiries without touching any code."),
-        ("How does payment work?", "We typically operate on a milestone structure: 50% commitment deposit to commence work, and the remaining 50% upon final staging review and handover of your live domain.")
+        ("Will my website work properly on mobile phones?", "Yes. We build responsive layouts and check the agreed pages across common mobile, tablet, and desktop screen sizes before launch."),
+        ("Can I update prices and upload new products myself later?", "Content-management access depends on the selected package and agreed scope. A dedicated admin dashboard is available as a separately priced add-on or as part of a custom project; it is not included in every package."),
+        ("How does payment work?", "We require a 50% deposit before work begins. The remaining 50% is due after you approve the staging version and before production launch and final handover.")
     ]
     faqs = []
     for i, (q_def, a_def) in enumerate(default_faqs, 1):
@@ -47,7 +48,7 @@ def inject_site_settings():
         'facebook_url': SiteSetting.get('facebook_url', '#'),
         'faqs': faqs,
         'promo_banner_active': SiteSetting.get('promo_banner_active', 'true').lower() == 'true',
-        'promo_banner_text': SiteSetting.get('promo_banner_text', 'Special Offer: Free Domain Name & SSL Included With Any Package This Month!'),
+        'promo_banner_text': SiteSetting.get('promo_banner_text', 'Introductory catalogue website pricing. Domain registration and hosting are billed separately.'),
         'promo_banner_badge': SiteSetting.get('promo_banner_badge', 'LIMITED PROMO'),
         'promo_banner_link': SiteSetting.get('promo_banner_link', '/calculator'),
     }
@@ -190,37 +191,87 @@ def enquire():
     all_addons = AddOn.query.filter_by(is_active=True).order_by(AddOn.display_order.asc()).all()
 
     if request.method == 'POST':
-        full_name = request.form.get('full_name', '').strip()
-        business_name = request.form.get('business_name', '').strip()
-        whatsapp_number = request.form.get('whatsapp_number', '').strip()
-        email = request.form.get('email', '').strip() or None
-        
+        def clean_field(name, limit):
+            value = request.form.get(name, '').strip()
+            value = ''.join(ch for ch in value if ch >= ' ' or ch in '\n\t')
+            return value[:limit]
+
+        full_name = clean_field('full_name', 120)
+        business_name = clean_field('business_name', 150)
+        whatsapp_number = clean_field('whatsapp_number', 50)
+        email = clean_field('email', 120) or None
+
         website_id_val = request.form.get('website_id', '').strip()
-        website_id = int(website_id_val) if website_id_val and website_id_val.isdigit() else None
-        
         package_id_val = request.form.get('package_id', '').strip()
-        package_id = int(package_id_val) if package_id_val and package_id_val.isdigit() else None
+        website_id = int(website_id_val) if website_id_val.isdigit() else None
+        package_id = int(package_id_val) if package_id_val.isdigit() else None
 
-        additional_requirements = request.form.get('additional_requirements', '').strip()
-        estimated_budget = request.form.get('estimated_budget', '').strip() or None
+        additional_requirements = clean_field('additional_requirements', 10000)
+        intake_fields = [
+            ("Industry", clean_field('industry', 150)),
+            ("Primary website goal", clean_field('primary_goal', 200)),
+            ("Current domain", clean_field('current_domain', 255)),
+            ("Content readiness", clean_field('content_readiness', 200)),
+            ("Initial catalogue size", clean_field('catalogue_size', 100)),
+            ("Target launch date", clean_field('target_launch_date', 30)),
+            ("Reference website", clean_field('reference_website', 500)),
+            ("Privacy consent", f"Accepted at {datetime.now(timezone.utc).isoformat()}"),
+        ]
+        structured_brief = "\n".join(f"{label}: {value}" for label, value in intake_fields if value)
+        additional_requirements = "\n\n".join(part for part in (structured_brief, additional_requirements) if part)
+        estimated_budget = clean_field('estimated_budget', 100) or None
 
-        # Validation
         if not full_name or not business_name or not whatsapp_number:
             flash('Please complete your Name, Business Name, and WhatsApp number.', 'danger')
             return redirect(request.url)
 
-        # Selected add-ons
-        selected_addon_ids = request.form.getlist('addon_ids')
+        if request.form.get('privacy_consent') != 'yes':
+            flash('Please review and accept the Privacy Policy before submitting your enquiry.', 'danger')
+            return redirect(request.url)
 
-        # Calculate estimated total
+        if not re.fullmatch(r"[+0-9() .-]{7,50}", whatsapp_number):
+            flash('Please enter a valid WhatsApp number, including its country code where necessary.', 'danger')
+            return redirect(request.url)
+        normalized_phone = clean_phone_number(whatsapp_number)
+        if not 10 <= len(normalized_phone) <= 15:
+            flash('Please enter a valid WhatsApp number, including its country code where necessary.', 'danger')
+            return redirect(request.url)
+
+        if email:
+            from email_validator import validate_email, EmailNotValidError
+            try:
+                email = validate_email(email, check_deliverability=False).normalized
+            except EmailNotValidError:
+                flash('Please enter a valid email address or leave the email field empty.', 'danger')
+                return redirect(request.url)
+
+        if website_id is not None:
+            selected_website = WebsiteProject.query.filter_by(id=website_id, is_published=True).first()
+            if not selected_website:
+                flash('The selected website concept is no longer available. Please choose another option.', 'danger')
+                return redirect(request.url)
+
+        if package_id is not None:
+            selected_package = Package.query.filter_by(id=package_id, is_active=True).first()
+            if not selected_package:
+                flash('The selected package is unavailable. Please choose another option.', 'danger')
+                return redirect(request.url)
+
+        selected_addon_ids = request.form.getlist('addon_ids')
+        if len(selected_addon_ids) > 30 or any(not item.isdigit() for item in selected_addon_ids):
+            flash('Please review your selected add-ons and try again.', 'danger')
+            return redirect(request.url)
+        addon_ids = list(dict.fromkeys(int(item) for item in selected_addon_ids))
+        selected_addons = AddOn.query.filter(AddOn.id.in_(addon_ids), AddOn.is_active.is_(True)).all() if addon_ids else []
+        if len(selected_addons) != len(addon_ids):
+            flash('One or more selected add-ons are unavailable. Please refresh the page and try again.', 'danger')
+            return redirect(request.url)
+
         calculated_estimate = 0.0
         has_estimate = False
-
-        if package_id:
-            pkg = db.session.get(Package, package_id)
-            if pkg and pkg.price:
-                calculated_estimate += float(pkg.price)
-                has_estimate = True
+        if package_id is not None and selected_package.price is not None:
+            calculated_estimate += float(selected_package.price)
+            has_estimate = True
 
         enquiry = Enquiry(
             reference_code=Enquiry.generate_reference(),
@@ -237,28 +288,20 @@ def enquire():
         db.session.add(enquiry)
         db.session.flush()
 
-        for addon_id_str in selected_addon_ids:
-            try:
-                aid = int(addon_id_str)
-                addon_obj = db.session.get(AddOn, aid)
-                if addon_obj:
-                    price_val = float(addon_obj.price) if addon_obj.price is not None else None
-                    if price_val:
-                        calculated_estimate += price_val
-                        has_estimate = True
-                    ea = EnquiryAddOn(
-                        enquiry_id=enquiry.id,
-                        add_on_id=aid,
-                        price_at_enquiry=price_val
-                    )
-                    db.session.add(ea)
-            except (ValueError, TypeError):
-                continue
+        for addon_obj in selected_addons:
+            price_val = float(addon_obj.price) if addon_obj.price is not None else None
+            if price_val is not None:
+                calculated_estimate += price_val
+                has_estimate = True
+            db.session.add(EnquiryAddOn(
+                enquiry_id=enquiry.id,
+                add_on_id=addon_obj.id,
+                price_at_enquiry=price_val
+            ))
 
         enquiry.calculated_estimate = calculated_estimate if has_estimate else None
         db.session.commit()
 
-        # Send email alerts via Resend (safely guarded)
         try:
             brand_name = SiteSetting.get('brand_name', 'ApexCraft Studios')
             send_admin_enquiry_alert(enquiry, brand_name=brand_name)
@@ -293,6 +336,31 @@ def enquiry_confirmation(reference_code):
     )
 
 
+@public_bp.route('/about')
+def about():
+    return render_template('public/about.html')
+
+
+@public_bp.route('/faqs')
+def faqs():
+    return render_template('public/faqs.html')
+
+
+@public_bp.route('/terms')
+def terms():
+    return render_template('public/terms.html')
+
+
+@public_bp.route('/privacy')
+def privacy():
+    return render_template('public/privacy.html')
+
+
+@public_bp.route('/client-agreement')
+def client_agreement():
+    return render_template('public/client_agreement.html')
+
+
 @public_bp.route('/robots.txt')
 def robots():
     content = "User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: " + request.url_root.rstrip('/') + "/sitemap.xml\n"
@@ -315,6 +383,8 @@ def sitemap():
     # Core pages
     core_routes = [
         ('public.index', 'daily', '1.0'),
+        ('public.about', 'monthly', '0.6'),
+        ('public.faqs', 'monthly', '0.6'),
         ('public.catalogue', 'daily', '0.9'),
         ('public.packages', 'weekly', '0.8'),
         ('public.calculator', 'weekly', '0.8'),

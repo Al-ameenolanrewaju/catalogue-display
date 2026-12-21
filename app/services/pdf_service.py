@@ -6,6 +6,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 from app.models.settings import SiteSetting
+from xml.sax.saxutils import escape
 
 
 def generate_enquiry_pdf(enquiry) -> io.BytesIO:
@@ -135,18 +136,18 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     valid_until = (enquiry.created_at + timedelta(days=14)).strftime('%B %d, %Y') if enquiry.created_at else (datetime.now(timezone.utc) + timedelta(days=14)).strftime('%B %d, %Y')
 
     header_left = [
-        Paragraph(f"<b>{brand_name}</b>", brand_title_style),
-        Paragraph(f"{brand_tagline}", tagline_style),
-        Paragraph(f"{contact_email} &bull; {contact_phone}", tagline_style),
-        Paragraph(f"{office_address}", tagline_style),
+        Paragraph(f"<b>{escape(str(brand_name))}</b>", brand_title_style),
+        Paragraph(escape(str(brand_tagline)), tagline_style),
+        Paragraph(f"{escape(str(contact_email))} &bull; {escape(str(contact_phone))}", tagline_style),
+        Paragraph(escape(str(office_address)), tagline_style),
     ]
 
     header_right = [
         Paragraph("PROJECT PROPOSAL &amp; QUOTE", doc_title_style),
-        Paragraph(f"<b>Reference:</b> #{enquiry.reference_code}", doc_meta_style),
+        Paragraph(f"<b>Reference:</b> #{escape(str(enquiry.reference_code))}", doc_meta_style),
         Paragraph(f"<b>Date Issued:</b> {created_date}", doc_meta_style),
         Paragraph(f"<b>Valid Until:</b> {valid_until}", doc_meta_style),
-        Paragraph(f"<b>Status:</b> {enquiry.status}", doc_meta_style),
+        Paragraph(f"<b>Status:</b> {escape(str(enquiry.status))}", doc_meta_style),
     ]
 
     header_table = Table([[header_left, header_right]], colWidths=[320, 200])
@@ -162,18 +163,18 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     # 2. Client Profile & Target Website Concept
     client_info = [
         Paragraph("<b>PREPARED FOR:</b>", section_heading),
-        Paragraph(f"<b>Client:</b> {enquiry.full_name}", body_style),
-        Paragraph(f"<b>Business:</b> {enquiry.business_name}", body_style),
-        Paragraph(f"<b>WhatsApp / Phone:</b> {enquiry.whatsapp_number}", body_style),
-        Paragraph(f"<b>Email:</b> {enquiry.email or 'Not provided'}", body_style),
+        Paragraph(f"<b>Client:</b> {escape(str(enquiry.full_name))}", body_style),
+        Paragraph(f"<b>Business:</b> {escape(str(enquiry.business_name))}", body_style),
+        Paragraph(f"<b>WhatsApp / Phone:</b> {escape(str(enquiry.whatsapp_number))}", body_style),
+        Paragraph(f"<b>Email:</b> {escape(str(enquiry.email or 'Not provided'))}", body_style),
     ]
 
     project_concept_title = enquiry.website.title if enquiry.website else "Custom Bespoke Website"
     concept_business = enquiry.website.intended_business_type if enquiry.website else "Digital Commerce / Service"
     project_info = [
         Paragraph("<b>TARGET CONCEPT:</b>", section_heading),
-        Paragraph(f"<b>Selected Concept:</b> {project_concept_title}", body_style),
-        Paragraph(f"<b>Industry Focus:</b> {concept_business}", body_style),
+        Paragraph(f"<b>Selected Concept:</b> {escape(str(project_concept_title))}", body_style),
+        Paragraph(f"<b>Industry Focus:</b> {escape(str(concept_business))}", body_style),
         Paragraph(f"<b>Scope:</b> Turnkey Design, Mobile Optimization &amp; Deployment", body_style),
     ]
 
@@ -204,11 +205,19 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
 
     subtotal = 0.0
 
-    # Package item
+    # Package item. Derive the package component from the stored enquiry total so
+    # later admin price edits do not silently rewrite an earlier quotation.
+    quoted_addons_total = sum((ea.price_at_enquiry or 0.0) for ea in enquiry.addons)
     if enquiry.package:
-        pkg_price = enquiry.package.price or 0.0
+        current_package_price = enquiry.package.price or 0.0
+        if enquiry.calculated_estimate is not None:
+            pkg_price = max(float(enquiry.calculated_estimate) - quoted_addons_total, 0.0)
+        else:
+            pkg_price = current_package_price
         subtotal += pkg_price
-        pkg_desc = f"<b>{enquiry.package.name}</b><br/><font color='#57534E'>{enquiry.package.description or 'Core platform infrastructure, responsive layouts, and content setup.'}</font>"
+        included_features = [feature.feature_text for feature in enquiry.package.features if feature.is_included]
+        feature_markup = '<br/><br/><b>Included scope:</b><br/>' + '<br/>'.join(f'&bull; {escape(str(feature))}' for feature in included_features) if included_features else ''
+        pkg_desc = f"<b>{escape(str(enquiry.package.name))}</b><br/><font color='#57534E'>{escape(str(enquiry.package.description or 'Website design and development.'))}</font>{feature_markup}"
         table_data.append([
             Paragraph(pkg_desc, table_cell),
             Paragraph("Base Package", table_cell),
@@ -228,7 +237,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
         price = ea.price_at_enquiry or (ea.add_on.price if ea.add_on else 0.0) or 0.0
         subtotal += price
         table_data.append([
-            Paragraph(f"<b>Add-on: {addon_name}</b><br/><font color='#57534E'>{addon_desc}</font>", table_cell),
+            Paragraph(f"<b>Add-on: {escape(str(addon_name))}</b><br/><font color='#57534E'>{escape(str(addon_desc))}</font>", table_cell),
             Paragraph("Module Add-on", table_cell),
             Paragraph(f"{currency_symbol}{price:,.2f}" if price else "Included / Quote", table_cell_bold)
         ])
@@ -256,7 +265,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     # 4. Project Notes / Brief
     if enquiry.additional_requirements:
         story.append(Paragraph("<b>CLIENT BRIEF &amp; SPECIAL INSTRUCTIONS:</b>", section_heading))
-        brief_p = Paragraph(f"<i>&ldquo;{enquiry.additional_requirements}&rdquo;</i>", body_muted)
+        brief_p = Paragraph(f"<i>&ldquo;{escape(str(enquiry.additional_requirements))}&rdquo;</i>", body_muted)
         brief_table = Table([[brief_p]], colWidths=[520])
         brief_table.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (-1, -1), light_bg),
@@ -272,16 +281,17 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     # 5. Terms, Payment Milestone & Bank Instructions
     terms_text = [
         Paragraph("<b>DELIVERY &amp; PAYMENT TERMS:</b>", section_heading),
-        Paragraph("&bull; <b>Turnaround Time:</b> 5 to 10 business days upon provision of logos, text, and photos.", body_muted),
-        Paragraph("&bull; <b>Milestone Schedule:</b> 50% commitment deposit to commence design; remaining 50% upon final staging review and handover of live domain.", body_muted),
-        Paragraph("&bull; <b>Handover Deliverables:</b> Live hosted website, SSL certificate, admin dashboard access, and 30 days post-launch support.", body_muted),
+        Paragraph("&bull; <b>Delivery:</b> The timeline and deliverables are those listed in the selected package and confirmed project scope. The delivery clock starts after the deposit and receipt of required content.", body_muted),
+        Paragraph("&bull; <b>Payment:</b> 50% commitment deposit to commence work; remaining 50% is due before production launch and final handover.", body_muted),
+        Paragraph("&bull; <b>Hosting &amp; domain:</b> Domain registration and hosting subscription are paid separately by the client unless expressly included in this quotation. SSL configuration is provided where supported by the hosting platform.", body_muted),
+        Paragraph("&bull; <b>Support &amp; changes:</b> Post-launch bug-fix support follows the selected package. New features, extra content uploads, and changes outside the agreed scope are quoted separately.", body_muted),
     ]
 
     bank_info = [
         Paragraph("<b>PAYMENT ACCOUNT DETAILS:</b>", section_heading),
-        Paragraph(f"<b>Bank:</b> {bank_name}", body_style),
-        Paragraph(f"<b>Account Number:</b> {account_number}", body_style),
-        Paragraph(f"<b>Account Name:</b> {account_name}", body_style),
+        Paragraph(f"<b>Bank:</b> {escape(str(bank_name))}", body_style),
+        Paragraph(f"<b>Account Number:</b> {escape(str(account_number))}", body_style),
+        Paragraph(f"<b>Account Name:</b> {escape(str(account_name))}", body_style),
         Paragraph(f"<b>Payment Narration:</b> Ref #{enquiry.reference_code}", body_muted),
     ]
 
@@ -301,11 +311,146 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
 
     # 6. Sign-off / Next Step CTA
     cta_p = Paragraph(
-        f"<b>Next Steps:</b> To confirm your project slot and initiate development, reach out directly on WhatsApp at <b>{contact_phone}</b> or reply to your confirmation email quoting Reference <b>#{enquiry.reference_code}</b>.",
+        f"<b>Next Steps:</b> To confirm your project slot and initiate development, reach out directly on WhatsApp at <b>{escape(str(contact_phone))}</b> or reply to your confirmation email quoting Reference <b>#{escape(str(enquiry.reference_code))}</b>.",
         body_style
     )
     story.append(cta_p)
 
+    doc.build(story)
+    buffer.seek(0)
+    return buffer
+
+
+
+def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
+    """Generate a deposit or final-balance payment request for a priced enquiry."""
+    if stage not in {"deposit", "balance"}:
+        raise ValueError("Invoice stage must be 'deposit' or 'balance'.")
+
+    addon_total = sum(
+        float(ea.price_at_enquiry or (ea.add_on.price if ea.add_on else 0) or 0)
+        for ea in enquiry.addons
+    )
+    if enquiry.calculated_estimate is not None:
+        project_total = float(enquiry.calculated_estimate)
+    else:
+        package_total = float(enquiry.package.price or 0) if enquiry.package else 0.0
+        project_total = package_total + addon_total
+
+    if project_total <= 0:
+        raise ValueError("This enquiry does not have a confirmed numeric estimate.")
+
+    deposit_amount = round(project_total * 0.5, 2)
+    balance_amount = round(project_total - deposit_amount, 2)
+    amount_due = deposit_amount if stage == "deposit" else balance_amount
+    stage_label = "50% Commitment Deposit" if stage == "deposit" else "50% Final Balance"
+    invoice_label = "Deposit Payment Request" if stage == "deposit" else "Final Balance Payment Request"
+
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buffer, pagesize=A4, rightMargin=42, leftMargin=42, topMargin=42, bottomMargin=42
+    )
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        "PaymentInvoiceTitle", parent=styles["Title"], fontName="Helvetica-Bold",
+        fontSize=19, leading=24, textColor=colors.HexColor("#171514"), alignment=0
+    )
+    heading_style = ParagraphStyle(
+        "PaymentInvoiceHeading", parent=styles["Heading2"], fontName="Helvetica-Bold",
+        fontSize=10, leading=13, textColor=colors.HexColor("#171514"), spaceBefore=10, spaceAfter=5
+    )
+    body_style = ParagraphStyle(
+        "PaymentInvoiceBody", parent=styles["BodyText"], fontName="Helvetica",
+        fontSize=9, leading=13, textColor=colors.HexColor("#292524")
+    )
+    muted_style = ParagraphStyle(
+        "PaymentInvoiceMuted", parent=body_style, fontSize=8, leading=11,
+        textColor=colors.HexColor("#57534E")
+    )
+    right_style = ParagraphStyle(
+        "PaymentInvoiceRight", parent=body_style, alignment=2, fontName="Helvetica-Bold"
+    )
+    currency_symbol = SiteSetting.get("currency_symbol", "₦")
+    brand_name = SiteSetting.get("brand_name", "ApexCraft Studios")
+    contact_email = SiteSetting.get("contact_email", "")
+    contact_phone = SiteSetting.get("contact_phone", "")
+    bank_name = SiteSetting.get("bank_name", "")
+    account_number = SiteSetting.get("account_number", "")
+    account_name = SiteSetting.get("account_name", brand_name)
+    issued = datetime.now(timezone.utc)
+    due_text = "Before development begins" if stage == "deposit" else "Before production launch and final handover"
+    invoice_number = f"AC-{enquiry.reference_code}-{stage.upper()}"
+
+    story = [
+        Paragraph(brand_name, title_style),
+        Paragraph(invoice_label.upper(), heading_style),
+        Paragraph(f"<b>Invoice number:</b> {invoice_number}", body_style),
+        Paragraph(f"<b>Issued:</b> {issued.strftime('%B %d, %Y')}", body_style),
+        Paragraph(f"<b>Payment due:</b> {due_text}", body_style),
+        Spacer(1, 12),
+        Paragraph("<b>BILL TO</b>", heading_style),
+        Paragraph(f"<b>{escape(enquiry.full_name)}</b><br/>{escape(enquiry.business_name)}<br/>{escape(enquiry.email or 'Email not provided')}<br/>{escape(enquiry.whatsapp_number)}", body_style),
+        Spacer(1, 10),
+        Paragraph("<b>PROJECT</b>", heading_style),
+        Paragraph(f"Enquiry reference: {escape(enquiry.reference_code)}<br/>Selected package: {escape(enquiry.package.name if enquiry.package else 'Custom project')}", body_style),
+        Spacer(1, 12),
+    ]
+
+    item_rows = [[
+        Paragraph("<b>Description</b>", body_style),
+        Paragraph("<b>Project amount</b>", body_style),
+    ]]
+    if enquiry.package:
+        package_component = max(project_total - addon_total, 0)
+        item_rows.append([
+            Paragraph(escape(enquiry.package.name), body_style),
+            Paragraph(f"{currency_symbol}{package_component:,.2f}", right_style),
+        ])
+    for ea in enquiry.addons:
+        addon_name = ea.add_on.name if ea.add_on else "Custom add-on"
+        addon_price = float(ea.price_at_enquiry or (ea.add_on.price if ea.add_on else 0) or 0)
+        item_rows.append([
+            Paragraph(f"Add-on: {escape(addon_name)}", body_style),
+            Paragraph(f"{currency_symbol}{addon_price:,.2f}", right_style),
+        ])
+    item_rows.append([
+        Paragraph("<b>Total agreed project estimate</b>", body_style),
+        Paragraph(f"<b>{currency_symbol}{project_total:,.2f}</b>", right_style),
+    ])
+    items = Table(item_rows, colWidths=[350, 130])
+    items.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F8F7F4")),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E7E3DC")),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F8F7F4")),
+    ]))
+    story.extend([
+        items,
+        Spacer(1, 16),
+        Paragraph(f"<b>{stage_label} due now: {currency_symbol}{amount_due:,.2f}</b>", title_style),
+        Paragraph(f"Project total: {currency_symbol}{project_total:,.2f}<br/>Amount due in this request: {currency_symbol}{amount_due:,.2f}", muted_style),
+        Paragraph("PAYMENT DETAILS", heading_style),
+        Paragraph(
+            f"<b>Bank:</b> {escape(bank_name or 'Confirm with ApexCraft')}<br/>"
+            f"<b>Account name:</b> {escape(account_name)}<br/>"
+            f"<b>Account number:</b> {escape(account_number or 'Confirm with ApexCraft')}<br/>"
+            f"<b>Payment narration:</b> {escape(invoice_number)}",
+            body_style,
+        ),
+        Spacer(1, 10),
+        Paragraph(
+            "The deposit is due before work starts. The final balance is due after staging approval "
+            "and before production launch and final handover. Domain registration, hosting, paid APIs "
+            "and other third-party costs are excluded unless expressly included in the accepted quotation.",
+            muted_style,
+        ),
+        Spacer(1, 12),
+        Paragraph(f"<b>Questions?</b> {contact_email} {contact_phone}", muted_style),
+    ])
     doc.build(story)
     buffer.seek(0)
     return buffer

@@ -1,5 +1,6 @@
 import os
 import logging
+from html import escape
 from app.models import SiteSetting
 import resend
 
@@ -31,8 +32,6 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
         os.environ.get('ADMIN_EMAIL', SiteSetting.get('contact_email', 'admin@apexcraft.ng'))
     ).strip()
 
-    subject = f"🔥 New Website Lead: {enquiry.business_name} ({enquiry.full_name})"
-
     # Format addons
     addons_list = [ea.add_on.name for ea in enquiry.addons if ea.add_on] if hasattr(enquiry, 'addons') and enquiry.addons else []
     addons_str = ", ".join(addons_list) if addons_list else "None selected"
@@ -41,6 +40,20 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
     package_name = enquiry.package.name if enquiry.package else "Custom Quotation"
     estimate_str = f"₦{enquiry.calculated_estimate:,.0f}" if enquiry.calculated_estimate else "Quote Upon Review"
     clean_phone = enquiry.whatsapp_number.replace('+', '').replace(' ', '').replace('-', '')
+
+    # Escape all user-controlled content before placing it in HTML email bodies.
+    safe_brand_name = escape(str(brand_name))
+    safe_business_name = escape(str(enquiry.business_name))
+    safe_full_name = escape(str(enquiry.full_name))
+    safe_whatsapp_number = escape(str(enquiry.whatsapp_number))
+    safe_email = escape(str(enquiry.email or ''))
+    safe_website_title = escape(str(website_title))
+    safe_package_name = escape(str(package_name))
+    safe_estimate = escape(str(estimate_str))
+    safe_addons = escape(str(addons_str))
+    safe_requirements = escape(str(enquiry.additional_requirements or ''))
+    safe_reference = escape(str(enquiry.reference_code))
+    subject = f"🔥 New Website Lead: {safe_business_name} ({safe_full_name})"
 
     html_content = f"""
     <!DOCTYPE html>
@@ -65,46 +78,46 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
       <div class="card">
         <div class="header">
           <span class="badge">New Client Lead</span>
-          <h2 class="title" style="margin-top: 8px;">Website Inquiry for {enquiry.business_name}</h2>
+          <h2 class="title" style="margin-top: 8px;">Website Inquiry for {safe_business_name}</h2>
         </div>
 
         <div class="item">
           <div class="label">Client Contact</div>
-          <div class="value"><strong>{enquiry.full_name}</strong></div>
-          <div class="value">WhatsApp: <strong>{enquiry.whatsapp_number}</strong></div>
-          {f'<div class="value">Email: {enquiry.email}</div>' if enquiry.email else ''}
+          <div class="value"><strong>{safe_full_name}</strong></div>
+          <div class="value">WhatsApp: <strong>{safe_whatsapp_number}</strong></div>
+          {f'<div class="value">Email: {safe_email}</div>' if enquiry.email else ''}
         </div>
 
         <div class="item">
           <div class="label">Showcase Concept</div>
-          <div class="value">{website_title}</div>
+          <div class="value">{safe_website_title}</div>
         </div>
 
         <div class="item">
           <div class="label">Package & Estimate</div>
-          <div class="value">{package_name} &bull; <span class="highlight">{estimate_str}</span></div>
+          <div class="value">{safe_package_name} &bull; <span class="highlight">{safe_estimate}</span></div>
         </div>
 
         <div class="item">
           <div class="label">Selected Add-ons</div>
-          <div class="value">{addons_str}</div>
+          <div class="value">{safe_addons}</div>
         </div>
 
         {f'''
         <div class="item">
           <div class="label">Client Project Brief</div>
-          <div class="value" style="background: #F4EFE6; padding: 12px; border-radius: 6px; font-size: 14px; white-space: pre-wrap;">{enquiry.additional_requirements}</div>
+          <div class="value" style="background: #F4EFE6; padding: 12px; border-radius: 6px; font-size: 14px; white-space: pre-wrap;">{safe_requirements}</div>
         </div>
         ''' if enquiry.additional_requirements else ''}
 
         <div style="text-align: center; margin-top: 24px;">
           <a href="https://wa.me/{clean_phone}" class="btn">
-            Chat with {enquiry.full_name} on WhatsApp
+            Chat with {safe_full_name} on WhatsApp
           </a>
         </div>
 
         <div class="footer">
-          Received via {brand_name} Showroom Platform &bull; Ref: {enquiry.reference_code}
+          Received via {safe_brand_name} Showroom Platform &bull; Ref: {safe_reference}
         </div>
       </div>
     </body>
@@ -138,8 +151,17 @@ def send_client_confirmation_email(enquiry, brand_name=None):
     if not brand_name:
         brand_name = SiteSetting.get('brand_name', 'ApexCraft Studios')
 
+    safe_brand_name = escape(str(brand_name))
+    safe_full_name = escape(str(enquiry.full_name))
+    safe_business_name = escape(str(enquiry.business_name))
+    safe_whatsapp_number = escape(str(enquiry.whatsapp_number))
+    safe_package_name = escape(str(enquiry.package.name if enquiry.package else "Custom Website Project"))
+    estimate_str = f"₦{enquiry.calculated_estimate:,.0f}" if enquiry.calculated_estimate else "Quote Upon Review"
+    safe_estimate = escape(str(estimate_str))
+    safe_reference = escape(str(enquiry.reference_code))
+
     from_email = os.environ.get('RESEND_FROM_EMAIL', 'onboarding@resend.dev').strip()
-    subject = f"We Received Your Website Inquiry — {brand_name}"
+    subject = f"We Received Your Website Inquiry — {safe_brand_name}"
 
     package_name = enquiry.package.name if enquiry.package else "Custom Website Project"
     estimate_str = f"₦{enquiry.calculated_estimate:,.0f}" if enquiry.calculated_estimate else "Quote Upon Review"
@@ -162,28 +184,28 @@ def send_client_confirmation_email(enquiry, brand_name=None):
     <body>
       <div class="card">
         <div class="header">
-          <h2 class="title">{brand_name}</h2>
+          <h2 class="title">{safe_brand_name}</h2>
           <div style="color: #B8860B; font-weight: 600; font-size: 14px; margin-top: 4px;">Website Showroom & Client Acquisition</div>
         </div>
 
-        <p class="lead">Hello <strong>{enquiry.full_name}</strong>,</p>
-        <p class="lead">Thank you for submitting your project brief for <strong>{enquiry.business_name}</strong>. We have received your inquiry and our team is already reviewing your requirements.</p>
+        <p class="lead">Hello <strong>{safe_full_name}</strong>,</p>
+        <p class="lead">Thank you for submitting your project brief for <strong>{safe_business_name}</strong>. We have received your inquiry and our team is already reviewing your requirements.</p>
 
         <div class="summary-box">
           <div style="font-weight: 700; margin-bottom: 8px; color: #1C1917;">Your Project Intake Summary:</div>
-          <div>&bull; <strong>Package:</strong> {package_name}</div>
-          <div>&bull; <strong>Estimated Investment:</strong> {estimate_str}</div>
-          <div>&bull; <strong>Reference Code:</strong> {enquiry.reference_code}</div>
-          <div style="margin-top: 10px; font-size: 13px; color: #B8860B;">&bull; An official PDF proposal is generated for your reference.</div>
+          <div>&bull; <strong>Package:</strong> {safe_package_name}</div>
+          <div>&bull; <strong>Estimated Investment:</strong> {safe_estimate}</div>
+          <div>&bull; <strong>Reference Code:</strong> {safe_reference}</div>
+          <div style="margin-top: 10px; font-size: 13px; color: #B8860B;">&bull; You can download a PDF estimate from your enquiry confirmation page. Final scope and pricing are confirmed separately.</div>
         </div>
 
         <p class="lead"><strong>What happens next?</strong><br>
-        We will reach out to you via WhatsApp at <strong>{enquiry.whatsapp_number}</strong> within business hours with a clear milestone breakdown, timeline, and exact proposal.</p>
+        We will reach out to you via WhatsApp at <strong>{safe_whatsapp_number}</strong> within business hours with a clear milestone breakdown, timeline, and exact proposal.</p>
 
-        <p class="lead">Best regards,<br><strong>The {brand_name} Team</strong></p>
+        <p class="lead">Best regards,<br><strong>The {safe_brand_name} Team</strong></p>
 
         <div class="footer">
-          &copy; {brand_name}. All rights reserved.
+          &copy; {safe_brand_name}. All rights reserved.
         </div>
       </div>
     </body>

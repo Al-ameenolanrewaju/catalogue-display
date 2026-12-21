@@ -17,7 +17,7 @@ from app.blueprints.admin.forms import (
 from app.services.analytics_service import get_dashboard_metrics
 from app.services.storage import save_image_file
 from app.services.whatsapp import clean_phone_number
-from app.services.pdf_service import generate_enquiry_pdf
+from app.services.pdf_service import generate_enquiry_pdf, generate_payment_invoice_pdf
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -598,6 +598,26 @@ def enquiry_pdf(enquiry_id):
     )
 
 
+@admin_bp.route('/enquiries/<int:enquiry_id>/invoice')
+@login_required
+def enquiry_invoice(enquiry_id):
+    enquiry = db.get_or_404(Enquiry, enquiry_id)
+    stage = request.args.get('stage', 'deposit').strip().lower()
+    if stage not in {'deposit', 'balance'}:
+        abort(400)
+    try:
+        pdf_buffer = generate_payment_invoice_pdf(enquiry, stage=stage)
+    except ValueError as exc:
+        flash(str(exc), 'warning')
+        return redirect(url_for('admin.enquiry_detail', enquiry_id=enquiry.id))
+    return send_file(
+        pdf_buffer,
+        as_attachment=True,
+        download_name=f"Invoice_{enquiry.reference_code}_{stage}.pdf",
+        mimetype='application/pdf'
+    )
+
+
 # ==========================================
 # TESTIMONIALS MANAGEMENT
 # ==========================================
@@ -682,11 +702,11 @@ def settings():
     ]
 
     default_faqs = [
-        ("How long does it take to deliver my website?", "Starter and standard catalog websites are typically completed within 5 to 10 business days once you supply your logos, product photos, and business details. Complex custom web applications take 2 to 4 weeks depending on scope."),
+        ("How long does it take to deliver my website?", "Delivery time depends on the selected package and confirmed project scope. The delivery clock starts after the commitment deposit and receipt of the required logos, text, product photos, and business details."),
         ("Can I request custom features not shown in the catalogue?", "Absolutely! Our catalogue showcases proven starting points, but every project can be customized with specific payment gateways, wholesale pricing, booking engines, or custom dashboards."),
-        ("Will my website work properly on mobile phones?", "Yes. In Nigeria and globally, over 80% of e-commerce traffic originates from mobile devices. Every website we build is rigorously tested across iPhones, Android devices, tablets, and desktop computers."),
-        ("Can I update prices and upload new products myself later?", "Yes. We provide an intuitive administrative dashboard where you or your staff can add products, change prices, update phone numbers, and view customer inquiries without touching any code."),
-        ("How does payment work?", "We typically operate on a milestone structure: 50% commitment deposit to commence work, and the remaining 50% upon final staging review and handover of your live domain.")
+        ("Will my website work properly on mobile phones?", "Yes. We build responsive layouts and check the agreed pages across common mobile, tablet, and desktop screen sizes before launch."),
+        ("Can I update prices and upload new products myself later?", "Content-management access depends on the selected package and agreed scope. A dedicated admin dashboard is available as a separately priced add-on or as part of a custom project; it is not included in every package."),
+        ("How does payment work?", "We require a 50% deposit before work begins. The remaining 50% is due after you approve the staging version and before production launch and final handover.")
     ]
 
     if form.validate_on_submit():
@@ -717,7 +737,7 @@ def settings():
 
         # Promo banner
         form.promo_banner_active.data = SiteSetting.get('promo_banner_active', 'true').lower() == 'true'
-        form.promo_banner_text.data = SiteSetting.get('promo_banner_text', 'Special Offer: Free Domain Name & SSL Included With Any Package This Month!')
+        form.promo_banner_text.data = SiteSetting.get('promo_banner_text', 'Introductory catalogue website pricing. Domain registration and hosting are billed separately.')
         form.promo_banner_badge.data = SiteSetting.get('promo_banner_badge', 'LIMITED PROMO')
         form.promo_banner_link.data = SiteSetting.get('promo_banner_link', '/calculator')
 
