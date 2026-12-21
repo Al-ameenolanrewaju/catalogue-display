@@ -89,7 +89,7 @@ Before presenting these as client-ready examples:
 4. Legal professional reviews Terms, Privacy Policy and Agreement.
 5. Confirm business identity, contact details, tax and invoice particulars.
 6. Verify all five showcase repositories and their deployment configuration; review the four open draft PRs separately.
-7. Create an isolated staging service and separate staging PostgreSQL database following docs/staging-environment-runbook.md; do not use production credentials or data. Then test the complete customer journey.
+7. Run the no-new-database test process in docs/staging-environment-runbook.md using local SQLite with synthetic data and GitHub Actions. Hosted staging is deferred; do not create a database or alter production infrastructure. Record hosted acceptance testing as an outstanding release limitation.
 8. Update existing production package/add-on records via Admin only after approved release; never rely on seed data to overwrite existing records.
 9. Confirm backup and rollback plan, environment variables, domain/SSL, email delivery and monitoring.
 10. Obtain explicit release approval before merging to master or triggering production deployment.
@@ -99,10 +99,10 @@ Before presenting these as client-ready examples:
 - Catalogue repository: https://github.com/Al-ameenolanrewaju/catalogue-display
 - Working branch: feat/apexcraft-legal-pages
 - Draft PR: https://github.com/Al-ameenolanrewaju/catalogue-display/pull/1
-- Latest observed CI run for PR #1: success; Flask test suite reports **13 passed**.
+- Latest observed push and pull-request CI runs for PR #1 on commit `871bbc27816be2e007b4b7c64bd69fa2d11b7294`: both completed successfully. The known Flask test suite reports **13 passed**; verify the job details again after the latest documentation-only commits.
 - PR remains draft, unmerged; master unchanged by this work.
 - Render production service is configured to deploy from `master`; automatic deploy is enabled, and PR previews are disabled. The currently live deploy is still on the existing `master` commit (`2ae5bac24f98fa34d8f584b273860b3310dbf610`).
-- A separate staging service/environment is not currently available in the connected Render workspace. Staging setup requirements and safety runbook are documented in docs/staging-environment-runbook.md. Do not merge until a safe staging service and isolated database are provisioned.
+- No hosted staging environment is approved. Under the user's explicit no-new-database instruction, do not create a database, staging service or change Render infrastructure. Use local SQLite with synthetic data and GitHub Actions as documented in docs/staging-environment-runbook.md. Hosted acceptance testing remains outstanding and must not be represented as passed.
 - The existing seed showroom records use third-party ThemeForest preview URLs and fictional concepts; these do not represent the five actual catalogue repositories. See docs/showcase-repository-verification.md.
 - Render production deployment: not triggered.
 
