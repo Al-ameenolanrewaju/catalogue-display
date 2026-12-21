@@ -39,7 +39,7 @@
 
 ## 4. Showroom and sample websites
 
-The five actual catalogue repositories are clothing, furniture, phones/gadgets, electronics and cars. See docs/showcase-repository-verification.md. The current seed data contains fictional showroom concepts with third-party ThemeForest preview URLs; these are not the five actual projects and must not be presented as ApexCraft-built live demos.
+The five actual catalogue repositories are clothing, furniture, phones/gadgets, electronics and cars. See docs/showcase-repository-verification.md. The current seed data contains fictional showroom concepts with third-party ThemeForest preview URLs; these are not the five actual projects and must not be presented as ApexCraft-built live demos. New seed runs no longer add fictional testimonial entries, and the homepage no longer displays hard-coded fallback reviews. Existing database testimonial rows have not been accessed or changed and still require an Admin audit before launch.
 
 | Showcase | Repository | Current verification |
 |---|---|---|
@@ -68,7 +68,7 @@ Before presenting these as client-ready examples:
 | TikTok | Not confirmed | Create/optimise profile and publish genuine screen-recorded demos. |
 | LinkedIn | Not confirmed | Prepare company/founder descriptions and publish verified project examples. |
 | WhatsApp Business | Not confirmed | Configure greeting, away message, quick replies, catalogue and business hours. |
-| Testimonials | Pending | Obtain from real paying clients only, with permission. |
+| Testimonials | Code safeguard added; existing records unaudited | New seeds no longer insert fictional reviews; homepage renders only Admin-managed records. Audit existing records and retain only genuine, permissioned client feedback. |
 
 ## 6. Lead generation and launch
 
