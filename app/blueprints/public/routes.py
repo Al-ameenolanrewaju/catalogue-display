@@ -215,6 +215,7 @@ def enquire():
             ("Initial catalogue size", clean_field('catalogue_size', 100)),
             ("Target launch date", clean_field('target_launch_date', 30)),
             ("Reference website", clean_field('reference_website', 500)),
+            ("Privacy consent", f"Accepted at {datetime.now(timezone.utc).isoformat()}"),
         ]
         structured_brief = "\n".join(f"{label}: {value}" for label, value in intake_fields if value)
         additional_requirements = "\n\n".join(part for part in (structured_brief, additional_requirements) if part)
