@@ -188,6 +188,7 @@ def test_enquiry_submission_and_whatsapp(client):
     assert enquiry.status == EnquiryStatus.NEW
     assert 'Industry: Fashion retail' in enquiry.additional_requirements
     assert 'Initial catalogue size: 11–30 items' in enquiry.additional_requirements
+    assert 'Privacy consent: Accepted at ' in enquiry.additional_requirements
     assert len(enquiry.addons) == 1
 
     # Verify calculated estimate
