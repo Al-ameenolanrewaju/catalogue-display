@@ -4,7 +4,7 @@
 
 ## 1. Lead intake and qualification
 
-Capture:
+Use `docs/client-content-intake-questionnaire.md` to collect the brief after qualification. Store the completed response and supplied assets in the restricted client folder, not in a public GitHub issue. Capture:
 - Client's full name, business name, WhatsApp number and email.
 - Industry and primary website goal.
 - Catalogue concept or design reference selected.
@@ -46,6 +46,8 @@ The remaining 50% is due after staging approval and before production launch and
 ## 4. Project workspace
 
 Create one project record and one private client folder.
+
+Create one private GitHub Project for internal work tracking when the repository owner enables/authorises the Projects capability. The board has not yet been created; the current GitHub integration exposes issue management but no project-board creation action. Until then, use the issue templates in `.github/ISSUE_TEMPLATE/` and the status field below to track work without claiming a board exists.
 
 Suggested project board columns:
 1. New lead
@@ -105,6 +107,17 @@ The package's post-launch period covers bug fixes for agreed deliverables only. 
 Offer the optional ₦30,000/month maintenance retainer only under a separate written acceptance. It includes up to 3 hours of minor updates plus the checks listed in docs/pricing-maintenance-and-delivery.md. Hosting, domain and paid third-party services remain separate.
 
 ## 8. Project tools
+
+### GitHub issue templates
+
+The repository now includes:
+- `client-project.yml` — a client project summary with package, scope reference, stage and control checks.
+- `task.yml` — a delivery task with acceptance criteria, owner and due date.
+- `bug.yml` — a reproducible defect / QA finding with severity and evidence.
+- `config.yml` — disables blank issues and reminds users to keep private client details out of GitHub.
+
+Use one parent client-project issue and link child task / defect issues to it. Keep client legal documents, payment evidence, personal contact details and all credentials in restricted systems. GitHub issues should contain only an internal project reference and the minimum non-sensitive summary needed for team coordination.
+
 
 Keep the operating stack lightweight:
 - **Project tracking:** GitHub Projects or Issues, one project per client, with clear task owners and due dates.
