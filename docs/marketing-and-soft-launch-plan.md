@@ -92,3 +92,6 @@ Google's current Business Profile eligibility guidance says a business must make
 - https://support.google.com/business/answer/3038177
 
 No social account has been created, claimed, or modified during this research.
+
+### Nigerian trademark clearance
+The public-web check is only preliminary and cannot establish whether the name is legally available. The Nigerian Industrial Property Office advises conducting an availability search before registration; its guidance says the search checks existing records and helps identify similar marks that may block registration. Arrange a formal search through the Registry or an accredited trademark agent before committing to the name or filing. Official guidance: https://nipo.gov.ng/advice.jsp and https://nipo.gov.ng/faqs.jsp. The official IPO Nigeria portal also provides an Availability Search service: https://iponigeria.fmiti.gov.ng/.
