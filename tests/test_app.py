@@ -467,11 +467,11 @@ def test_testimonials_crud_and_rendering(client):
     """Verifies that testimonials render on homepage and can be managed via Admin CRUD."""
     from app.models import Testimonial
 
-    # 1. Homepage shows testimonials
+    # 1. No fabricated testimonials appear before a real review is added.
     res = client.get('/')
     assert res.status_code == 200
-    assert b"What Business Owners Say" in res.data
-    assert b"Funke Adeleke" in res.data
+    assert b"What Business Owners Say" not in res.data
+    assert b"Funke Adeleke" not in res.data
 
     # 2. Admin login & access testimonials list
     client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
@@ -492,6 +492,11 @@ def test_testimonials_crud_and_rendering(client):
     }, follow_redirects=True)
     assert create_res.status_code == 200
     assert b"Kola Motors Ltd" in create_res.data
+
+    # A testimonial entered by Admin is then rendered publicly.
+    public_home = client.get('/')
+    assert b"What Business Owners Say" in public_home.data
+    assert b"Kolawole Johnson" in public_home.data
 
     test_item = Testimonial.query.filter_by(client_name='Kolawole Johnson').first()
     assert test_item is not None
