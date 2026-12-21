@@ -158,6 +158,7 @@ def test_enquiry_submission_and_whatsapp(client):
         'full_name': 'Adebayo Johnson',
         'business_name': 'Adebayo Global Ltd',
         'whatsapp_number': '08023456789',
+        'privacy_consent': 'yes',
         'email': 'adebayo@gmail.com',
         'website_id': str(project.id),
         'package_id': str(package.id),
@@ -208,6 +209,7 @@ def test_enquiry_rejects_invalid_email_and_unavailable_selections(client, app):
         'full_name': 'Test Lead',
         'business_name': 'Test Business',
         'whatsapp_number': '08012345678',
+        'privacy_consent': 'yes',
         'package_id': str(package.id),
     }
 
