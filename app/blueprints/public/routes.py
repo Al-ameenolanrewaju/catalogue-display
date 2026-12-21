@@ -224,6 +224,10 @@ def enquire():
             flash('Please complete your Name, Business Name, and WhatsApp number.', 'danger')
             return redirect(request.url)
 
+        if request.form.get('privacy_consent') != 'yes':
+            flash('Please review and accept the Privacy Policy before submitting your enquiry.', 'danger')
+            return redirect(request.url)
+
         if not re.fullmatch(r"[+0-9() .-]{7,50}", whatsapp_number):
             flash('Please enter a valid WhatsApp number, including its country code where necessary.', 'danger')
             return redirect(request.url)
