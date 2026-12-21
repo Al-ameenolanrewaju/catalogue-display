@@ -29,7 +29,7 @@
 
 | Workstream | Status | Evidence / next action |
 |---|---|---|
-| Enquiry intake | Implemented on branch | Structured project brief fields added to enquiry page. Test validation and storage in staging. |
+| Enquiry intake | Implemented; CI verification pending | Server-side checks now validate required contact details, WhatsApp number, optional email, active package/add-on selections and published showcase selections. The form requires explicit project-contact privacy consent (not marketing consent). Test submissions use SQLite only; no production DB or real email/WhatsApp dispatch is used for testing. |
 | Qualification and quotation workflow | Documented | docs/client-onboarding-and-delivery-workflow.md. |
 | Project tracking | Issue templates added; board pending | Added client-project, task and defect issue forms under `.github/ISSUE_TEMPLATE/`. The connected GitHub tools expose issue management but not project-board creation; no board is claimed as created. Create/enable a private Project board when owner-level Projects access is available. |
 | Client content collection | Template added | `docs/client-content-intake-questionnaire.md` now captures client identity, goals, signed scope, brand assets, page content, catalogue data, integrations, rights and readiness. Still needs a real-client dry run. |
@@ -39,7 +39,7 @@
 
 ## 4. Showroom and sample websites
 
-The five actual catalogue repositories are clothing, furniture, phones/gadgets, electronics and cars. See docs/showcase-repository-verification.md. The current seed data contains fictional showroom concepts with third-party ThemeForest preview URLs; these are not the five actual projects and must not be presented as ApexCraft-built live demos. New seed runs no longer add fictional testimonial entries, and the homepage no longer displays hard-coded fallback reviews. Existing database testimonial rows have not been accessed or changed and still require an Admin audit before launch.
+The five actual catalogue repositories are clothing, furniture, phones/gadgets, electronics and cars. See docs/showcase-repository-verification.md. Older production databases may still contain fictional showroom concepts with third-party ThemeForest preview URLs; these are not the five actual projects and must not be presented as ApexCraft-built live demos. Normal seed runs now skip fictional showcase projects and testimonials; synthetic showcase fixtures are restricted to Flask TESTING mode. Homepage and catalogue show a clear empty state when no verified projects are published. Existing database showcase/testimonial rows have not been accessed or changed and still require a read-only Admin audit before launch.
 
 | Showcase | Repository | Current verification |
 |---|---|---|
@@ -61,7 +61,7 @@ Before presenting these as client-ready examples:
 | Workstream | Status | Next action |
 |---|---|---|
 | About, FAQs and legal routes | Added on PR branch | Staging review and legal review. |
-| Contact page and enquiry form | Updated on PR branch | Verify form delivery, WhatsApp number, email, spam protection and consent text. |
+| Contact page and enquiry form | Updated on PR branch; CI verification pending | Added required project-contact privacy consent, server-side validation for phone/email and active selections, and HTML escaping for user-provided content in Resend emails. Confirmation copy no longer promises a two-hour response or calls a planning estimate an official proposal. Verify email delivery and business contact details with controlled test accounts before launch. |
 | Portfolio/showcase | Needs correction | Five real repositories are documented in docs/showcase-repository-verification.md, but public deployment URLs are not verified. Existing seeded ThemeForest concepts/testimonial-like records require audit before public launch. |
 | Google Business Profile | Not confirmed | Create/claim only if eligible; verify name, address/service area and contact details. |
 | Instagram | Not confirmed | Create/optimise professional profile and add showroom link. |
