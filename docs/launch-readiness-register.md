@@ -1,6 +1,6 @@
 # ApexCraft Studios — Launch Readiness Register
 
-**Updated:** 20 December 2026  
+**Updated:** 21 December 2026  
 **Status:** Internal working register. No PR has been merged and no Render deployment has been triggered.
 
 ## 1. Commercial foundations
@@ -29,7 +29,7 @@
 
 | Workstream | Status | Evidence / next action |
 |---|---|---|
-| Enquiry intake | Implemented; CI verification pending | Server-side checks now validate required contact details, WhatsApp number, optional email, active package/add-on selections and published showcase selections. The form requires explicit project-contact privacy consent (not marketing consent), and the acceptance timestamp is retained in the existing enquiry brief field without adding a database column. Test submissions use SQLite only; no production DB or real email/WhatsApp dispatch is used for testing. |
+| Enquiry intake | Implemented; automated tests passed | Server-side checks now validate required contact details, WhatsApp number, optional email, active package/add-on selections and published showcase selections. The form requires explicit project-contact privacy consent (not marketing consent), and the acceptance timestamp is retained in the existing enquiry brief field without adding a database column. Test submissions use in-memory SQLite only; no production DB, real email or real WhatsApp dispatch is used for testing. |
 | Qualification and quotation workflow | Documented | docs/client-onboarding-and-delivery-workflow.md. |
 | Project tracking | Issue templates added; board pending | Added client-project, task and defect issue forms under `.github/ISSUE_TEMPLATE/`. The connected GitHub tools expose issue management but not project-board creation; no board is claimed as created. Create/enable a private Project board when owner-level Projects access is available. |
 | Client content collection | Template added | `docs/client-content-intake-questionnaire.md` now captures client identity, goals, signed scope, brand assets, page content, catalogue data, integrations, rights and readiness. Still needs a real-client dry run. |
@@ -61,7 +61,7 @@ Before presenting these as client-ready examples:
 | Workstream | Status | Next action |
 |---|---|---|
 | About, FAQs and legal routes | Added on PR branch | Staging review and legal review. |
-| Contact page and enquiry form | Updated on PR branch; CI verification pending | Added required project-contact privacy consent, server-side validation for phone/email and active selections, and HTML escaping for user-provided content in Resend emails. Confirmation copy no longer promises a two-hour response or calls a planning estimate an official proposal. Verify email delivery and business contact details with controlled test accounts before launch. |
+| Contact page and enquiry form | Updated on PR branch; automated verification passed | Added required project-contact privacy consent, server-side validation for phone/email and active selections, and HTML escaping for user-provided content in Resend emails. Confirmation copy no longer promises a two-hour response or calls a planning estimate an official proposal. The Resend integration is covered with mocked success responses and missing-key handling in the automated suite; no real email was sent. Verify delivery to controlled test accounts and confirm business contact details before launch. |
 | Portfolio/showcase | Needs correction | Five real repositories are documented in docs/showcase-repository-verification.md, but public deployment URLs are not verified. Existing seeded ThemeForest concepts/testimonial-like records require audit before public launch. |
 | Google Business Profile | Not confirmed | Create/claim only if eligible; verify name, address/service area and contact details. |
 | Instagram | Not confirmed | Create/optimise professional profile and add showroom link. |
@@ -99,7 +99,7 @@ Before presenting these as client-ready examples:
 - Catalogue repository: https://github.com/Al-ameenolanrewaju/catalogue-display
 - Working branch: feat/apexcraft-legal-pages
 - Draft PR: https://github.com/Al-ameenolanrewaju/catalogue-display/pull/1
-- Latest observed push and pull-request CI runs for PR #1 on commit `871bbc27816be2e007b4b7c64bd69fa2d11b7294`: both completed successfully. The known Flask test suite reports **13 passed**; verify the job details again after the latest documentation-only commits.
+- Latest push and pull-request CI runs for PR #1 on commit `f365d0120a5c8dfdd199aef2edc4345fcc31faf4`: both completed successfully. The pull-request Flask test job log confirms **14 passed in 3.34s**, including mocked Resend dispatch, missing API-key handling, enquiry validation, invoice PDFs and malformed PDF markup escaping.
 - PR remains draft, unmerged; master unchanged by this work.
 - Render production service is configured to deploy from `master`; automatic deploy is enabled, and PR previews are disabled. The currently live deploy is still on the existing `master` commit (`2ae5bac24f98fa34d8f584b273860b3310dbf610`).
 - No hosted staging environment is approved. Under the user's explicit no-new-database instruction, do not create a database, staging service or change Render infrastructure. Use local SQLite with synthetic data and GitHub Actions as documented in docs/staging-environment-runbook.md. Hosted acceptance testing remains outstanding and must not be represented as passed.
