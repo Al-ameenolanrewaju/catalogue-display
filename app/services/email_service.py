@@ -32,8 +32,6 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
         os.environ.get('ADMIN_EMAIL', SiteSetting.get('contact_email', 'admin@apexcraft.ng'))
     ).strip()
 
-    subject = f"🔥 New Website Lead: {safe_business_name} ({safe_full_name})"
-
     # Format addons
     addons_list = [ea.add_on.name for ea in enquiry.addons if ea.add_on] if hasattr(enquiry, 'addons') and enquiry.addons else []
     addons_str = ", ".join(addons_list) if addons_list else "None selected"
@@ -55,7 +53,7 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
     safe_addons = escape(str(addons_str))
     safe_requirements = escape(str(enquiry.additional_requirements or ''))
     safe_reference = escape(str(enquiry.reference_code))
-
+    subject = f"🔥 New Website Lead: {safe_business_name} ({safe_full_name})"
 
     html_content = f"""
     <!DOCTYPE html>
