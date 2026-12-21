@@ -29,7 +29,7 @@
 
 | Workstream | Status | Evidence / next action |
 |---|---|---|
-| Enquiry intake | Implemented; CI verification pending | Server-side checks now validate required contact details, WhatsApp number, optional email, active package/add-on selections and published showcase selections. The form requires explicit project-contact privacy consent (not marketing consent). Test submissions use SQLite only; no production DB or real email/WhatsApp dispatch is used for testing. |
+| Enquiry intake | Implemented; CI verification pending | Server-side checks now validate required contact details, WhatsApp number, optional email, active package/add-on selections and published showcase selections. The form requires explicit project-contact privacy consent (not marketing consent), and the acceptance timestamp is retained in the existing enquiry brief field without adding a database column. Test submissions use SQLite only; no production DB or real email/WhatsApp dispatch is used for testing. |
 | Qualification and quotation workflow | Documented | docs/client-onboarding-and-delivery-workflow.md. |
 | Project tracking | Issue templates added; board pending | Added client-project, task and defect issue forms under `.github/ISSUE_TEMPLATE/`. The connected GitHub tools expose issue management but not project-board creation; no board is claimed as created. Create/enable a private Project board when owner-level Projects access is available. |
 | Client content collection | Template added | `docs/client-content-intake-questionnaire.md` now captures client identity, goals, signed scope, brand assets, page content, catalogue data, integrations, rights and readiness. Still needs a real-client dry run. |
