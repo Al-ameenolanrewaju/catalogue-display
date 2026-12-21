@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import re
 from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, jsonify, make_response, send_file
 from sqlalchemy import or_
 from app.extensions import db
@@ -7,7 +8,7 @@ from app.models import (
     Enquiry, EnquiryAddOn, EnquiryStatus, SiteSetting, Testimonial
 )
 from app.services.analytics_service import record_project_view
-from app.services.whatsapp import build_whatsapp_link, generate_whatsapp_message
+from app.services.whatsapp import build_whatsapp_link, generate_whatsapp_message, clean_phone_number
 from app.services.email_service import send_admin_enquiry_alert, send_client_confirmation_email
 from app.services.pdf_service import generate_enquiry_pdf
 
@@ -190,48 +191,82 @@ def enquire():
     all_addons = AddOn.query.filter_by(is_active=True).order_by(AddOn.display_order.asc()).all()
 
     if request.method == 'POST':
-        full_name = request.form.get('full_name', '').strip()
-        business_name = request.form.get('business_name', '').strip()
-        whatsapp_number = request.form.get('whatsapp_number', '').strip()
-        email = request.form.get('email', '').strip() or None
-        
+        def clean_field(name, limit):
+            value = request.form.get(name, '').strip()
+            value = ''.join(ch for ch in value if ch >= ' ' or ch in '\\n\\t')
+            return value[:limit]
+
+        full_name = clean_field('full_name', 120)
+        business_name = clean_field('business_name', 150)
+        whatsapp_number = clean_field('whatsapp_number', 50)
+        email = clean_field('email', 120) or None
+
         website_id_val = request.form.get('website_id', '').strip()
-        website_id = int(website_id_val) if website_id_val and website_id_val.isdigit() else None
-        
         package_id_val = request.form.get('package_id', '').strip()
-        package_id = int(package_id_val) if package_id_val and package_id_val.isdigit() else None
+        website_id = int(website_id_val) if website_id_val.isdigit() else None
+        package_id = int(package_id_val) if package_id_val.isdigit() else None
 
-        additional_requirements = request.form.get('additional_requirements', '').strip()
+        additional_requirements = clean_field('additional_requirements', 10000)
         intake_fields = [
-            ("Industry", request.form.get('industry', '').strip()),
-            ("Primary website goal", request.form.get('primary_goal', '').strip()),
-            ("Current domain", request.form.get('current_domain', '').strip()),
-            ("Content readiness", request.form.get('content_readiness', '').strip()),
-            ("Initial catalogue size", request.form.get('catalogue_size', '').strip()),
-            ("Target launch date", request.form.get('target_launch_date', '').strip()),
-            ("Reference website", request.form.get('reference_website', '').strip()),
+            ("Industry", clean_field('industry', 150)),
+            ("Primary website goal", clean_field('primary_goal', 200)),
+            ("Current domain", clean_field('current_domain', 255)),
+            ("Content readiness", clean_field('content_readiness', 200)),
+            ("Initial catalogue size", clean_field('catalogue_size', 100)),
+            ("Target launch date", clean_field('target_launch_date', 30)),
+            ("Reference website", clean_field('reference_website', 500)),
         ]
-        structured_brief = "\n".join(f"{label}: {value}" for label, value in intake_fields if value)
-        additional_requirements = "\n\n".join(part for part in (structured_brief, additional_requirements) if part)
-        estimated_budget = request.form.get('estimated_budget', '').strip() or None
+        structured_brief = "\\n".join(f"{label}: {value}" for label, value in intake_fields if value)
+        additional_requirements = "\\n\\n".join(part for part in (structured_brief, additional_requirements) if part)
+        estimated_budget = clean_field('estimated_budget', 100) or None
 
-        # Validation
         if not full_name or not business_name or not whatsapp_number:
             flash('Please complete your Name, Business Name, and WhatsApp number.', 'danger')
             return redirect(request.url)
 
-        # Selected add-ons
-        selected_addon_ids = request.form.getlist('addon_ids')
+        if not re.fullmatch(r"[+0-9() .-]{7,50}", whatsapp_number):
+            flash('Please enter a valid WhatsApp number, including its country code where necessary.', 'danger')
+            return redirect(request.url)
+        normalized_phone = clean_phone_number(whatsapp_number)
+        if not 10 <= len(normalized_phone) <= 15:
+            flash('Please enter a valid WhatsApp number, including its country code where necessary.', 'danger')
+            return redirect(request.url)
 
-        # Calculate estimated total
+        if email:
+            from email_validator import validate_email, EmailNotValidError
+            try:
+                email = validate_email(email, check_deliverability=False).normalized
+            except EmailNotValidError:
+                flash('Please enter a valid email address or leave the email field empty.', 'danger')
+                return redirect(request.url)
+
+        if website_id is not None:
+            selected_website = WebsiteProject.query.filter_by(id=website_id, is_published=True).first()
+            if not selected_website:
+                flash('The selected website concept is no longer available. Please choose another option.', 'danger')
+                return redirect(request.url)
+
+        if package_id is not None:
+            selected_package = Package.query.filter_by(id=package_id, is_active=True).first()
+            if not selected_package:
+                flash('The selected package is unavailable. Please choose another option.', 'danger')
+                return redirect(request.url)
+
+        selected_addon_ids = request.form.getlist('addon_ids')
+        if len(selected_addon_ids) > 30 or any(not item.isdigit() for item in selected_addon_ids):
+            flash('Please review your selected add-ons and try again.', 'danger')
+            return redirect(request.url)
+        addon_ids = list(dict.fromkeys(int(item) for item in selected_addon_ids))
+        selected_addons = AddOn.query.filter(AddOn.id.in_(addon_ids), AddOn.is_active.is_(True)).all() if addon_ids else []
+        if len(selected_addons) != len(addon_ids):
+            flash('One or more selected add-ons are unavailable. Please refresh the page and try again.', 'danger')
+            return redirect(request.url)
+
         calculated_estimate = 0.0
         has_estimate = False
-
-        if package_id:
-            pkg = db.session.get(Package, package_id)
-            if pkg and pkg.price:
-                calculated_estimate += float(pkg.price)
-                has_estimate = True
+        if package_id is not None and selected_package.price is not None:
+            calculated_estimate += float(selected_package.price)
+            has_estimate = True
 
         enquiry = Enquiry(
             reference_code=Enquiry.generate_reference(),
@@ -248,28 +283,20 @@ def enquire():
         db.session.add(enquiry)
         db.session.flush()
 
-        for addon_id_str in selected_addon_ids:
-            try:
-                aid = int(addon_id_str)
-                addon_obj = db.session.get(AddOn, aid)
-                if addon_obj:
-                    price_val = float(addon_obj.price) if addon_obj.price is not None else None
-                    if price_val:
-                        calculated_estimate += price_val
-                        has_estimate = True
-                    ea = EnquiryAddOn(
-                        enquiry_id=enquiry.id,
-                        add_on_id=aid,
-                        price_at_enquiry=price_val
-                    )
-                    db.session.add(ea)
-            except (ValueError, TypeError):
-                continue
+        for addon_obj in selected_addons:
+            price_val = float(addon_obj.price) if addon_obj.price is not None else None
+            if price_val is not None:
+                calculated_estimate += price_val
+                has_estimate = True
+            db.session.add(EnquiryAddOn(
+                enquiry_id=enquiry.id,
+                add_on_id=addon_obj.id,
+                price_at_enquiry=price_val
+            ))
 
         enquiry.calculated_estimate = calculated_estimate if has_estimate else None
         db.session.commit()
 
-        # Send email alerts via Resend (safely guarded)
         try:
             brand_name = SiteSetting.get('brand_name', 'ApexCraft Studios')
             send_admin_enquiry_alert(enquiry, brand_name=brand_name)
