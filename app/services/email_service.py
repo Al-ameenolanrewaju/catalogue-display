@@ -153,6 +153,15 @@ def send_client_confirmation_email(enquiry, brand_name=None):
     if not brand_name:
         brand_name = SiteSetting.get('brand_name', 'ApexCraft Studios')
 
+    safe_brand_name = escape(str(brand_name))
+    safe_full_name = escape(str(enquiry.full_name))
+    safe_business_name = escape(str(enquiry.business_name))
+    safe_whatsapp_number = escape(str(enquiry.whatsapp_number))
+    safe_package_name = escape(str(enquiry.package.name if enquiry.package else "Custom Website Project"))
+    estimate_str = f"₦{enquiry.calculated_estimate:,.0f}" if enquiry.calculated_estimate else "Quote Upon Review"
+    safe_estimate = escape(str(estimate_str))
+    safe_reference = escape(str(enquiry.reference_code))
+
     from_email = os.environ.get('RESEND_FROM_EMAIL', 'onboarding@resend.dev').strip()
     subject = f"We Received Your Website Inquiry — {safe_brand_name}"
 
