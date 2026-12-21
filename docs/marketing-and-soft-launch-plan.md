@@ -80,3 +80,15 @@ Track weekly:
 - Actual hours spent per package.
 
 Do not judge the launch only by follower count. Track qualified enquiries and paid projects.
+
+## Brand and channel verification — 21 December 2026
+
+A public search found an existing web-design business using the closely related name **Apexcraft Technologies** at https://apexcraftstudio.com/. Its published positioning overlaps with website design and development. This is a potential brand-confusion issue, not a legal determination of trademark ownership or infringement. Before creating or promoting new social profiles, check the intended trading name, domain ownership, relevant Nigerian trademark records and the availability of distinct social handles. Do not imply affiliation with the other business.
+
+The same search did not establish verified official Instagram, TikTok or LinkedIn profiles for ApexCraft Studios. Treat all social handles as unclaimed/unverified until checked and controlled by the owner.
+
+Google's current Business Profile eligibility guidance says a business must make in-person contact with customers during stated hours; online-only businesses are ineligible. Do not create a Google Business Profile unless ApexCraft actually meets the storefront or eligible service-area requirements. A virtual office or unsupported address must not be used. See:
+- https://support.google.com/business/answer/13763036
+- https://support.google.com/business/answer/3038177
+
+No social account has been created, claimed, or modified during this research.
