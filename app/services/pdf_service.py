@@ -136,18 +136,18 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     valid_until = (enquiry.created_at + timedelta(days=14)).strftime('%B %d, %Y') if enquiry.created_at else (datetime.now(timezone.utc) + timedelta(days=14)).strftime('%B %d, %Y')
 
     header_left = [
-        Paragraph(f"<b>{brand_name}</b>", brand_title_style),
-        Paragraph(f"{brand_tagline}", tagline_style),
-        Paragraph(f"{contact_email} &bull; {contact_phone}", tagline_style),
-        Paragraph(f"{office_address}", tagline_style),
+        Paragraph(f"<b>{escape(str(brand_name))}</b>", brand_title_style),
+        Paragraph(escape(str(brand_tagline)), tagline_style),
+        Paragraph(f"{escape(str(contact_email))} &bull; {escape(str(contact_phone))}", tagline_style),
+        Paragraph(escape(str(office_address)), tagline_style),
     ]
 
     header_right = [
         Paragraph("PROJECT PROPOSAL &amp; QUOTE", doc_title_style),
-        Paragraph(f"<b>Reference:</b> #{enquiry.reference_code}", doc_meta_style),
+        Paragraph(f"<b>Reference:</b> #{escape(str(enquiry.reference_code))}", doc_meta_style),
         Paragraph(f"<b>Date Issued:</b> {created_date}", doc_meta_style),
         Paragraph(f"<b>Valid Until:</b> {valid_until}", doc_meta_style),
-        Paragraph(f"<b>Status:</b> {enquiry.status}", doc_meta_style),
+        Paragraph(f"<b>Status:</b> {escape(str(enquiry.status))}", doc_meta_style),
     ]
 
     header_table = Table([[header_left, header_right]], colWidths=[320, 200])
@@ -163,18 +163,18 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     # 2. Client Profile & Target Website Concept
     client_info = [
         Paragraph("<b>PREPARED FOR:</b>", section_heading),
-        Paragraph(f"<b>Client:</b> {enquiry.full_name}", body_style),
-        Paragraph(f"<b>Business:</b> {enquiry.business_name}", body_style),
-        Paragraph(f"<b>WhatsApp / Phone:</b> {enquiry.whatsapp_number}", body_style),
-        Paragraph(f"<b>Email:</b> {enquiry.email or 'Not provided'}", body_style),
+        Paragraph(f"<b>Client:</b> {escape(str(enquiry.full_name))}", body_style),
+        Paragraph(f"<b>Business:</b> {escape(str(enquiry.business_name))}", body_style),
+        Paragraph(f"<b>WhatsApp / Phone:</b> {escape(str(enquiry.whatsapp_number))}", body_style),
+        Paragraph(f"<b>Email:</b> {escape(str(enquiry.email or 'Not provided'))}", body_style),
     ]
 
     project_concept_title = enquiry.website.title if enquiry.website else "Custom Bespoke Website"
     concept_business = enquiry.website.intended_business_type if enquiry.website else "Digital Commerce / Service"
     project_info = [
         Paragraph("<b>TARGET CONCEPT:</b>", section_heading),
-        Paragraph(f"<b>Selected Concept:</b> {project_concept_title}", body_style),
-        Paragraph(f"<b>Industry Focus:</b> {concept_business}", body_style),
+        Paragraph(f"<b>Selected Concept:</b> {escape(str(project_concept_title))}", body_style),
+        Paragraph(f"<b>Industry Focus:</b> {escape(str(concept_business))}", body_style),
         Paragraph(f"<b>Scope:</b> Turnkey Design, Mobile Optimization &amp; Deployment", body_style),
     ]
 
@@ -216,8 +216,8 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
             pkg_price = current_package_price
         subtotal += pkg_price
         included_features = [feature.feature_text for feature in enquiry.package.features if feature.is_included]
-        feature_markup = '<br/><br/><b>Included scope:</b><br/>' + '<br/>'.join(f'&bull; {feature}' for feature in included_features) if included_features else ''
-        pkg_desc = f"<b>{enquiry.package.name}</b><br/><font color='#57534E'>{enquiry.package.description or 'Website design and development.'}</font>{feature_markup}"
+        feature_markup = '<br/><br/><b>Included scope:</b><br/>' + '<br/>'.join(f'&bull; {escape(str(feature))}' for feature in included_features) if included_features else ''
+        pkg_desc = f"<b>{escape(str(enquiry.package.name))}</b><br/><font color='#57534E'>{escape(str(enquiry.package.description or 'Website design and development.'))}</font>{feature_markup}"
         table_data.append([
             Paragraph(pkg_desc, table_cell),
             Paragraph("Base Package", table_cell),
@@ -237,7 +237,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
         price = ea.price_at_enquiry or (ea.add_on.price if ea.add_on else 0.0) or 0.0
         subtotal += price
         table_data.append([
-            Paragraph(f"<b>Add-on: {addon_name}</b><br/><font color='#57534E'>{addon_desc}</font>", table_cell),
+            Paragraph(f"<b>Add-on: {escape(str(addon_name))}</b><br/><font color='#57534E'>{escape(str(addon_desc))}</font>", table_cell),
             Paragraph("Module Add-on", table_cell),
             Paragraph(f"{currency_symbol}{price:,.2f}" if price else "Included / Quote", table_cell_bold)
         ])
@@ -265,7 +265,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     # 4. Project Notes / Brief
     if enquiry.additional_requirements:
         story.append(Paragraph("<b>CLIENT BRIEF &amp; SPECIAL INSTRUCTIONS:</b>", section_heading))
-        brief_p = Paragraph(f"<i>&ldquo;{enquiry.additional_requirements}&rdquo;</i>", body_muted)
+        brief_p = Paragraph(f"<i>&ldquo;{escape(str(enquiry.additional_requirements))}&rdquo;</i>", body_muted)
         brief_table = Table([[brief_p]], colWidths=[520])
         brief_table.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (-1, -1), light_bg),
@@ -289,9 +289,9 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
 
     bank_info = [
         Paragraph("<b>PAYMENT ACCOUNT DETAILS:</b>", section_heading),
-        Paragraph(f"<b>Bank:</b> {bank_name}", body_style),
-        Paragraph(f"<b>Account Number:</b> {account_number}", body_style),
-        Paragraph(f"<b>Account Name:</b> {account_name}", body_style),
+        Paragraph(f"<b>Bank:</b> {escape(str(bank_name))}", body_style),
+        Paragraph(f"<b>Account Number:</b> {escape(str(account_number))}", body_style),
+        Paragraph(f"<b>Account Name:</b> {escape(str(account_name))}", body_style),
         Paragraph(f"<b>Payment Narration:</b> Ref #{enquiry.reference_code}", body_muted),
     ]
 
@@ -311,7 +311,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
 
     # 6. Sign-off / Next Step CTA
     cta_p = Paragraph(
-        f"<b>Next Steps:</b> To confirm your project slot and initiate development, reach out directly on WhatsApp at <b>{contact_phone}</b> or reply to your confirmation email quoting Reference <b>#{enquiry.reference_code}</b>.",
+        f"<b>Next Steps:</b> To confirm your project slot and initiate development, reach out directly on WhatsApp at <b>{escape(str(contact_phone))}</b> or reply to your confirmation email quoting Reference <b>#{escape(str(enquiry.reference_code))}</b>.",
         body_style
     )
     story.append(cta_p)
