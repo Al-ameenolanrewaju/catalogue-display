@@ -1,7 +1,8 @@
 import os
+from flask import current_app
 from app.extensions import db
 from app.models import (
-    AdminUser, WebsiteCategory, Package, PackageFeature, AddOn, SiteSetting
+    AdminUser, WebsiteCategory, WebsiteProject, Package, PackageFeature, AddOn, SiteSetting
 )
 
 
@@ -201,6 +202,46 @@ def seed_database():
     # Showcase projects are intentionally not seeded. Only publish projects
     # that have been genuinely built, reviewed and approved for public display.
     # Existing database rows are not modified by this seed routine.
+
+    # Automated tests need controlled fixtures to exercise catalogue, detail,
+    # preview and enquiry flows. These synthetic projects are created only when
+    # Flask is explicitly running in TESTING mode; they are never seeded in
+    # normal development or production environments.
+    if current_app.testing:
+        test_projects = [
+            {
+                'title': 'Aura Atelier Luxury Fashion',
+                'slug': 'aura-atelier-luxury-fashion',
+                'category_slug': 'fashion-and-clothing',
+                'intended_business_type': 'Synthetic test fashion store',
+                'short_description': 'Synthetic fixture for automated tests only.',
+                'full_description': 'This is test-only content, not a real client project.',
+                'live_demo_url': 'https://example.test/aura-preview',
+            },
+            {
+                'title': 'Velocity Apex Motors & Dealership',
+                'slug': 'velocity-apex-motors',
+                'category_slug': 'automotive',
+                'intended_business_type': 'Synthetic test dealership',
+                'short_description': 'Synthetic fixture for automated tests only.',
+                'full_description': 'This is test-only content, not a real client project.',
+                'live_demo_url': 'https://example.test/vehicle-preview',
+            },
+        ]
+        for item in test_projects:
+            if not WebsiteProject.query.filter_by(slug=item['slug']).first():
+                category = category_map.get(item['category_slug'])
+                db.session.add(WebsiteProject(
+                    title=item['title'],
+                    slug=item['slug'],
+                    category_id=category.id if category else None,
+                    intended_business_type=item['intended_business_type'],
+                    short_description=item['short_description'],
+                    full_description=item['full_description'],
+                    live_demo_url=item['live_demo_url'],
+                    is_featured=True,
+                    is_published=True,
+                ))
 
     # Testimonials are intentionally not seeded. Only publish reviews received
     # from real clients with their permission through the Admin dashboard.
