@@ -31,8 +31,8 @@
 |---|---|---|
 | Enquiry intake | Implemented on branch | Structured project brief fields added to enquiry page. Test validation and storage in staging. |
 | Qualification and quotation workflow | Documented | docs/client-onboarding-and-delivery-workflow.md. |
-| Project tracking | Proposed | Use GitHub Projects/Issues with a client project board and clear status/owners. Create the actual board and templates. |
-| Client content collection | Documented | Intake checklist includes logo, copy, product data, image rights, domain and reference sites. |
+| Project tracking | Issue templates added; board pending | Added client-project, task and defect issue forms under `.github/ISSUE_TEMPLATE/`. The connected GitHub tools expose issue management but not project-board creation; no board is claimed as created. Create/enable a private Project board when owner-level Projects access is available. |
+| Client content collection | Template added | `docs/client-content-intake-questionnaire.md` now captures client identity, goals, signed scope, brand assets, page content, catalogue data, integrations, rights and readiness. Still needs a real-client dry run. |
 | Revision and approval process | Documented | Consolidated feedback per revision round; staging approval before final payment. |
 | QA and handover | Documented | Repeatable release checklist added in docs/project-qa-and-handover-checklist.md; complete it with evidence for each client project. |
 | Maintenance delivery | Documented | Separate opt-in monthly service; acceptance and monthly report templates now added in docs/maintenance-service-acceptance.md and docs/monthly-maintenance-report.md. |
