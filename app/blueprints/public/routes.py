@@ -193,7 +193,7 @@ def enquire():
     if request.method == 'POST':
         def clean_field(name, limit):
             value = request.form.get(name, '').strip()
-            value = ''.join(ch for ch in value if ch >= ' ' or ch in '\\n\\t')
+            value = ''.join(ch for ch in value if ch >= ' ' or ch in '\n\t')
             return value[:limit]
 
         full_name = clean_field('full_name', 120)
@@ -216,8 +216,8 @@ def enquire():
             ("Target launch date", clean_field('target_launch_date', 30)),
             ("Reference website", clean_field('reference_website', 500)),
         ]
-        structured_brief = "\\n".join(f"{label}: {value}" for label, value in intake_fields if value)
-        additional_requirements = "\\n\\n".join(part for part in (structured_brief, additional_requirements) if part)
+        structured_brief = "\n".join(f"{label}: {value}" for label, value in intake_fields if value)
+        additional_requirements = "\n\n".join(part for part in (structured_brief, additional_requirements) if part)
         estimated_budget = clean_field('estimated_budget', 100) or None
 
         if not full_name or not business_name or not whatsapp_number:
