@@ -196,7 +196,7 @@ def send_client_confirmation_email(enquiry, brand_name=None):
           <div>&bull; <strong>Package:</strong> {safe_package_name}</div>
           <div>&bull; <strong>Estimated Investment:</strong> {safe_estimate}</div>
           <div>&bull; <strong>Reference Code:</strong> {safe_reference}</div>
-          <div style="margin-top: 10px; font-size: 13px; color: #B8860B;">&bull; An official PDF proposal is generated for your reference.</div>
+          <div style="margin-top: 10px; font-size: 13px; color: #B8860B;">&bull; You can download a PDF estimate from your enquiry confirmation page. Final scope and pricing are confirmed separately.</div>
         </div>
 
         <p class="lead"><strong>What happens next?</strong><br>
