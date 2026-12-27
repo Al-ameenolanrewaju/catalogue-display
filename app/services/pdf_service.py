@@ -27,7 +27,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
     brand_name = SiteSetting.get('brand_name', 'PageBuilders')
     brand_tagline = SiteSetting.get('brand_tagline', 'Premium Website Showroom & Client Acquisition Platform')
     contact_phone = SiteSetting.get('contact_phone', '+234 803 928 1144')
-    contact_email = SiteSetting.get('contact_email', 'hello@your-verified-domain.example')
+    contact_email = SiteSetting.get('contact_email', '')
     office_address = SiteSetting.get('office_address', '')
     currency_symbol = SiteSetting.get('currency_symbol', '₦')
     bank_name = SiteSetting.get('bank_name', '')
