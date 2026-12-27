@@ -45,7 +45,7 @@ def test_public_routes(client):
     # About and dedicated FAQ pages
     about_res = client.get('/about')
     assert about_res.status_code == 200
-    assert b"About ApexCraft" in about_res.data
+    assert b"About GRIDLINE" in about_res.data
     faqs_res = client.get('/faqs')
     assert faqs_res.status_code == 200
     assert b"Frequently Asked Questions" in faqs_res.data
@@ -196,7 +196,7 @@ def test_enquiry_submission_and_whatsapp(client):
     assert enquiry.calculated_estimate == expected_total
 
     # Verify WhatsApp message generator
-    wa_msg = generate_whatsapp_message(enquiry, brand_name='ApexCraft')
+    wa_msg = generate_whatsapp_message(enquiry, brand_name='GRIDLINE')
     assert "Adebayo Global Ltd" in wa_msg
     assert enquiry.reference_code in wa_msg
     assert package.name in wa_msg
@@ -417,14 +417,14 @@ def test_resend_email_service(app, monkeypatch):
         monkeypatch.setattr(resend.Emails, 'send', mock_send)
 
         # Test admin alert
-        assert send_admin_enquiry_alert(enquiry, brand_name="ApexCraft Studios") is True
+        assert send_admin_enquiry_alert(enquiry, brand_name="GRIDLINE Studios") is True
         assert len(sent_calls) == 1
         assert "New Website Lead" in sent_calls[0]["subject"]
         assert sent_calls[0]["to"] == ["staff@test.com"]
         assert enquiry.full_name in sent_calls[0]["html"]
 
         # Test client confirmation
-        assert send_client_confirmation_email(enquiry, brand_name="ApexCraft Studios") is True
+        assert send_client_confirmation_email(enquiry, brand_name="GRIDLINE Studios") is True
         assert len(sent_calls) == 2
         assert "We Received Your Website Inquiry" in sent_calls[1]["subject"]
         assert sent_calls[1]["to"] == [enquiry.email]
@@ -567,13 +567,13 @@ def test_promo_banner_functionality(client):
     # 2. Admin disables promo banner (checkbox unchecked in browser means key is omitted)
     client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
     settings_data = {
-        'brand_name': 'ApexCraft Studios',
+        'brand_name': 'GRIDLINE Studios',
         'brand_tagline': 'Turn Browsers Into Buyers',
         'hero_title': 'Your Business Deserves More',
         'hero_subtitle': 'Professional websites designed to help businesses.',
         'whatsapp_number': '2348000000000',
         'contact_phone': '+234 800 000 0000',
-        'contact_email': 'hello@apexcraft.ng',
+        'contact_email': 'hello@gridline.com.ng',
         'office_address': 'Lagos, Nigeria',
         'currency_symbol': '₦',
         # promo_banner_active omitted to simulate unchecked checkbox
