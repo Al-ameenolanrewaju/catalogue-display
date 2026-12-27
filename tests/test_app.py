@@ -158,6 +158,11 @@ def test_showcase_detail_and_live_preview(client):
     assert preview_res.status_code == 200
     assert b"Live Interactive Demo" in preview_res.data
     assert b'data-demo-url="https://example.test/aura-preview"' in res.data
+    assert b"https://example.test/aura-preview" in res.data
+    assert b"preview.ng" not in res.data
+    assert b"open the demo in a new tab" in preview_res.data
+    assert b"Open demo" in preview_res.data
+    assert b"d-none d-sm-inline-flex" not in preview_res.data
     assert b"allow-popups-to-escape-sandbox" in preview_res.data
     assert b"allow-top-navigation-by-user-activation" in preview_res.data
 
