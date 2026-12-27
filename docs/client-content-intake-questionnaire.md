@@ -1,4 +1,4 @@
-# GRIDLINE — Client Content Intake Questionnaire
+# PageBuilders — Client Content Intake Questionnaire
 
 > Send one copy to the nominated client contact after the agreement and deposit process is underway. Collect only information needed for the agreed project. Do not request passwords, card details, bank credentials or one-time codes in this document. Use secure provider invitations for account access.
 
@@ -164,6 +164,6 @@ Role:
 Confirmation date:
 Approval reference / email thread:
 
-GRIDLINE intake owner:
+PageBuilders intake owner:
 Date received:
 Internal review notes:
