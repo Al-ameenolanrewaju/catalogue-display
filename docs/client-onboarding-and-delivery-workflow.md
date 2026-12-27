@@ -1,4 +1,4 @@
-# ApexCraft Studios — Client Onboarding and Delivery Workflow
+# GRIDLINE — Client Onboarding and Delivery Workflow
 
 **Internal operating procedure.** Use this checklist for each client project. Do not begin chargeable development until the accepted quotation/agreement and initial payment are recorded.
 
