@@ -39,7 +39,7 @@ def inject_site_settings():
         'hero_subtitle': SiteSetting.get('hero_subtitle', 'Professional websites designed to help Nigerian and global businesses showcase products, build credibility, and generate paying customers 24/7.'),
         'whatsapp_number': SiteSetting.get('whatsapp_number', '2348039281144'),
         'contact_phone': SiteSetting.get('contact_phone', '+234 803 928 1144'),
-        'contact_email': SiteSetting.get('contact_email', 'hello@your-verified-domain.example'),
+        'contact_email': SiteSetting.get('contact_email', ''),
         'office_address': SiteSetting.get('office_address', ''),
         'currency_symbol': SiteSetting.get('currency_symbol', '₦'),
         'instagram_url': SiteSetting.get('instagram_url', '#'),
