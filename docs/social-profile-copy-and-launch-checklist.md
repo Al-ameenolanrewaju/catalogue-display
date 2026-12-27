@@ -1,8 +1,8 @@
-# PageBuilders — Social Profile Copy and Launch Checklist
+# GRIDLINE — Social Profile Copy and Launch Checklist
 
 ## Brand positioning
 
-PageBuilders builds catalogue-first and business websites for retailers, product brands, service businesses and growing companies. The core promise is a clear, mobile-friendly place for customers to browse products or services and make enquiries.
+GRIDLINE builds catalogue-first and business websites for retailers, product brands, service businesses and growing companies. The core promise is a clear, mobile-friendly place for customers to browse products or services and make enquiries.
 
 Do not claim guaranteed sales, rankings, response times, years of experience or client results unless independently verified.
 
@@ -20,19 +20,19 @@ Catalogue sites • Business websites • Custom builds
 Nigeria | Explore packages: [PUBLIC WEBSITE DOMAIN]
 
 ### LinkedIn company description
-PageBuilders designs and develops catalogue-first websites, business websites and custom digital projects. We help businesses organise their products and services into responsive online experiences with clear enquiry paths. Projects are scoped in writing with transparent package limits, revision rounds, delivery estimates and handover terms.
+GRIDLINE designs and develops catalogue-first websites, business websites and custom digital projects. We help businesses organise their products and services into responsive online experiences with clear enquiry paths. Projects are scoped in writing with transparent package limits, revision rounds, delivery estimates and handover terms.
 
 ### WhatsApp Business description
-PageBuilders builds catalogue websites and business websites. Browse our design concepts, compare packages and request a written project quotation. Domain, hosting and advanced integrations are scoped separately where applicable.
+GRIDLINE builds catalogue websites and business websites. Browse our design concepts, compare packages and request a written project quotation. Domain, hosting and advanced integrations are scoped separately where applicable.
 
 ### Google Business Profile description
-PageBuilders provides website design and development services, with a focus on product catalogues, business websites and custom digital projects. We help businesses organise product and service information into mobile-friendly websites with clear customer enquiry paths. Contact us to discuss your project scope and receive a written quotation.
+GRIDLINE provides website design and development services, with a focus on product catalogues, business websites and custom digital projects. We help businesses organise product and service information into mobile-friendly websites with clear customer enquiry paths. Contact us to discuss your project scope and receive a written quotation.
 
-**Google Business Profile eligibility check:** Create or claim a profile only if PageBuilders meets Google's rules for a business that makes in-person contact with customers or operates as an eligible service-area business. Do not publish a virtual office, private residential address or unsupported service area. If the business is online-only and does not meet eligibility rules, do not create a profile.
+**Google Business Profile eligibility check:** Create or claim a profile only if GRIDLINE meets Google's rules for a business that makes in-person contact with customers or operates as an eligible service-area business. Do not publish a virtual office, private residential address or unsupported service area. If the business is online-only and does not meet eligibility rules, do not create a profile.
 
 ## Content launch sequence
 
-1. Introduce PageBuilders and the website catalogue.
+1. Introduce GRIDLINE and the website catalogue.
 2. Walk through the clothing demo.
 3. Walk through the furniture demo.
 4. Walk through the phones/gadgets demo.
