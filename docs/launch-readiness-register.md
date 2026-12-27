@@ -1,4 +1,4 @@
-# ApexCraft Studios — Launch Readiness Register
+# GRIDLINE — Launch Readiness Register
 
 **Updated:** 21 December 2026  
 **Status:** Internal working register. No PR has been merged and no Render deployment has been triggered.
@@ -39,7 +39,7 @@
 
 ## 4. Showroom and sample websites
 
-The five actual catalogue repositories are clothing, furniture, phones/gadgets, electronics and cars. See docs/showcase-repository-verification.md. Older production databases may still contain fictional showroom concepts with third-party ThemeForest preview URLs; these are not the five actual projects and must not be presented as ApexCraft-built live demos. Normal seed runs now skip fictional showcase projects and testimonials; synthetic showcase fixtures are restricted to Flask TESTING mode. Homepage and catalogue show a clear empty state when no verified projects are published. Existing database showcase/testimonial rows have not been accessed or changed and still require a read-only Admin audit before launch.
+The five actual catalogue repositories are clothing, furniture, phones/gadgets, electronics and cars. See docs/showcase-repository-verification.md. Older production databases may still contain fictional showroom concepts with third-party ThemeForest preview URLs; these are not the five actual projects and must not be presented as GRIDLINE-built live demos. Normal seed runs now skip fictional showcase projects and testimonials; synthetic showcase fixtures are restricted to Flask TESTING mode. Homepage and catalogue show a clear empty state when no verified projects are published. Existing database showcase/testimonial rows have not been accessed or changed and still require a read-only Admin audit before launch.
 
 | Showcase | Repository | Current verification |
 |---|---|---|
@@ -63,14 +63,14 @@ Before presenting these as client-ready examples:
 | About, FAQs and legal routes | Added on PR branch | Staging review and legal review. |
 | Contact page and enquiry form | Updated on PR branch; automated verification passed | Added required project-contact privacy consent, server-side validation for phone/email and active selections, and HTML escaping for user-provided content in Resend emails. Confirmation copy no longer promises a two-hour response or calls a planning estimate an official proposal. The Resend integration is covered with mocked success responses and missing-key handling in the automated suite; no real email was sent. Verify delivery to controlled test accounts and confirm business contact details before launch. |
 | Portfolio/showcase | Needs correction | Five real repositories are documented in docs/showcase-repository-verification.md, but public deployment URLs are not verified. Existing seeded ThemeForest concepts/testimonial-like records require audit before public launch. |
-| Google Business Profile | Eligibility gate identified | Google requires in-person customer contact during stated hours; online-only businesses are ineligible. Create only if ApexCraft qualifies as a real storefront or eligible service-area business; never use a virtual/unsupported address. |
-| Instagram | Not confirmed | Public search did not establish an official ApexCraft Studios account. Verify handle availability and distinct brand identity before creating. |
-| TikTok | Not confirmed | Public search did not establish an official ApexCraft Studios account. Verify handle availability and distinct brand identity before creating. |
-| LinkedIn | Not confirmed | Public search did not establish an official ApexCraft Studios page. Verify handle/name availability and distinct brand identity before creating. |
+| Google Business Profile | Eligibility gate identified | Google requires in-person customer contact during stated hours; online-only businesses are ineligible. Create only if GRIDLINE qualifies as a real storefront or eligible service-area business; never use a virtual/unsupported address. |
+| Instagram | Not confirmed | Public search did not establish an official GRIDLINE account. Verify handle availability and distinct brand identity before creating. |
+| TikTok | Not confirmed | Public search did not establish an official GRIDLINE account. Verify handle availability and distinct brand identity before creating. |
+| LinkedIn | Not confirmed | Public search did not establish an official GRIDLINE page. Verify handle/name availability and distinct brand identity before creating. |
 | WhatsApp Business | Not confirmed | Configure greeting, away message, quick replies, catalogue and business hours. |
 | Testimonials | Code safeguard added; existing records unaudited | New seeds no longer insert fictional reviews; homepage renders only Admin-managed records. Audit existing records and retain only genuine, permissioned client feedback. |
 
-A public search also found a closely related web-design business using the name Apexcraft Technologies at https://apexcraftstudio.com/. This creates a potential brand-confusion risk, not a legal finding. See docs/marketing-and-soft-launch-plan.md; complete a name/domain/trademark/handle review before spending on public promotion. No profiles were created or modified.\n\n## 6. Lead generation and launch
+GRIDLINE is the selected trading brand and gridline.com.ng is the intended website domain. This repository update does not constitute CAC, trademark or domain-ownership clearance. Before public promotion, verify the registered business identity, domain ownership and DNS/SSL, Nigerian trademark position, and distinct social handles. No social profiles have been created or modified.\n\n## 6. Lead generation and launch
 
 - Initial Abuja prospect research is in docs/prospect-list-and-launch-offer.md. Treat it as a research shortlist, not verified active buying intent. Recheck every business, website status and contact before outreach.
 - No prospects have been contacted as part of this register.
