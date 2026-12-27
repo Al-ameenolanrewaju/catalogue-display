@@ -727,7 +727,7 @@ def settings():
         form.hero_subtitle.data = SiteSetting.get('hero_subtitle', 'Professional websites designed to help businesses showcase products, reach customers and grow online.')
         form.whatsapp_number.data = SiteSetting.get('whatsapp_number', '2348039281144')
         form.contact_phone.data = SiteSetting.get('contact_phone', '+234 803 928 1144')
-        form.contact_email.data = SiteSetting.get('contact_email', 'hello@your-verified-domain.example')
+        form.contact_email.data = SiteSetting.get('contact_email', '')
         form.office_address.data = SiteSetting.get('office_address', '')
         form.currency_symbol.data = SiteSetting.get('currency_symbol', '₦')
         form.instagram_url.data = SiteSetting.get('instagram_url', '')
