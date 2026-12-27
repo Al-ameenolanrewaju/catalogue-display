@@ -22,19 +22,19 @@ def seed_database():
 
     # 2. Site Settings (Brand identity)
     default_settings = [
-        ('brand_name', 'ApexCraft Studios', 'Configurable Brand Name'),
+        ('brand_name', 'GRIDLINE', 'Configurable Brand Name'),
         ('brand_tagline', 'Turn Browsers Into Buyers With High-Converting Websites', 'Brand Tagline'),
         ('hero_title', 'Your Business Deserves More Than Just a Social Media Page.', 'Hero Main Headline'),
         ('hero_subtitle', 'Professional websites designed to help Nigerian and global businesses showcase products, build rock-solid credibility, and generate paying customers 24/7.', 'Hero Supporting Copy'),
         ('whatsapp_number', '2348039281144', 'Main Business WhatsApp for Direct Inquiries'),
         ('contact_phone', '+234 803 928 1144', 'Public Phone Number'),
-        ('contact_email', 'hello@apexcraft.ng', 'Public Contact Email'),
-        ('office_address', 'Admiralty Way, Lekki Phase 1, Lagos, Nigeria', 'Office / City Location'),
+        ('contact_email', 'hello@gridline.com.ng', 'Public Contact Email'),
+        ('office_address', '',, 'Office / City Location'),
         ('currency_symbol', '₦', 'Default Currency Symbol'),
-        ('instagram_url', 'https://instagram.com', 'Instagram Profile'),
-        ('twitter_url', 'https://twitter.com', 'X / Twitter Profile'),
-        ('linkedin_url', 'https://linkedin.com', 'LinkedIn Profile'),
-        ('facebook_url', 'https://facebook.com', 'Facebook Page')
+        ('instagram_url', '', 'Instagram Profile'),
+        ('twitter_url', '', 'X / Twitter Profile'),
+        ('linkedin_url', '', 'LinkedIn Profile'),
+        ('facebook_url', '', 'Facebook Page')
     ]
     for key, val, desc in default_settings:
         if not db.session.get(SiteSetting, key):
