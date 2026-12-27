@@ -47,7 +47,7 @@ A high-converting, standalone website sales catalogue and digital showroom desig
   - Unique enquiry reference code generation (e.g. `ENQ-2026-XXXX`).
   - Instant redirection to confirmation screen with a pre-formatted click-to-chat WhatsApp button:
     ```
-    👋 *New Website Enquiry - ApexCraft Studios*
+    👋 *New Website Enquiry - GRIDLINE*
     📋 *Reference:* #ENQ-2026-XXXX
     👤 *Client Name:* Emeka Adeleke
     🏢 *Business:* Luxe Atelier
@@ -140,7 +140,7 @@ DATABASE_URL=sqlite:///catalogue.db
 # Default Admin Credentials
 ADMIN_USERNAME=admin
 ADMIN_EMAIL=admin@catalogue.com
-ADMIN_PASSWORD=AdminSecure2026!
+ADMIN_PASSWORD=use-a-unique-random-password
 ```
 
 ### 3. Initialize & Seed Database
@@ -157,7 +157,7 @@ Open your browser at:
 - **Public Showroom:** [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
 - **Admin Dashboard:** [http://127.0.0.1:5000/admin/login](http://127.0.0.1:5000/admin/login)
   - **Username:** `admin` (or `admin@catalogue.com`)
-  - **Password:** `AdminSecure2026!`
+  - **Password:** Set privately in your local `.env` file; never commit it.
 
 ---
 
