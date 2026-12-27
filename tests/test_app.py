@@ -19,7 +19,7 @@ class TestConfig(Config):
 
 @pytest.fixture
 def app(monkeypatch):
-    monkeypatch.setenv('ADMIN_PASSWORD', 'gridline-test-only-password')
+    monkeypatch.setenv('ADMIN_PASSWORD', 'pagebuilders-test-only-password')
     app = create_app(TestConfig)
     with app.app_context():
         db.create_all()
@@ -46,7 +46,7 @@ def test_public_routes(client):
     # About and dedicated FAQ pages
     about_res = client.get('/about')
     assert about_res.status_code == 200
-    assert b"About GRIDLINE" in about_res.data
+    assert b"About PageBuilders" in about_res.data
     faqs_res = client.get('/faqs')
     assert faqs_res.status_code == 200
     assert b"Frequently Asked Questions" in faqs_res.data
@@ -197,7 +197,7 @@ def test_enquiry_submission_and_whatsapp(client):
     assert enquiry.calculated_estimate == expected_total
 
     # Verify WhatsApp message generator
-    wa_msg = generate_whatsapp_message(enquiry, brand_name='GRIDLINE')
+    wa_msg = generate_whatsapp_message(enquiry, brand_name='PageBuilders')
     assert "Adebayo Global Ltd" in wa_msg
     assert enquiry.reference_code in wa_msg
     assert package.name in wa_msg
@@ -235,7 +235,7 @@ def test_enquiry_rejects_invalid_email_and_unavailable_selections(client, app):
 
 
 def test_admin_can_download_deposit_and_balance_invoices(client, app):
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'pagebuilders-test-only-password'}, follow_redirects=True)
     with app.app_context():
         package = Package.query.filter_by(slug='standard').first()
         enquiry = Enquiry(
@@ -273,7 +273,7 @@ def test_admin_authentication_and_dashboard(client):
     assert b"Invalid username/email or password" in bad_login.data
 
     # Login with correct credentials
-    good_login = client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
+    good_login = client.post('/admin/login', data={'identity': 'admin', 'password': 'pagebuilders-test-only-password'}, follow_redirects=True)
     assert good_login.status_code == 200
     assert b"Dashboard Overview" in good_login.data
     assert b"Published Showcases" in good_login.data
@@ -282,7 +282,7 @@ def test_admin_authentication_and_dashboard(client):
 def test_admin_crud_operations(client):
     """Tests administrative CRUD: websites, categories, packages, add-ons, enquiry updates, and settings."""
     # Login first
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'pagebuilders-test-only-password'}, follow_redirects=True)
 
     # 1. Create a new website showcase
     new_website_data = {
@@ -418,14 +418,14 @@ def test_resend_email_service(app, monkeypatch):
         monkeypatch.setattr(resend.Emails, 'send', mock_send)
 
         # Test admin alert
-        assert send_admin_enquiry_alert(enquiry, brand_name="GRIDLINE Studios") is True
+        assert send_admin_enquiry_alert(enquiry, brand_name="PageBuilders") is True
         assert len(sent_calls) == 1
         assert "New Website Lead" in sent_calls[0]["subject"]
         assert sent_calls[0]["to"] == ["staff@test.com"]
         assert enquiry.full_name in sent_calls[0]["html"]
 
         # Test client confirmation
-        assert send_client_confirmation_email(enquiry, brand_name="GRIDLINE Studios") is True
+        assert send_client_confirmation_email(enquiry, brand_name="PageBuilders") is True
         assert len(sent_calls) == 2
         assert "We Received Your Website Inquiry" in sent_calls[1]["subject"]
         assert sent_calls[1]["to"] == [enquiry.email]
@@ -490,7 +490,7 @@ def test_pdf_proposal_generation(client):
     assert res.data.startswith(b'%PDF')
 
     # 2. Admin download
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'pagebuilders-test-only-password'}, follow_redirects=True)
     admin_pdf_res = client.get(f'/admin/enquiries/{enquiry.id}/pdf')
     assert admin_pdf_res.status_code == 200
     assert admin_pdf_res.headers['Content-Type'] == 'application/pdf'
@@ -508,7 +508,7 @@ def test_testimonials_crud_and_rendering(client):
     assert b"Funke Adeleke" not in res.data
 
     # 2. Admin login & access testimonials list
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'pagebuilders-test-only-password'}, follow_redirects=True)
     list_res = client.get('/admin/testimonials')
     assert list_res.status_code == 200
     assert b"Client Testimonials &amp; Reviews" in list_res.data
@@ -566,15 +566,15 @@ def test_promo_banner_functionality(client):
     assert b"Domain registration and hosting are billed separately" in res.data
 
     # 2. Admin disables promo banner (checkbox unchecked in browser means key is omitted)
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'pagebuilders-test-only-password'}, follow_redirects=True)
     settings_data = {
-        'brand_name': 'GRIDLINE Studios',
+        'brand_name': 'PageBuilders',
         'brand_tagline': 'Turn Browsers Into Buyers',
         'hero_title': 'Your Business Deserves More',
         'hero_subtitle': 'Professional websites designed to help businesses.',
         'whatsapp_number': '2348000000000',
         'contact_phone': '+234 800 000 0000',
-        'contact_email': 'hello@gridline.com.ng',
+        'contact_email': 'hello@your-verified-domain.example',
         'office_address': 'Lagos, Nigeria',
         'currency_symbol': '₦',
         # promo_banner_active omitted to simulate unchecked checkbox
