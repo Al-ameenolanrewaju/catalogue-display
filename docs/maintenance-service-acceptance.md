@@ -1,4 +1,4 @@
-# PageBuilders — Monthly Website Maintenance Acceptance
+# GRIDLINE — Monthly Website Maintenance Acceptance
 
 > Complete a separate copy for each client. This is a service template, not legal advice. Have the final terms reviewed by a Nigerian legal professional before use.
 
@@ -41,7 +41,7 @@ The client will:
 - Retain ownership and billing responsibility for the domain, hosting and third-party accounts unless expressly agreed otherwise.
 - Provide timely access and content, using secure account invitations where possible.
 - Keep account recovery details and payment methods current.
-- Notify PageBuilders promptly about suspected compromise, outages or unauthorised changes.
+- Notify GRIDLINE promptly about suspected compromise, outages or unauthorised changes.
 - Maintain lawful rights to all supplied text, images, logos and customer data.
 
 ## Access and data handling
@@ -54,7 +54,7 @@ Access will be limited to what is reasonably necessary for the agreed work. Cred
 - Monthly fee due date: [DATE / BILLING CYCLE].
 - Renewal/cancellation notice: [AGREED NOTICE PERIOD].
 - Outstanding invoices and approved extra work remain payable.
-- On termination, PageBuilders will remove its access where practicable and provide the agreed handover notes, subject to payment and lawful retention requirements.
+- On termination, GRIDLINE will remove its access where practicable and provide the agreed handover notes, subject to payment and lawful retention requirements.
 
 ## Acceptance
 
@@ -64,7 +64,7 @@ Signature: ____________________________
 
 Date: _________________________________
 
-For PageBuilders: _________________
+For GRIDLINE: _________________
 
 Signature: ____________________________
 

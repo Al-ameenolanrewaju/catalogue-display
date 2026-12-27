@@ -24,7 +24,7 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
         return False
 
     if not brand_name:
-        brand_name = SiteSetting.get('brand_name', 'PageBuilders')
+        brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
 
     from_email = os.environ.get('RESEND_FROM_EMAIL', 'onboarding@resend.dev').strip()
     admin_email = os.environ.get(
@@ -149,7 +149,7 @@ def send_client_confirmation_email(enquiry, brand_name=None):
         return False
 
     if not brand_name:
-        brand_name = SiteSetting.get('brand_name', 'PageBuilders')
+        brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
 
     safe_brand_name = escape(str(brand_name))
     safe_full_name = escape(str(enquiry.full_name))

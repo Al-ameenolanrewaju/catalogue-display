@@ -1,4 +1,4 @@
-# PageBuilders — Five Showcase Repository Verification
+# GRIDLINE — Five Showcase Repository Verification
 
 **Checked:** 21 December 2026  
 **Purpose:** Distinguish the five actual catalogue projects from the older fictional showroom concepts in the seed database.
@@ -30,12 +30,12 @@ Passing CI does not establish production readiness. Review each diff, configurat
 
 ## Important mismatch in the catalogue showroom seed data
 
-The current `seeds/seed_data.py` contains fictional concepts such as Aura Atelier, VoltGear, NordicLiving and Velocity Apex. Their `live_demo_url` values point to ThemeForest third-party preview pages, not to the five repositories above. They must not be presented as PageBuilders-built, deployed customer-ready demos.
+The current `seeds/seed_data.py` contains fictional concepts such as Aura Atelier, VoltGear, NordicLiving and Velocity Apex. Their `live_demo_url` values point to ThemeForest third-party preview pages, not to the five repositories above. They must not be presented as GRIDLINE-built, deployed customer-ready demos.
 
 The current feature branch no longer seeds fictional showcase projects or testimonials in normal application runs. Synthetic showcase fixtures are created only when Flask is explicitly in TESTING mode so route tests can exercise catalogue, detail, preview and enquiry flows. The homepage and catalogue now show a transparent empty state when there are no verified published projects. Existing database records are not modified by these code changes. Before launch:
 1. Audit existing showcase and testimonial rows through a reviewed, read-only Admin inspection; do not alter database records as part of this preparation work.
 2. Plan any correction of existing fictional showcase/testimonial records through a separately approved Admin workflow after a backup and rollback review.
-3. Do not present third-party template previews as PageBuilders live projects.
+3. Do not present third-party template previews as GRIDLINE live projects.
 4. Add the five real catalogue projects only after their public URLs are deployed and verified.
 5. Use genuine testimonials only with the customer's permission.
 

@@ -20,7 +20,7 @@ def clean_phone_number(phone: str, default_country_code: str = "234") -> str:
     return digits
 
 
-def generate_whatsapp_message(enquiry, brand_name: str = "PageBuilders") -> str:
+def generate_whatsapp_message(enquiry, brand_name: str = "GRIDLINE") -> str:
     """
     Builds a professional, clean WhatsApp message for the enquiry.
     """
@@ -66,7 +66,7 @@ def generate_whatsapp_message(enquiry, brand_name: str = "PageBuilders") -> str:
     return "\n".join(lines)
 
 
-def build_whatsapp_link(phone: str, enquiry, brand_name: str = "PageBuilders") -> str:
+def build_whatsapp_link(phone: str, enquiry, brand_name: str = "GRIDLINE") -> str:
     cleaned_phone = clean_phone_number(phone)
     message = generate_whatsapp_message(enquiry, brand_name)
     encoded_message = urllib.parse.quote(message)

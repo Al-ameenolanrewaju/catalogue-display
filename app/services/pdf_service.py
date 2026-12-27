@@ -24,7 +24,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
         bottomMargin=36
     )
 
-    brand_name = SiteSetting.get('brand_name', 'PageBuilders')
+    brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
     brand_tagline = SiteSetting.get('brand_tagline', 'Premium Website Showroom & Client Acquisition Platform')
     contact_phone = SiteSetting.get('contact_phone', '+234 803 928 1144')
     contact_email = SiteSetting.get('contact_email', '')
@@ -371,7 +371,7 @@ def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
         "PaymentInvoiceRight", parent=body_style, alignment=2, fontName="Helvetica-Bold"
     )
     currency_symbol = SiteSetting.get("currency_symbol", "₦")
-    brand_name = SiteSetting.get("brand_name", 'PageBuilders')
+    brand_name = SiteSetting.get("brand_name", 'GRIDLINE')
     contact_email = SiteSetting.get("contact_email", "")
     contact_phone = SiteSetting.get("contact_phone", "")
     bank_name = SiteSetting.get("bank_name", "")
@@ -435,9 +435,9 @@ def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
         Paragraph(f"Project total: {currency_symbol}{project_total:,.2f}<br/>Amount due in this request: {currency_symbol}{amount_due:,.2f}", muted_style),
         Paragraph("PAYMENT DETAILS", heading_style),
         Paragraph(
-            f"<b>Bank:</b> {escape(bank_name or 'Confirm with PageBuilders')}<br/>"
+            f"<b>Bank:</b> {escape(bank_name or 'Confirm with GRIDLINE')}<br/>"
             f"<b>Account name:</b> {escape(account_name)}<br/>"
-            f"<b>Account number:</b> {escape(account_number or 'Confirm with PageBuilders')}<br/>"
+            f"<b>Account number:</b> {escape(account_number or 'Confirm with GRIDLINE')}<br/>"
             f"<b>Payment narration:</b> {escape(invoice_number)}",
             body_style,
         ),
