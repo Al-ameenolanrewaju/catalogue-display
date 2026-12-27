@@ -308,7 +308,7 @@ def test_admin_crud_operations(client):
     assert b"Check demo URL" in form_res.data
     assert b"dns.google/resolve" in form_res.data
     assert b"Open in new tab" in form_res.data
-    assert b"does not guarantee the server is online" in form_res.data
+    assert b"cannot guarantee the server is online" in form_res.data
 
     # 1. Create a new website showcase
     new_website_data = {
