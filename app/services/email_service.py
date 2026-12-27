@@ -24,12 +24,12 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
         return False
 
     if not brand_name:
-        brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
+        brand_name = SiteSetting.get('brand_name', 'PageBuilders')
 
     from_email = os.environ.get('RESEND_FROM_EMAIL', 'onboarding@resend.dev').strip()
     admin_email = os.environ.get(
         'ADMIN_NOTIFICATION_EMAIL',
-        os.environ.get('ADMIN_EMAIL', SiteSetting.get('contact_email', 'hello@gridline.com.ng'))
+        os.environ.get('ADMIN_EMAIL', SiteSetting.get('contact_email', 'hello@your-verified-domain.example'))
     ).strip()
 
     # Format addons
@@ -149,7 +149,7 @@ def send_client_confirmation_email(enquiry, brand_name=None):
         return False
 
     if not brand_name:
-        brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
+        brand_name = SiteSetting.get('brand_name', 'PageBuilders')
 
     safe_brand_name = escape(str(brand_name))
     safe_full_name = escape(str(enquiry.full_name))
