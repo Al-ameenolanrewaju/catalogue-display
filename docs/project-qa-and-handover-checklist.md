@@ -1,4 +1,4 @@
-# ApexCraft Studios — Project QA and Handover Checklist
+# GRIDLINE — Project QA and Handover Checklist
 
 > Complete for every client build. Record evidence or a test note for each critical item. A checked box means the test was actually completed, not merely planned.
 
