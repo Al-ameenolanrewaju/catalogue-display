@@ -40,8 +40,8 @@
             <div class="row g-3">
               {% for pkg in packages %}
               <div class="col-md-6">
-                <label class="calc-package-card d-block p-3 p-md-4 rounded-3 border position-relative cursor-pointer transition-all h-100 {% if loop.index == 2 %}selected-calc-pkg{% endif %}" data-pkg-id="{{ pkg.id }}" data-pkg-name="{{ pkg.name }}" data-pkg-price="{{ pkg.price or 0 }}">
-                  <input type="radio" name="package_id" value="{{ pkg.id }}" class="d-none" {% if loop.index == 2 %}checked{% endif %}>
+                <label class="calc-package-card d-block p-3 p-md-4 rounded-3 border position-relative cursor-pointer transition-all h-100 {% if pkg.is_recommended %}selected-calc-pkg{% endif %}" data-pkg-id="{{ pkg.id }}" data-pkg-name="{{ pkg.name }}" data-pkg-price="{{ pkg.price or 0 }}">
+                  <input type="radio" name="package_id" value="{{ pkg.id }}" class="d-none" {% if pkg.is_recommended %}checked{% endif %}>
                   <div class="d-flex justify-content-between align-items-start mb-2">
                     <span class="fw-bold font-heading text-charcoal fs-6">{{ pkg.name }}</span>
                     <i class="bi bi-check-circle-fill text-warning fs-5 check-icon"></i>
@@ -185,11 +185,11 @@
               <div class="p-3 bg-light rounded-3 mb-4 small">
                 <div class="d-flex align-items-center gap-2 mb-1 text-charcoal fw-semibold">
                   <i class="bi bi-clock-history text-warning"></i>
-                  <span>5 to 10 Business Days Turnaround</span>
+                  <span>Package-specific delivery timeline</span>
                 </div>
                 <div class="d-flex align-items-center gap-2 text-charcoal fw-semibold">
                   <i class="bi bi-shield-check text-success"></i>
-                  <span>Free SSL, Hosting Setup &amp; Training</span>
+                  <span>Hosting and domain costs are separate</span>
                 </div>
               </div>
 

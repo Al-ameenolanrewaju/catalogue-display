@@ -1,0 +1,57 @@
+name: Delivery task
+description: Track an implementation, content, QA or handover task.
+title: "[TASK] "
+body:
+  - type: input
+    id: project_ref
+    attributes:
+      label: Project reference
+      placeholder: AC-2027-001 or INTERNAL
+    validations:
+      required: true
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: Workstream
+      options:
+        - Discovery / content
+        - Design
+        - Development
+        - Integrations
+        - QA / security
+        - Client review
+        - Launch
+        - Handover
+        - Maintenance
+        - Internal operations
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task and expected outcome
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Write observable checks, not vague completion statements.
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+  - type: input
+    id: due
+    attributes:
+      label: Due date
+      placeholder: YYYY-MM-DD
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / links / blockers
+      description: Do not include credentials, secrets or client personal data.
