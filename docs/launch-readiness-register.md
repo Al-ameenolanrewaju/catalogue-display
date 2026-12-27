@@ -1,6 +1,6 @@
 # GRIDLINE — Launch Readiness Register
 
-**Updated:** 21 December 2026  
+**Updated:** 27 December 2026  
 **Status:** Internal working register. No PR has been merged and no Render deployment has been triggered.
 
 ## 1. Commercial foundations
@@ -70,7 +70,9 @@ Before presenting these as client-ready examples:
 | WhatsApp Business | Not confirmed | Configure greeting, away message, quick replies, catalogue and business hours. |
 | Testimonials | Code safeguard added; existing records unaudited | New seeds no longer insert fictional reviews; homepage renders only Admin-managed records. Audit existing records and retain only genuine, permissioned client feedback. |
 
-GRIDLINE is the selected trading brand and gridline.com.ng is the intended website domain. This repository update does not constitute CAC, trademark or domain-ownership clearance. Before public promotion, verify the registered business identity, domain ownership and DNS/SSL, Nigerian trademark position, and distinct social handles. No social profiles have been created or modified.\n\n## 6. Lead generation and launch
+GRIDLINE is the selected trading brand and gridline.com.ng is the intended website domain. This repository update does not constitute CAC, trademark or domain-ownership clearance. Before public promotion, verify the registered business identity, domain ownership and DNS/SSL, Nigerian trademark position, and distinct social handles. No social profiles have been created or modified.
+
+## 6. Lead generation and launch
 
 - Initial Abuja prospect research is in docs/prospect-list-and-launch-offer.md. Treat it as a research shortlist, not verified active buying intent. Recheck every business, website status and contact before outreach.
 - No prospects have been contacted as part of this register.
