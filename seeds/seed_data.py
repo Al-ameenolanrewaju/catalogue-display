@@ -34,7 +34,7 @@ def seed_database():
         ('hero_subtitle', 'Professional websites designed to help Nigerian and global businesses showcase products, build rock-solid credibility, and generate paying customers 24/7.', 'Hero Supporting Copy'),
         ('whatsapp_number', '2348039281144', 'Main Business WhatsApp for Direct Inquiries'),
         ('contact_phone', '+234 803 928 1144', 'Public Phone Number'),
-        ('contact_email', 'hello@your-verified-domain.example', 'Public Contact Email'),
+        ('contact_email', '', 'Public Contact Email'),
         ('office_address', '', 'Office / City Location'),
         ('currency_symbol', '₦', 'Default Currency Symbol'),
         ('instagram_url', '', 'Instagram Profile'),
