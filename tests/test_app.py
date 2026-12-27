@@ -157,6 +157,9 @@ def test_showcase_detail_and_live_preview(client):
     preview_res = client.get(f'/preview/{project.slug}')
     assert preview_res.status_code == 200
     assert b"Live Interactive Demo" in preview_res.data
+    assert b'data-demo-url="https://example.test/aura-preview"' in res.data
+    assert b"allow-popups-to-escape-sandbox" in preview_res.data
+    assert b"allow-top-navigation-by-user-activation" in preview_res.data
 
 
 def test_enquiry_submission_and_whatsapp(client):

@@ -44,17 +44,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (btnToggleLiveDemo && liveIframe && mainShowcaseImg) {
       let isLiveActive = false;
-      const demoUrl = "{{ project.live_demo_url if project is defined else '' }}";
-
       btnToggleLiveDemo.addEventListener('click', function () {
         isLiveActive = !isLiveActive;
         if (isLiveActive) {
-          if (!liveIframe.getAttribute('src') && window.location.pathname) {
-            // fetch data from current page's target link if present
-            const extLink = document.querySelector('a[title*="external live demo"]');
-            if (extLink && extLink.href) {
-              liveIframe.src = extLink.href;
-            }
+          // Read the URL rendered into this page by Flask. Do not depend on
+          // finding a separate external link or on Jinja inside this static JS file.
+          const demoUrl = liveIframe.dataset.demoUrl;
+          if (demoUrl && (!liveIframe.getAttribute('src') || liveIframe.getAttribute('src') === 'about:blank')) {
+            liveIframe.src = demoUrl;
           }
           liveIframe.classList.remove('d-none');
           mainShowcaseImg.classList.add('d-none');

@@ -110,7 +110,7 @@
   <main class="preview-viewport">
     <div id="iframeWrapper" class="preview-iframe-wrapper">
       {% if project.live_demo_url %}
-      <iframe src="{{ project.live_demo_url }}" title="{{ project.title }} Live Demo" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <iframe src="{{ project.live_demo_url }}" title="{{ project.title }} Live Demo" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
       {% else %}
       <div class="d-flex flex-column align-items-center justify-content-center h-100 bg-white p-4 text-center">
         <img src="{{ project.primary_image_url }}" alt="{{ project.title }}" class="img-fluid rounded-3 shadow mb-4" style="max-height: 450px;">
