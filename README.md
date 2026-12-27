@@ -140,10 +140,12 @@ DATABASE_URL=sqlite:///catalogue.db
 # Default Admin Credentials
 ADMIN_USERNAME=admin
 ADMIN_EMAIL=admin@catalogue.com
-ADMIN_PASSWORD=use-a-unique-random-password
+ADMIN_PASSWORD=choose-a-long-unique-random-password
 ```
 
 ### 3. Initialize & Seed Database
+
+Set a unique `ADMIN_PASSWORD` in `.env` before seeding. The application refuses to create a new admin account with a built-in default password.
 ```bash
 python run.py seed-db
 ```
@@ -157,7 +159,7 @@ Open your browser at:
 - **Public Showroom:** [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
 - **Admin Dashboard:** [http://127.0.0.1:5000/admin/login](http://127.0.0.1:5000/admin/login)
   - **Username:** `admin` (or `admin@catalogue.com`)
-  - **Password:** Set privately in your local `.env` file; never commit it.
+  - **Password:** Set privately in `.env`; use a unique long password and never commit it.
 
 ---
 
