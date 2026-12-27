@@ -16,7 +16,13 @@ def seed_database():
             username=os.environ.get('ADMIN_USERNAME', 'admin'),
             email=os.environ.get('ADMIN_EMAIL', 'admin@catalogue.com')
         )
-        admin_user.set_password(os.environ.get('ADMIN_PASSWORD', 'AdminSecure2026!'))
+        admin_password = os.environ.get('ADMIN_PASSWORD', '').strip()
+        if not admin_password:
+            if current_app.testing:
+                admin_password = 'gridline-test-only-password'
+            else:
+                raise RuntimeError('Set a unique ADMIN_PASSWORD before creating the administrator account.')
+        admin_user.set_password(admin_password)
         db.session.add(admin_user)
         print("Created default admin user.")
 
