@@ -24,14 +24,14 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
         bottomMargin=36
     )
 
-    brand_name = SiteSetting.get('brand_name', 'ApexCraft Studios')
+    brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
     brand_tagline = SiteSetting.get('brand_tagline', 'Premium Website Showroom & Client Acquisition Platform')
     contact_phone = SiteSetting.get('contact_phone', '+234 800 000 0000')
-    contact_email = SiteSetting.get('contact_email', 'hello@apexcraft.ng')
-    office_address = SiteSetting.get('office_address', 'Victoria Island, Lagos, Nigeria')
+    contact_email = SiteSetting.get('contact_email', 'hello@gridline.com.ng')
+    office_address = SiteSetting.get('office_address', '')
     currency_symbol = SiteSetting.get('currency_symbol', '₦')
-    bank_name = SiteSetting.get('bank_name', 'Access Bank / GTBank')
-    account_number = SiteSetting.get('account_number', '0123456789')
+    bank_name = SiteSetting.get('bank_name', '')
+    account_number = SiteSetting.get('account_number', '')
     account_name = SiteSetting.get('account_name', brand_name)
 
     styles = getSampleStyleSheet()
@@ -379,7 +379,7 @@ def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
     account_name = SiteSetting.get("account_name", brand_name)
     issued = datetime.now(timezone.utc)
     due_text = "Before development begins" if stage == "deposit" else "Before production launch and final handover"
-    invoice_number = f"AC-{enquiry.reference_code}-{stage.upper()}"
+    invoice_number = f"GL-{enquiry.reference_code}-{stage.upper()}"
 
     story = [
         Paragraph(brand_name, title_style),
@@ -435,9 +435,9 @@ def generate_payment_invoice_pdf(enquiry, stage: str = "deposit") -> io.BytesIO:
         Paragraph(f"Project total: {currency_symbol}{project_total:,.2f}<br/>Amount due in this request: {currency_symbol}{amount_due:,.2f}", muted_style),
         Paragraph("PAYMENT DETAILS", heading_style),
         Paragraph(
-            f"<b>Bank:</b> {escape(bank_name or 'Confirm with ApexCraft')}<br/>"
+            f"<b>Bank:</b> {escape(bank_name or 'Confirm with GRIDLINE')}<br/>"
             f"<b>Account name:</b> {escape(account_name)}<br/>"
-            f"<b>Account number:</b> {escape(account_number or 'Confirm with ApexCraft')}<br/>"
+            f"<b>Account number:</b> {escape(account_number or 'Confirm with GRIDLINE')}<br/>"
             f"<b>Payment narration:</b> {escape(invoice_number)}",
             body_style,
         ),
