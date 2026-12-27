@@ -721,13 +721,13 @@ def settings():
         return redirect(url_for('admin.settings'))
 
     elif request.method == 'GET':
-        form.brand_name.data = SiteSetting.get('brand_name', 'GRIDLINE')
+        form.brand_name.data = SiteSetting.get('brand_name', 'PageBuilders')
         form.brand_tagline.data = SiteSetting.get('brand_tagline', 'Premium Website Showroom & Client Acquisition Platform')
         form.hero_title.data = SiteSetting.get('hero_title', 'Your Business Deserves More Than Just a Social Media Page.')
         form.hero_subtitle.data = SiteSetting.get('hero_subtitle', 'Professional websites designed to help businesses showcase products, reach customers and grow online.')
         form.whatsapp_number.data = SiteSetting.get('whatsapp_number', '2348039281144')
         form.contact_phone.data = SiteSetting.get('contact_phone', '+234 803 928 1144')
-        form.contact_email.data = SiteSetting.get('contact_email', 'hello@gridline.com.ng')
+        form.contact_email.data = SiteSetting.get('contact_email', 'hello@your-verified-domain.example')
         form.office_address.data = SiteSetting.get('office_address', '')
         form.currency_symbol.data = SiteSetting.get('currency_symbol', '₦')
         form.instagram_url.data = SiteSetting.get('instagram_url', '')
@@ -744,7 +744,7 @@ def settings():
         # Banking
         form.bank_name.data = SiteSetting.get('bank_name', '')
         form.account_number.data = SiteSetting.get('account_number', '')
-        form.account_name.data = SiteSetting.get('account_name', SiteSetting.get('brand_name', 'GRIDLINE'))
+        form.account_name.data = SiteSetting.get('account_name', SiteSetting.get('brand_name', 'PageBuilders'))
 
         for i, (q_def, a_def) in enumerate(default_faqs, 1):
             getattr(form, f'faq_q{i}').data = SiteSetting.get(f'faq_q{i}', q_def)
