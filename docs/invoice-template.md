@@ -1,10 +1,10 @@
-# ApexCraft Studios — Invoice / Payment Request Template
+# GRIDLINE — Invoice / Payment Request Template
 
 > Use only after the quotation and project agreement have been accepted. The admin enquiry screen can generate a 50% deposit or final-balance payment-request PDF for enquiries with a numeric estimate. The PDF download does not store payment status or reconcile bank transactions; verify receipts and payment evidence in the project ledger before issuing the final-balance request. Complete all fields before sending. Confirm applicable tax treatment with a qualified Nigerian tax professional; do not add VAT or tax registration details unless they are accurate and legally applicable.
 
 ## INVOICE
 
-**Service Provider:** ApexCraft Studios  
+**Service Provider:** GRIDLINE  
 **Business address:** [REGISTERED / BUSINESS ADDRESS]  
 **Email / phone:** [CONTACT DETAILS]  
 **Tax identification details (if applicable):** [VERIFIED TIN / REGISTRATION DETAILS]
