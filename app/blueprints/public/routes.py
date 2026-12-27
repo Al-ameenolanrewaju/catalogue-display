@@ -37,7 +37,7 @@ def inject_site_settings():
         'brand_tagline': SiteSetting.get('brand_tagline', 'Turn Browsers Into Buyers With High-Converting Websites'),
         'hero_title': SiteSetting.get('hero_title', 'Your Business Deserves More Than Just a Social Media Page.'),
         'hero_subtitle': SiteSetting.get('hero_subtitle', 'Professional websites designed to help Nigerian and global businesses showcase products, build credibility, and generate paying customers 24/7.'),
-        'whatsapp_number': SiteSetting.get('whatsapp_number', '2348000000000'),
+        'whatsapp_number': SiteSetting.get('whatsapp_number', '2348039281144'),
         'contact_phone': SiteSetting.get('contact_phone', '+234 803 928 1144'),
         'contact_email': SiteSetting.get('contact_email', 'hello@gridline.com.ng'),
         'office_address': SiteSetting.get('office_address', ''),
