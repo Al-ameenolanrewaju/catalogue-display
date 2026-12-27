@@ -29,7 +29,7 @@ def send_admin_enquiry_alert(enquiry, brand_name=None):
     from_email = os.environ.get('RESEND_FROM_EMAIL', 'onboarding@resend.dev').strip()
     admin_email = os.environ.get(
         'ADMIN_NOTIFICATION_EMAIL',
-        os.environ.get('ADMIN_EMAIL', SiteSetting.get('contact_email', 'hello@your-verified-domain.example'))
+        os.environ.get('ADMIN_EMAIL', SiteSetting.get('contact_email', ''))
     ).strip()
 
     # Format addons
