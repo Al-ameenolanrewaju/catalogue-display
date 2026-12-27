@@ -26,7 +26,7 @@ def generate_enquiry_pdf(enquiry) -> io.BytesIO:
 
     brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
     brand_tagline = SiteSetting.get('brand_tagline', 'Premium Website Showroom & Client Acquisition Platform')
-    contact_phone = SiteSetting.get('contact_phone', '+234 800 000 0000')
+    contact_phone = SiteSetting.get('contact_phone', '+234 803 928 1144')
     contact_email = SiteSetting.get('contact_email', 'hello@gridline.com.ng')
     office_address = SiteSetting.get('office_address', '')
     currency_symbol = SiteSetting.get('currency_symbol', '₦')
