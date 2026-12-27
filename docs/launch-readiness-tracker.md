@@ -1,4 +1,4 @@
-# GRIDLINE — Launch Readiness Tracker
+# PageBuilders — Launch Readiness Tracker
 
 **Last reviewed:** 27 December 2026  
 **Release rule:** Do not merge or deploy the catalogue website or the sample storefronts until all required launch gates below are complete and explicitly approved.
@@ -38,7 +38,7 @@ Green CI on a pull-request branch does not mean the fix has been merged or deplo
 - [ ] Legal review completed and approved.
 - [ ] All package and add-on records verified in production Admin.
 - [ ] All five demonstration sites pass their release checks.
-- [ ] GRIDLINE showroom pages, contact form and notification flow pass browser QA.
+- [ ] PageBuilders showroom pages, contact form and notification flow pass browser QA.
 - [ ] Business identity, contact details, social profiles and payment instructions are verified.
 - [ ] Maintenance terms and support hours are accepted.
 - [ ] Project board, secure file storage, invoice/payment ledger and handover process are ready.
