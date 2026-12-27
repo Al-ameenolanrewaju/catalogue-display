@@ -1,6 +1,70 @@
 {% extends "admin/base_admin.html" %}
 
-{% block page_title %}{{ title }}{% endblock %}
+{% block page_title %}{{ title }}
+<script>
+(() => {
+  const input = document.getElementById({{ form.live_demo_url.id|tojson }});
+  const checkButton = document.getElementById('checkDemoUrl');
+  const status = document.getElementById('demoUrlCheckStatus');
+  const openLink = document.getElementById('openDemoUrl');
+  if (!input || !checkButton || !status || !openLink) return;
+
+  let requestNumber = 0;
+  const setStatus = (message, kind) => {
+    status.textContent = message;
+    status.className = 'small mt-2 ' + (kind === 'success' ? 'text-success' : kind === 'error' ? 'text-danger' : 'text-muted');
+  };
+
+  input.addEventListener('input', () => {
+    requestNumber += 1;
+    openLink.classList.add('d-none');
+    setStatus('URL changed. Check it again before saving.', 'muted');
+  });
+
+  checkButton.addEventListener('click', async () => {
+    const raw = input.value.trim();
+    let parsed;
+    try {
+      parsed = new URL(raw);
+      if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname.includes('.')) throw new Error('Invalid URL');
+    } catch (_) {
+      openLink.classList.add('d-none');
+      setStatus('Enter a complete public website URL beginning with https:// or http://.', 'error');
+      input.focus();
+      return;
+    }
+
+    const currentRequest = ++requestNumber;
+    checkButton.disabled = true;
+    setStatus('Checking whether ' + parsed.hostname + ' has a public DNS record…', 'muted');
+    try {
+      const response = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(parsed.hostname) + '&type=A', {
+        headers: { 'Accept': 'application/dns-json' }
+      });
+      if (!response.ok) throw new Error('DNS check service unavailable');
+      const result = await response.json();
+      if (currentRequest !== requestNumber) return;
+      if (result.Status !== 0 || !Array.isArray(result.Answer) || !result.Answer.some(record => record.type === 1 || record.type === 5)) {
+        openLink.classList.add('d-none');
+        setStatus('The domain did not resolve in the public DNS check. Correct the URL or confirm its DNS is configured before publishing.', 'error');
+        return;
+      }
+      openLink.href = parsed.href;
+      openLink.classList.remove('d-none');
+      setStatus('DNS resolves. Now open the website in a new tab and confirm it loads. This check cannot guarantee the server is online or that it allows iframe embedding.', 'success');
+    } catch (_) {
+      if (currentRequest === requestNumber) {
+        openLink.classList.add('d-none');
+        setStatus('Could not complete the DNS check. Try again, or verify the URL manually in a new tab before publishing.', 'error');
+      }
+    } finally {
+      if (currentRequest === requestNumber) checkButton.disabled = false;
+    }
+  });
+})();
+</script>
+
+{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -47,9 +111,19 @@
           </div>
 
           <div class="col-12">
-            <label class="form-label small fw-bold text-charcoal">{{ form.live_demo_url.label.text }}</label>
-            {{ form.live_demo_url(class="form-control", placeholder="https://demo-website.com") }}
-            <small class="text-muted">Working link that will be loaded in the interactive live preview frame.</small>
+            <label class="form-label small fw-bold text-charcoal" for="{{ form.live_demo_url.id }}">{{ form.live_demo_url.label.text }}</label>
+            {{ form.live_demo_url(class="form-control", placeholder="https://your-live-website.com", autocomplete="url", type="url") }}
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+              <button type="button" class="btn btn-sm btn-outline-dark" id="checkDemoUrl">
+                <i class="bi bi-shield-check"></i> Check demo URL
+              </button>
+              <a class="btn btn-sm btn-outline-secondary d-none" id="openDemoUrl" href="#" target="_blank" rel="noopener noreferrer">Open in new tab <i class="bi bi-box-arrow-up-right"></i></a>
+            </div>
+            <div id="demoUrlCheckStatus" class="small mt-2" role="status" aria-live="polite">
+              Check the domain before publishing. A domain that resolves may still block iframe embedding.
+            </div>
+            <small class="text-muted d-block mt-1">Use the actual deployed website URL, not a marketplace preview URL. After the domain check, open the link in a new tab and confirm the website loads. Some websites intentionally refuse embedded previews.</small>
+            {% for error in form.live_demo_url.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
           </div>
 
           <div class="col-12">
