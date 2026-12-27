@@ -18,7 +18,8 @@ class TestConfig(Config):
 
 
 @pytest.fixture
-def app():
+def app(monkeypatch):
+    monkeypatch.setenv('ADMIN_PASSWORD', 'gridline-test-only-password')
     app = create_app(TestConfig)
     with app.app_context():
         db.create_all()
@@ -234,7 +235,7 @@ def test_enquiry_rejects_invalid_email_and_unavailable_selections(client, app):
 
 
 def test_admin_can_download_deposit_and_balance_invoices(client, app):
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
     with app.app_context():
         package = Package.query.filter_by(slug='standard').first()
         enquiry = Enquiry(
@@ -272,7 +273,7 @@ def test_admin_authentication_and_dashboard(client):
     assert b"Invalid username/email or password" in bad_login.data
 
     # Login with correct credentials
-    good_login = client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    good_login = client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
     assert good_login.status_code == 200
     assert b"Dashboard Overview" in good_login.data
     assert b"Published Showcases" in good_login.data
@@ -281,7 +282,7 @@ def test_admin_authentication_and_dashboard(client):
 def test_admin_crud_operations(client):
     """Tests administrative CRUD: websites, categories, packages, add-ons, enquiry updates, and settings."""
     # Login first
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
 
     # 1. Create a new website showcase
     new_website_data = {
@@ -489,7 +490,7 @@ def test_pdf_proposal_generation(client):
     assert res.data.startswith(b'%PDF')
 
     # 2. Admin download
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
     admin_pdf_res = client.get(f'/admin/enquiries/{enquiry.id}/pdf')
     assert admin_pdf_res.status_code == 200
     assert admin_pdf_res.headers['Content-Type'] == 'application/pdf'
@@ -507,7 +508,7 @@ def test_testimonials_crud_and_rendering(client):
     assert b"Funke Adeleke" not in res.data
 
     # 2. Admin login & access testimonials list
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
     list_res = client.get('/admin/testimonials')
     assert list_res.status_code == 200
     assert b"Client Testimonials &amp; Reviews" in list_res.data
@@ -565,7 +566,7 @@ def test_promo_banner_functionality(client):
     assert b"Domain registration and hosting are billed separately" in res.data
 
     # 2. Admin disables promo banner (checkbox unchecked in browser means key is omitted)
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
     settings_data = {
         'brand_name': 'GRIDLINE Studios',
         'brand_tagline': 'Turn Browsers Into Buyers',
