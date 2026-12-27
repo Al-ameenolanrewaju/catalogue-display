@@ -29,7 +29,7 @@ def seed_database():
         ('whatsapp_number', '2348039281144', 'Main Business WhatsApp for Direct Inquiries'),
         ('contact_phone', '+234 803 928 1144', 'Public Phone Number'),
         ('contact_email', 'hello@gridline.com.ng', 'Public Contact Email'),
-        ('office_address', '',, 'Office / City Location'),
+        ('office_address', '', 'Office / City Location'),
         ('currency_symbol', '₦', 'Default Currency Symbol'),
         ('instagram_url', '', 'Instagram Profile'),
         ('twitter_url', '', 'X / Twitter Profile'),
