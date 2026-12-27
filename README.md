@@ -111,7 +111,7 @@ Built according to the PRD's light, premium design language:
 ### 1. Clone & Set Up Virtual Environment
 ```bash
 git clone <repository-url>
-cd "catalogue website"
+cd catalogue-display
 
 # Create virtual environment
 python -m venv .venv
