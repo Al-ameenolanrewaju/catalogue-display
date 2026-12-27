@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private client information
+    url: https://github.com/Al-ameenolanrewaju/catalogue-display
+    about: Do not submit private client information, credentials or payment evidence in public GitHub issues. Use the approved restricted client channel.

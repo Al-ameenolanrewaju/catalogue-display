@@ -1,0 +1,91 @@
+name: Client project
+description: Track a client website project without storing sensitive client information.
+title: "[CLIENT PROJECT] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not enter passwords, API keys, one-time codes, payment-card data, private customer records or other secrets here. Use a restricted client folder for contracts and client content.
+  - type: input
+    id: project_ref
+    attributes:
+      label: Internal project reference
+      placeholder: e.g. AC-2027-001
+    validations:
+      required: true
+  - type: input
+    id: client_label
+    attributes:
+      label: Client / business label
+      description: Use the agreed business label; avoid unnecessary personal data.
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - Basic
+        - Standard
+        - Premium
+        - Enterprise / custom
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Scope / agreement reference
+      description: Link to the restricted record by reference only; do not attach confidential contract content.
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Current stage
+      options:
+        - Lead qualification
+        - Brief review
+        - Quotation sent
+        - Agreement pending
+        - Deposit pending
+        - Content collection
+        - Development
+        - Internal QA
+        - Client review
+        - Final balance pending
+        - Ready to launch
+        - Live / handover
+        - Support
+        - Maintenance
+        - Closed / lost
+    validations:
+      required: true
+  - type: input
+    id: target_date
+    attributes:
+      label: Target delivery date
+      placeholder: YYYY-MM-DD
+  - type: textarea
+    id: scope_summary
+    attributes:
+      label: Scope summary and deliverables
+      description: Summarise approved pages, catalogue limits and add-ons.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_gates
+    attributes:
+      label: Acceptance gates / outstanding blockers
+      description: Include deposit cleared, content readiness, client approvals, QA and final payment status by reference only.
+      render: markdown
+  - type: checkboxes
+    id: controls
+    attributes:
+      label: Project controls
+      options:
+        - label: Signed agreement and scope appendix recorded in restricted storage
+        - label: Deposit receipt reconciled
+        - label: Client content intake completed
+        - label: Client owns / controls domain and hosting accounts
+        - label: No secrets or private customer data stored in this issue

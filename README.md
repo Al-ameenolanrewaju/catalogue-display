@@ -47,7 +47,7 @@ A high-converting, standalone website sales catalogue and digital showroom desig
   - Unique enquiry reference code generation (e.g. `ENQ-2026-XXXX`).
   - Instant redirection to confirmation screen with a pre-formatted click-to-chat WhatsApp button:
     ```
-    👋 *New Website Enquiry - ApexCraft Studios*
+    👋 *New Website Enquiry - PageBuilders*
     📋 *Reference:* #ENQ-2026-XXXX
     👤 *Client Name:* Emeka Adeleke
     🏢 *Business:* Luxe Atelier
@@ -111,7 +111,7 @@ Built according to the PRD's light, premium design language:
 ### 1. Clone & Set Up Virtual Environment
 ```bash
 git clone <repository-url>
-cd "catalogue website"
+cd catalogue-display
 
 # Create virtual environment
 python -m venv .venv
@@ -140,14 +140,16 @@ DATABASE_URL=sqlite:///catalogue.db
 # Default Admin Credentials
 ADMIN_USERNAME=admin
 ADMIN_EMAIL=admin@catalogue.com
-ADMIN_PASSWORD=AdminSecure2026!
+ADMIN_PASSWORD=choose-a-long-unique-random-password
 ```
 
 ### 3. Initialize & Seed Database
+
+Set a unique `ADMIN_PASSWORD` in `.env` before seeding. The application refuses to create a new admin account with a built-in default password.
 ```bash
 python run.py seed-db
 ```
-*This seeds the database with the default admin account, all 7 categories, initial packages (Basic, Standard, Premium, Custom), add-ons, configurable branding, and 7 realistic website showcase concepts.*
+*This seeds the administrator account, seven catalogue categories, initial packages and add-ons, and configurable branding. Real showcase projects and testimonials are not seeded; publish only verified projects and genuine, permissioned reviews through Admin.*
 
 ### 4. Run Development Server
 ```bash
@@ -157,7 +159,7 @@ Open your browser at:
 - **Public Showroom:** [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
 - **Admin Dashboard:** [http://127.0.0.1:5000/admin/login](http://127.0.0.1:5000/admin/login)
   - **Username:** `admin` (or `admin@catalogue.com`)
-  - **Password:** `AdminSecure2026!`
+  - **Password:** Set privately in `.env`; use a unique long password and never commit it.
 
 ---
 
