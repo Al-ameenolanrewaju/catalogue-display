@@ -33,13 +33,13 @@ def inject_site_settings():
             faqs.append({'id': i, 'question': q, 'answer': a})
 
     return {
-        'brand_name': SiteSetting.get('brand_name', 'GRIDLINE'),
+        'brand_name': SiteSetting.get('brand_name', 'PageBuilders'),
         'brand_tagline': SiteSetting.get('brand_tagline', 'Turn Browsers Into Buyers With High-Converting Websites'),
         'hero_title': SiteSetting.get('hero_title', 'Your Business Deserves More Than Just a Social Media Page.'),
         'hero_subtitle': SiteSetting.get('hero_subtitle', 'Professional websites designed to help Nigerian and global businesses showcase products, build credibility, and generate paying customers 24/7.'),
         'whatsapp_number': SiteSetting.get('whatsapp_number', '2348039281144'),
         'contact_phone': SiteSetting.get('contact_phone', '+234 803 928 1144'),
-        'contact_email': SiteSetting.get('contact_email', 'hello@gridline.com.ng'),
+        'contact_email': SiteSetting.get('contact_email', 'hello@your-verified-domain.example'),
         'office_address': SiteSetting.get('office_address', ''),
         'currency_symbol': SiteSetting.get('currency_symbol', '₦'),
         'instagram_url': SiteSetting.get('instagram_url', '#'),
@@ -303,7 +303,7 @@ def enquire():
         db.session.commit()
 
         try:
-            brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
+            brand_name = SiteSetting.get('brand_name', 'PageBuilders')
             send_admin_enquiry_alert(enquiry, brand_name=brand_name)
             if enquiry.email:
                 send_client_confirmation_email(enquiry, brand_name=brand_name)
@@ -326,7 +326,7 @@ def enquire():
 def enquiry_confirmation(reference_code):
     enquiry = Enquiry.query.filter_by(reference_code=reference_code).first_or_404()
     brand_phone = SiteSetting.get('whatsapp_number', '2348000000000')
-    brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
+    brand_name = SiteSetting.get('brand_name', 'PageBuilders')
     whatsapp_url = build_whatsapp_link(brand_phone, enquiry, brand_name)
 
     return render_template(
@@ -473,7 +473,7 @@ def calculator():
 
         # Resend alert emails
         try:
-            brand_name = SiteSetting.get('brand_name', 'GRIDLINE')
+            brand_name = SiteSetting.get('brand_name', 'PageBuilders')
             send_admin_enquiry_alert(enquiry, brand_name=brand_name)
             if enquiry.email:
                 send_client_confirmation_email(enquiry, brand_name=brand_name)
