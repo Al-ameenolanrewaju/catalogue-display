@@ -302,6 +302,14 @@ def test_admin_crud_operations(client):
     # Login first
     client.post('/admin/login', data={'identity': 'admin', 'password': 'gridline-test-only-password'}, follow_redirects=True)
 
+    # The admin form exposes a DNS preflight and a manual-open verification step.
+    form_res = client.get('/admin/websites/new')
+    assert form_res.status_code == 200
+    assert b"Check demo URL" in form_res.data
+    assert b"dns.google/resolve" in form_res.data
+    assert b"Open in new tab" in form_res.data
+    assert b"does not guarantee the server is online" in form_res.data
+
     # 1. Create a new website showcase
     new_website_data = {
         'title': 'Solaris Green Energy Portal',
