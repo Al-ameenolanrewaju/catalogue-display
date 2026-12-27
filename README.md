@@ -149,7 +149,7 @@ Set a unique `ADMIN_PASSWORD` in `.env` before seeding. The application refuses 
 ```bash
 python run.py seed-db
 ```
-*This seeds the database with the default admin account, all 7 categories, initial packages (Basic, Standard, Premium, Custom), add-ons, configurable branding, and 7 realistic website showcase concepts.*
+*This seeds the administrator account, seven catalogue categories, initial packages and add-ons, and configurable branding. Real showcase projects and testimonials are not seeded; publish only verified projects and genuine, permissioned reviews through Admin.*
 
 ### 4. Run Development Server
 ```bash
