@@ -19,7 +19,7 @@ def seed_database():
         admin_password = os.environ.get('ADMIN_PASSWORD', '').strip()
         if not admin_password:
             if current_app.testing:
-                admin_password = 'pagebuilders-test-only-password'
+                admin_password = 'gridline-test-only-password'
             else:
                 raise RuntimeError('Set a unique ADMIN_PASSWORD before creating the administrator account.')
         admin_user.set_password(admin_password)
@@ -28,7 +28,7 @@ def seed_database():
 
     # 2. Site Settings (Brand identity)
     default_settings = [
-        ('brand_name', 'PageBuilders', 'Configurable Brand Name'),
+        ('brand_name', 'GRIDLINE', 'Configurable Brand Name'),
         ('brand_tagline', 'Turn Browsers Into Buyers With High-Converting Websites', 'Brand Tagline'),
         ('hero_title', 'Your Business Deserves More Than Just a Social Media Page.', 'Hero Main Headline'),
         ('hero_subtitle', 'Professional websites designed to help Nigerian and global businesses showcase products, build rock-solid credibility, and generate paying customers 24/7.', 'Hero Supporting Copy'),
