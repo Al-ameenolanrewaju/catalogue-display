@@ -1,4 +1,4 @@
-# GRIDLINE — Pricing, Maintenance and Delivery Assumptions
+# PageBuilders — Pricing, Maintenance and Delivery Assumptions
 
 **Internal planning document — market snapshot: 20 December 2026.** Prices below are in Nigerian naira. Competitor prices are publicly advertised starting prices, not verified quotations or like-for-like bids.
 
@@ -40,7 +40,7 @@ Unused update time does not roll over. Additional work is quoted before it start
 
 ## 3. Hosting and domain arrangement
 
-Do not bundle hosting/domain costs into the one-time package price by default. The client should own the domain registrar and hosting accounts and pay the provider directly. GRIDLINE may assist with provider selection, DNS, deployment and SSL configuration as part of the agreed setup. Renewal dates and payment responsibility must be recorded in the handover checklist.
+Do not bundle hosting/domain costs into the one-time package price by default. The client should own the domain registrar and hosting accounts and pay the provider directly. PageBuilders may assist with provider selection, DNS, deployment and SSL configuration as part of the agreed setup. Renewal dates and payment responsibility must be recorded in the handover checklist.
 
 ## 4. Competitor market snapshot
 
@@ -61,7 +61,7 @@ Source pages:
 - https://muddyxdigital.com/pricing/
 - https://www.eaglescroft.com.ng/pricing/websites
 
-Interpretation: GRIDLINE's approved ₦30,000–₦80,000 offers are far below these published agency entry points. This is defensible only as a tightly scoped, catalogue-first, template-adapted introductory offer. Avoid describing these prices as custom enterprise development or full e-commerce builds. Reassess after the first 3–5 paid client projects and measure actual delivery hours.
+Interpretation: PageBuilders's approved ₦30,000–₦80,000 offers are far below these published agency entry points. This is defensible only as a tightly scoped, catalogue-first, template-adapted introductory offer. Avoid describing these prices as custom enterprise development or full e-commerce builds. Reassess after the first 3–5 paid client projects and measure actual delivery hours.
 
 ## 5. Initial delivery-hour assumptions
 
