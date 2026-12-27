@@ -1,4 +1,4 @@
-# GRIDLINE — Abuja Prospect Shortlist and Launch Offer
+# PageBuilders — Abuja Prospect Shortlist and Launch Offer
 
 **Research date:** 20 December 2026  
 **Status:** Research only. No business has been contacted. Public contact details should be rechecked before outreach.
@@ -88,7 +88,7 @@ A missing website in search results is not proof that the business has no websit
 
 **Daggash Autos**
 
-Hello Daggash Autos team. I came across your vehicle listings and noticed how much useful detail you share about each car. I work with GRIDLINE, where we build catalogue websites for businesses. I think a dedicated vehicle catalogue could organise your stock by make, model, year and price, with a direct WhatsApp enquiry for each vehicle. Would you be open to seeing a relevant car-catalogue concept?
+Hello Daggash Autos team. I came across your vehicle listings and noticed how much useful detail you share about each car. I work with PageBuilders, where we build catalogue websites for businesses. I think a dedicated vehicle catalogue could organise your stock by make, model, year and price, with a direct WhatsApp enquiry for each vehicle. Would you be open to seeing a relevant car-catalogue concept?
 
 **TeekayWheels**
 
@@ -112,7 +112,7 @@ Hello Xquisite Couture team. I came across your boutique listing and the range o
 
 ## Introductory launch offer
 
-**GRIDLINE Catalogue Website Launch Offer**
+**PageBuilders Catalogue Website Launch Offer**
 
 Use the approved package prices as the launch offer; do not discount them further without reviewing delivery costs.
 
