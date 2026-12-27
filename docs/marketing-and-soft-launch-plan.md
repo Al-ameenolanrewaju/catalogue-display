@@ -81,7 +81,7 @@ Track weekly:
 
 Do not judge the launch only by follower count. Track qualified enquiries and paid projects.
 
-## Brand and channel verification — 21 December 2026
+## GRIDLINE brand and channel verification — 27 December 2026
 
 GRIDLINE is the selected trading brand and gridline.com.ng is the intended website domain. This document does not claim CAC, trademark or domain-ownership clearance. Before public promotion, verify the legal business identity, domain ownership and DNS/SSL, Nigerian trademark position, and distinct social handles. No social account has been created, claimed, or modified during this work.
 
