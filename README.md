@@ -188,6 +188,7 @@ All 6 comprehensive test suites cover:
    - `SECRET_KEY`: A strong random string.
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: (Optional) For persistent cloud image storage.
 5. Click **Apply**. The web service will build using `pip install -r requirements.txt` and start with `gunicorn run:app`.
+   Render checks the service at `/health`.
 
 ---
 

@@ -1,13 +1,16 @@
+import os
 import pytest
 from app import create_app
 from app.config import Config
 from app.extensions import db
 from app.models import (
     AdminUser, WebsiteCategory, WebsiteProject, Package, 
-    AddOn, Enquiry, EnquiryStatus, SiteSetting
+    AddOn, Enquiry, EnquiryStatus, SiteSetting, Testimonial, SiteVisit
 )
 from seeds.seed_data import seed_database
 from app.services.whatsapp import clean_phone_number, generate_whatsapp_message, build_whatsapp_link
+
+ADMIN_TEST_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'AdminSecure2026!')
 
 
 class TestConfig(Config):
@@ -31,6 +34,13 @@ def app():
 @pytest.fixture
 def client(app):
     return app.test_client()
+
+
+def test_health_endpoint(client):
+    response = client.get('/health')
+
+    assert response.status_code == 200
+    assert response.json == {'status': 'ok'}
 
 
 def test_public_routes(client):
@@ -154,7 +164,7 @@ def test_admin_authentication_and_dashboard(client):
     assert b"Invalid username/email or password" in bad_login.data
 
     # Login with correct credentials
-    good_login = client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    good_login = client.post('/admin/login', data={'identity': 'admin', 'password': ADMIN_TEST_PASSWORD}, follow_redirects=True)
     assert good_login.status_code == 200
     assert b"Dashboard Overview" in good_login.data
     assert b"Published Showcases" in good_login.data
@@ -163,7 +173,7 @@ def test_admin_authentication_and_dashboard(client):
 def test_admin_crud_operations(client):
     """Tests administrative CRUD: websites, categories, packages, add-ons, enquiry updates, and settings."""
     # Login first
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': ADMIN_TEST_PASSWORD}, follow_redirects=True)
 
     # 1. Create a new website showcase
     new_website_data = {
@@ -371,7 +381,7 @@ def test_pdf_proposal_generation(client):
     assert res.data.startswith(b'%PDF')
 
     # 2. Admin download
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': ADMIN_TEST_PASSWORD}, follow_redirects=True)
     admin_pdf_res = client.get(f'/admin/enquiries/{enquiry.id}/pdf')
     assert admin_pdf_res.status_code == 200
     assert admin_pdf_res.headers['Content-Type'] == 'application/pdf'
@@ -389,7 +399,7 @@ def test_testimonials_crud_and_rendering(client):
     assert b"Funke Adeleke" in res.data
 
     # 2. Admin login & access testimonials list
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': ADMIN_TEST_PASSWORD}, follow_redirects=True)
     list_res = client.get('/admin/testimonials')
     assert list_res.status_code == 200
     assert b"Client Testimonials &amp; Reviews" in list_res.data
@@ -441,7 +451,7 @@ def test_promo_banner_functionality(client):
     assert b"Special Offer" in res.data
 
     # 2. Admin disables promo banner (checkbox unchecked in browser means key is omitted)
-    client.post('/admin/login', data={'identity': 'admin', 'password': 'AdminSecure2026!'}, follow_redirects=True)
+    client.post('/admin/login', data={'identity': 'admin', 'password': ADMIN_TEST_PASSWORD}, follow_redirects=True)
     settings_data = {
         'brand_name': 'ApexCraft Studios',
         'brand_tagline': 'Turn Browsers Into Buyers',
@@ -462,4 +472,59 @@ def test_promo_banner_functionality(client):
     # 3. Check public site no longer displays banner
     disabled_res = client.get('/')
     assert b"sitePromoBanner" not in disabled_res.data
+
+
+def test_visitation_tracking_and_analytics(client):
+    """Verifies that visitation is automatically logged, classified, tracks country, and displays in admin analytics."""
+    # 1. Simulate mobile visitor from WhatsApp (in Nigeria)
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+        'Referer': 'https://l.whatsapp.com/',
+        'CF-IPCountry': 'NG'
+    }
+    res = client.get('/', headers=headers)
+    assert res.status_code == 200
+    assert '_v_sid' in res.headers.get('Set-Cookie', '')
+
+    # 2. Check that visit was logged with accurate classification and country
+    visit = SiteVisit.query.filter_by(referrer_channel='WhatsApp', country_code='NG').first()
+    assert visit is not None
+    assert visit.device_type == 'Mobile'
+    assert visit.browser == 'Safari'
+    assert visit.country == 'Nigeria'
+    assert visit.country_flag == '🇳🇬'
+
+    # 3. Simulate desktop visitor from United States to cost estimator
+    desk_headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Referer': 'https://www.google.com/',
+        'CF-IPCountry': 'US'
+    }
+    res2 = client.get('/calculator', headers=desk_headers)
+    assert res2.status_code == 200
+
+    calc_visit = SiteVisit.query.filter_by(path='/calculator', country_code='US').first()
+    assert calc_visit is not None
+    assert calc_visit.device_type == 'Desktop'
+    assert calc_visit.browser == 'Chrome'
+    assert calc_visit.country == 'United States'
+    assert calc_visit.country_flag == '🇺🇸'
+
+    # 4. Admin accesses Analytics Dashboard
+    client.post('/admin/login', data={'identity': 'admin', 'password': ADMIN_TEST_PASSWORD}, follow_redirects=True)
+    analytics_res = client.get('/admin/analytics')
+    assert analytics_res.status_code == 200
+    assert b"Traffic &amp; Visitation Intelligence" in analytics_res.data or b"Traffic & Visitation Intelligence" in analytics_res.data
+    assert b"Geographic Visitor Origin" in analytics_res.data
+    assert b"Daily Visitation Trend" in analytics_res.data
+    assert b"Acquisition Channels" in analytics_res.data
+    assert b"Top Visited Pages" in analytics_res.data
+
+    # 5. Export analytics CSV
+    export_res = client.get('/admin/analytics/export?range=30d')
+    assert export_res.status_code == 200
+    assert export_res.mimetype == 'text/csv'
+    assert b"Country" in export_res.data
+    assert b"Path,Page Title,Device Type" in export_res.data
+
 

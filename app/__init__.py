@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template
+from flask import Flask, jsonify, render_template
 from app.config import Config
 from app.extensions import db, migrate, login_manager, csrf
 
@@ -26,6 +26,10 @@ def create_app(config_class=Config):
     # Exempt api blueprint from csrf if desired or needed for json requests
     csrf.exempt(api_bp)
 
+    @app.get('/health')
+    def health():
+        return jsonify(status='ok')
+
     # Custom error handlers
     @app.errorhandler(404)
     def page_not_found(e):
@@ -41,5 +45,20 @@ def create_app(config_class=Config):
         if amount is None or amount == 0:
             return "Custom Quote"
         return f"₦{amount:,.0f}"
+
+    # Self-healing schema migration for visitation tracking columns
+    with app.app_context():
+        try:
+            from sqlalchemy import inspect, text
+            inspector = inspect(db.engine)
+            if 'site_visits' in inspector.get_table_names():
+                existing_cols = [c['name'] for c in inspector.get_columns('site_visits')]
+                if 'country' not in existing_cols:
+                    db.session.execute(text("ALTER TABLE site_visits ADD COLUMN country VARCHAR(64) DEFAULT 'Nigeria'"))
+                if 'country_code' not in existing_cols:
+                    db.session.execute(text("ALTER TABLE site_visits ADD COLUMN country_code VARCHAR(8) DEFAULT 'NG'"))
+                db.session.commit()
+        except Exception:
+            db.session.rollback()
 
     return app

@@ -2,6 +2,7 @@ services:
   - type: web
     name: website-sales-catalogue
     env: python
+    healthCheckPath: /health
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn run:app
     envVars:

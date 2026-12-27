@@ -2,7 +2,7 @@ import os
 from app.extensions import db
 from app.models import (
     AdminUser, WebsiteCategory, WebsiteProject, WebsiteImage, 
-    ProjectFeature, Package, PackageFeature, AddOn, SiteSetting, Testimonial
+    ProjectFeature, Package, PackageFeature, AddOn, SiteSetting, Testimonial, SiteVisit
 )
 
 
@@ -467,6 +467,41 @@ def seed_database():
                 display_order=order
             )
             db.session.add(t)
+
+    # 7. Sample Visitation Data (if table is fresh)
+    if SiteVisit.query.count() == 0:
+        from datetime import datetime, timedelta, timezone
+        now = datetime.now(timezone.utc)
+        sample_traffic = [
+            ('/', 'Home Page', 'Mobile', 'Safari', 'WhatsApp', 'Nigeria', 'NG', 0, 1),
+            ('/catalogue', 'Showroom Catalogue', 'Mobile', 'Chrome', 'WhatsApp', 'Nigeria', 'NG', 0, 2),
+            ('/calculator', 'Project Cost Estimator', 'Desktop', 'Chrome', 'Google Search', 'United States', 'US', 0, 3),
+            ('/packages', 'Packages & Pricing', 'Desktop', 'Edge', 'Direct', 'United Kingdom', 'GB', 1, 4),
+            ('/', 'Home Page', 'Desktop', 'Chrome', 'Google Search', 'Nigeria', 'NG', 1, 5),
+            ('/contact', 'Contact & Consultation', 'Mobile', 'Chrome', 'WhatsApp', 'Nigeria', 'NG', 1, 6),
+            ('/calculator', 'Project Cost Estimator', 'Mobile', 'Safari', 'Instagram', 'Canada', 'CA', 2, 7),
+            ('/catalogue', 'Showroom Catalogue', 'Desktop', 'Chrome', 'Direct', 'Nigeria', 'NG', 2, 8),
+            ('/', 'Home Page', 'Tablet', 'Safari', 'Google Search', 'Ghana', 'GH', 3, 9),
+            ('/packages', 'Packages & Pricing', 'Mobile', 'Chrome', 'WhatsApp', 'Nigeria', 'NG', 3, 10),
+            ('/catalogue', 'Showroom Catalogue', 'Mobile', 'Safari', 'WhatsApp', 'Nigeria', 'NG', 4, 11),
+            ('/', 'Home Page', 'Desktop', 'Firefox', 'Direct', 'United States', 'US', 4, 12),
+            ('/calculator', 'Project Cost Estimator', 'Desktop', 'Chrome', 'Google Search', 'Nigeria', 'NG', 5, 13),
+            ('/', 'Home Page', 'Mobile', 'Chrome', 'WhatsApp', 'Nigeria', 'NG', 6, 14),
+        ]
+        for path, title, dev, browser, channel, country, country_code, days_ago, session_idx in sample_traffic:
+            visit_time = now - timedelta(days=days_ago, hours=session_idx * 2)
+            v = SiteVisit(
+                session_id=f"seed-session-{session_idx}",
+                path=path,
+                page_title=title,
+                device_type=dev,
+                browser=browser,
+                referrer_channel=channel,
+                country=country,
+                country_code=country_code,
+                created_at=visit_time
+            )
+            db.session.add(v)
 
     db.session.commit()
     print("Database successfully populated with rich catalogue seed data.")

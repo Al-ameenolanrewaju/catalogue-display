@@ -1,5 +1,7 @@
+import io
+import csv
 from datetime import datetime, timezone
-from flask import Blueprint, render_template, redirect, url_for, flash, request, abort, send_file
+from flask import Blueprint, render_template, redirect, url_for, flash, request, abort, send_file, Response
 from flask_login import login_user, logout_user, login_required, current_user
 from sqlalchemy import or_
 
@@ -14,7 +16,7 @@ from app.blueprints.admin.forms import (
     PackageForm, AddOnForm, EnquiryStatusForm, 
     EnquiryNoteForm, SiteSettingsForm, TestimonialForm
 )
-from app.services.analytics_service import get_dashboard_metrics
+from app.services.analytics_service import get_dashboard_metrics, get_visitation_analytics
 from app.services.storage import save_image_file
 from app.services.whatsapp import clean_phone_number
 from app.services.pdf_service import generate_enquiry_pdf
@@ -61,11 +63,65 @@ def dashboard():
     metrics = get_dashboard_metrics()
     recent_enquiries = Enquiry.query.order_by(Enquiry.created_at.desc()).limit(8).all()
     recent_projects = WebsiteProject.query.order_by(WebsiteProject.created_at.desc()).limit(5).all()
+    recent_visits = get_visitation_analytics(days=7)['recent_visits'][:6]
     return render_template(
         'admin/dashboard.html',
         metrics=metrics,
         recent_enquiries=recent_enquiries,
-        recent_projects=recent_projects
+        recent_projects=recent_projects,
+        recent_visits=recent_visits
+    )
+
+
+# ==========================================
+# TRAFFIC & VISITATION ANALYTICS
+# ==========================================
+
+@admin_bp.route('/analytics')
+@login_required
+def analytics():
+    timeframe = request.args.get('range', '30d')
+    days_map = {'7d': 7, '14d': 14, '30d': 30, 'all': 0}
+    days = days_map.get(timeframe, 30)
+
+    stats = get_visitation_analytics(days=days)
+    return render_template(
+        'admin/analytics/index.html',
+        stats=stats,
+        current_range=timeframe
+    )
+
+
+@admin_bp.route('/analytics/export')
+@login_required
+def analytics_export():
+    timeframe = request.args.get('range', '30d')
+    days_map = {'7d': 7, '14d': 14, '30d': 30, 'all': 0}
+    days = days_map.get(timeframe, 30)
+
+    stats = get_visitation_analytics(days=days)
+    
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(['Path', 'Page Title', 'Device Type', 'Browser', 'Country', 'Referrer Channel', 'Timestamp (UTC)', 'IP Hash'])
+
+    for v in stats['recent_visits']:
+        writer.writerow([
+            v['path'],
+            v['title'],
+            v['device_type'],
+            v['browser'],
+            v['country'],
+            v['referrer_channel'],
+            v['created_at'].strftime('%Y-%m-%d %H:%M:%S') if hasattr(v['created_at'], 'strftime') else str(v['created_at']),
+            v['ip_short']
+        ])
+
+    output.seek(0)
+    return Response(
+        output.getvalue(),
+        mimetype='text/csv',
+        headers={'Content-Disposition': f'attachment;filename=visitation_analytics_{timeframe}.csv'}
     )
 
 

@@ -6,7 +6,7 @@ from app.models import (
     WebsiteProject, WebsiteCategory, Package, AddOn,
     Enquiry, EnquiryAddOn, EnquiryStatus, SiteSetting, Testimonial
 )
-from app.services.analytics_service import record_project_view
+from app.services.analytics_service import record_project_view, record_site_visit
 from app.services.whatsapp import build_whatsapp_link, generate_whatsapp_message
 from app.services.email_service import send_admin_enquiry_alert, send_client_confirmation_email
 from app.services.pdf_service import generate_enquiry_pdf
@@ -430,3 +430,58 @@ def enquiry_pdf(reference_code):
         download_name=f"Proposal_{enquiry.reference_code}.pdf",
         mimetype='application/pdf'
     )
+
+
+@public_bp.after_request
+def track_visitation(response):
+    """
+    Logs visitor requests automatically for analytics and attaches session cookie.
+    Only tracks GET requests with successful (2xx/3xx) status codes.
+    Excludes static files, admin routes, and file downloads.
+    """
+    try:
+        if request.method != 'GET':
+            return response
+
+        path = request.path
+        if any(path.startswith(p) for p in ['/static', '/api', '/admin']) or any(path.endswith(ext) for ext in ['.pdf', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.js', '.css', '.map']):
+            return response
+
+        if response.status_code >= 400:
+            return response
+
+        page_title = 'Page'
+        project_id = None
+        if path == '/':
+            page_title = 'Home Page'
+        elif path == '/catalogue':
+            page_title = 'Showroom Catalogue'
+        elif path == '/packages':
+            page_title = 'Packages & Pricing'
+        elif path == '/calculator':
+            page_title = 'Project Cost Estimator'
+        elif path in ['/contact', '/enquire']:
+            page_title = 'Contact & Consultation'
+        elif path.startswith('/preview/'):
+            slug = path.split('/preview/')[-1]
+            page_title = f"Live Demo: {slug.replace('-', ' ').title()}"
+        elif path.startswith('/showcase/'):
+            return response
+        elif '/confirm/' in path:
+            page_title = 'Enquiry Confirmation'
+
+        session_id = record_site_visit(path=path, page_title=page_title, project_id=project_id)
+
+        if not request.cookies.get('_v_sid') and session_id:
+            response.set_cookie(
+                '_v_sid',
+                session_id,
+                max_age=60 * 60 * 24 * 365,
+                httponly=True,
+                samesite='Lax'
+            )
+    except Exception:
+        pass
+
+    return response
+

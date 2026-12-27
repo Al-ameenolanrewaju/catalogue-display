@@ -16,32 +16,56 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
   
   <style>
-    /* Stripe & Vercel Style Clean SaaS Theme */
+    /* ========================================================
+       ApexCraft Studio OS - Bespoke High-Density SaaS System
+       ======================================================== */
     :root {
-      --saas-bg: #F8FAFC;
-      --saas-sidebar-bg: #FFFFFF;
-      --saas-card-bg: #FFFFFF;
-      --saas-border: #E2E8F0;
-      --saas-text-heading: #0F172A;
-      --saas-text-body: #334155;
-      --saas-text-muted: #64748B;
-      --saas-primary: #0F172A;
-      --saas-accent: #D97706;
-      --saas-accent-bg: #FEF3C7;
+      --studio-bg: #F8FAFC;
+      --studio-sidebar-bg: #FFFFFF;
+      --studio-card-bg: #FFFFFF;
+      --studio-border: #E2E8F0;
+      --studio-border-subtle: #EDF2F7;
+      --studio-heading: #0F172A;
+      --studio-body: #334155;
+      --studio-muted: #64748B;
+      --studio-gold: #D97706;
+      --studio-gold-glow: rgba(217, 119, 6, 0.12);
+      --studio-obsidian: #090D16;
     }
 
     body {
-      background-color: var(--saas-bg);
+      background-color: var(--studio-bg);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--saas-text-body);
+      font-size: 13px !important;
+      line-height: 1.5;
+      color: var(--studio-body);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Light Clean Sidebar */
+    /* Headings Scale - Crisp & High-Density */
+    h1, .h1 { font-size: 1.35rem !important; font-weight: 700; letter-spacing: -0.02em; color: var(--studio-heading); }
+    h2, .h2 { font-size: 1.2rem !important; font-weight: 700; letter-spacing: -0.02em; color: var(--studio-heading); }
+    h3, .h3 { font-size: 1.05rem !important; font-weight: 600; letter-spacing: -0.015em; color: var(--studio-heading); }
+    h4, .h4 { font-size: 0.95rem !important; font-weight: 700; letter-spacing: -0.01em; color: var(--studio-heading); }
+    h5, .h5 { font-size: 0.88rem !important; font-weight: 600; color: var(--studio-heading); }
+    h6, .h6 { font-size: 0.78rem !important; font-weight: 700; letter-spacing: 0.02em; color: var(--studio-heading); }
+
+    /* Compact Metric Counters (Fixes cartoonish text) */
+    .display-6, .saas-stat-number, .stat-value {
+      font-size: 1.45rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.03em !important;
+      line-height: 1.15 !important;
+      color: var(--studio-heading);
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Bespoke Clean Sidebar */
     .saas-sidebar {
-      width: 260px;
-      background-color: var(--saas-sidebar-bg);
-      border-right: 1px solid var(--saas-border);
+      width: 235px;
+      background-color: var(--studio-sidebar-bg);
+      border-right: 1px solid var(--studio-border);
       display: flex;
       flex-direction: column;
       position: sticky;
@@ -53,61 +77,62 @@
     .saas-sidebar-scroll {
       overflow-y: auto;
       flex: 1;
-      padding: 1rem 0.75rem;
+      padding: 0.75rem 0.65rem;
     }
 
     .saas-section-label {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #94A3B8;
-      padding: 0.75rem 0.75rem 0.35rem;
-      margin-top: 0.35rem;
+      padding: 0.6rem 0.65rem 0.25rem;
+      margin-top: 0.25rem;
     }
 
     .saas-nav-link {
-      color: var(--saas-text-body);
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
+      color: #475569;
+      padding: 0.42rem 0.65rem;
+      border-radius: 6px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       font-weight: 500;
-      font-size: 0.88rem;
-      transition: all 0.15s ease-in-out;
+      font-size: 0.8rem;
+      transition: all 0.12s ease-in-out;
       margin-bottom: 2px;
+      position: relative;
     }
 
     .saas-nav-link i {
-      font-size: 1.1rem;
-      color: var(--saas-text-muted);
-      transition: color 0.15s ease;
+      font-size: 0.95rem;
+      color: #64748B;
+      transition: color 0.12s ease;
     }
 
     .saas-nav-link:hover {
       background-color: #F1F5F9;
-      color: var(--saas-text-heading);
+      color: var(--studio-heading);
     }
     .saas-nav-link:hover i {
-      color: var(--saas-text-heading);
+      color: var(--studio-heading);
     }
 
     .saas-nav-link.active {
       background-color: #0F172A;
       color: #FFFFFF !important;
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
     }
     .saas-nav-link.active i {
-      color: #FBBF24 !important;
+      color: #F59E0B !important;
     }
 
     /* Main Content Wrapper */
     .saas-main {
       flex: 1;
-      background-color: var(--saas-bg);
+      background-color: var(--studio-bg);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -116,66 +141,127 @@
 
     /* Clean Sticky Topbar */
     .saas-topbar {
-      height: 64px;
+      height: 52px;
       background: #FFFFFF;
-      border-bottom: 1px solid var(--saas-border);
+      border-bottom: 1px solid var(--studio-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 2rem;
+      padding: 0 1.5rem;
       position: sticky;
       top: 0;
       z-index: 1010;
     }
 
     /* Cards */
-    .saas-card {
+    .saas-card, .admin-card {
       background: #FFFFFF;
-      border: 1px solid var(--saas-border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      border: 1px solid var(--studio-border);
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
     }
-    .saas-card:hover {
-      box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.06);
+    .saas-card:hover, .admin-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
     }
 
+    /* Stat Icons - Smaller & Sharp */
     .saas-stat-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 0.95rem;
     }
 
-    /* Subtle breadcrumbs / pills */
-    .saas-pill {
-      font-size: 0.72rem;
+    /* Tables - High Density & Compact */
+    .table {
+      font-size: 0.8rem;
+    }
+    .table > :not(caption) > * > * {
+      padding: 0.55rem 0.8rem;
+    }
+    .table th {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748B;
+      background-color: #F8FAFC !important;
+      border-bottom: 1px solid var(--studio-border) !important;
+    }
+
+    /* Badges & Pills */
+    .badge {
+      font-size: 0.67rem !important;
       font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+    .saas-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
       border-radius: 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 6px;
+    }
+    .btn-sm {
+      font-size: 0.75rem;
+      padding: 0.28rem 0.65rem;
+    }
+
+    /* Subtle Utility Overrides */
+    .rounded-4 { border-radius: 10px !important; }
+    .border-subtle { border-color: var(--studio-border) !important; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important; }
+
+    /* Live Pulsing Dot */
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #10B981;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: livePulse 2s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
   </style>
   {% block extra_head %}{% endblock %}
 </head>
 <body class="d-flex">
 
-  <!-- Light Clean Sidebar (Stripe/Vercel Aesthetic) -->
+  <!-- Bespoke Studio Sidebar -->
   <aside class="saas-sidebar d-none d-lg-flex flex-column flex-shrink-0">
     <!-- Brand Header -->
-    <div class="px-4 py-3 border-bottom border-light-subtle d-flex align-items-center justify-content-between" style="height: 64px;">
+    <div class="px-3 py-2 border-bottom border-light-subtle d-flex align-items-center justify-content-between" style="height: 52px;">
       <a href="{{ url_for('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none">
-        <div class="bg-dark text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 32px; height: 32px;">
+        <div class="bg-dark text-white rounded-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 28px; height: 28px;">
           <i class="bi bi-layers-half text-warning fs-6"></i>
         </div>
         <div>
-          <span class="font-heading fw-bold fs-6 text-dark tracking-tight lh-1 d-block">{{ brand_name }}</span>
-          <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.06em;">ADMIN PORTAL</span>
+          <span class="font-heading fw-bold text-dark lh-1 d-block" style="font-size: 0.85rem; letter-spacing: -0.01em;">{{ brand_name }}</span>
+          <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.62rem; letter-spacing: 0.06em;">Control Hub</span>
         </div>
       </a>
-      <span class="badge bg-success-subtle text-success border border-success-subtle saas-pill">Active</span>
+      <span class="badge bg-success-subtle text-success border border-success-subtle saas-pill d-inline-flex align-items-center gap-1">
+        <span class="live-dot"></span>
+        <span style="font-size: 0.65rem;">Cloud</span>
+      </span>
     </div>
 
     <!-- Navigation Scroll -->
@@ -184,6 +270,11 @@
       <a href="{{ url_for('admin.dashboard') }}" class="saas-nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
         <i class="bi bi-grid-1x2"></i>
         <span>Dashboard</span>
+      </a>
+      <a href="{{ url_for('admin.analytics') }}" class="saas-nav-link {% if 'analytics' in request.endpoint %}active{% endif %}">
+        <i class="bi bi-bar-chart-line"></i>
+        <span>Traffic &amp; Visitation</span>
+        <span class="badge bg-info-subtle text-info border border-info-subtle ms-auto" style="font-size: 0.62rem;">Live</span>
       </a>
       <a href="{{ url_for('admin.enquiries_list') }}" class="saas-nav-link {% if 'enquiries' in request.endpoint %}active{% endif %}">
         <i class="bi bi-inbox"></i>
@@ -222,24 +313,24 @@
     </div>
 
     <!-- Sidebar Bottom Profile -->
-    <div class="p-3 border-top border-light-subtle bg-light bg-opacity-50">
+    <div class="p-2.5 px-3 border-top border-light-subtle bg-light bg-opacity-40">
       <div class="d-flex align-items-center justify-content-between mb-2">
         <div class="d-flex align-items-center gap-2">
-          <div class="rounded-circle bg-dark text-white fw-bold d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-size: 0.8rem;">
+          <div class="rounded-circle bg-dark text-white fw-bold d-flex align-items-center justify-content-center" style="width: 26px; height: 26px; font-size: 0.72rem;">
             {{ current_user.username[:1].upper() if current_user.is_authenticated else 'A' }}
           </div>
-          <div class="text-truncate" style="max-width: 130px;">
-            <div class="text-dark small fw-bold lh-1">{{ current_user.username if current_user.is_authenticated else 'Administrator' }}</div>
-            <span class="text-muted" style="font-size: 0.7rem;">Super Admin</span>
+          <div class="text-truncate" style="max-width: 120px;">
+            <div class="text-dark small fw-bold lh-1" style="font-size: 0.76rem;">{{ current_user.username if current_user.is_authenticated else 'Administrator' }}</div>
+            <span class="text-muted" style="font-size: 0.65rem;">Super Admin</span>
           </div>
         </div>
-        <a href="{{ url_for('admin.logout') }}" class="btn btn-sm btn-outline-danger border-0 p-1" title="Sign Out">
-          <i class="bi bi-box-arrow-right fs-5"></i>
+        <a href="{{ url_for('admin.logout') }}" class="btn btn-sm btn-outline-danger border-0 p-1" title="Sign Out" style="font-size: 0.8rem;">
+          <i class="bi bi-box-arrow-right"></i>
         </a>
       </div>
-      <a href="{{ url_for('public.index') }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100 bg-white d-flex align-items-center justify-content-center gap-2 py-1 text-dark" style="font-size: 0.78rem;">
-        <i class="bi bi-box-arrow-up-right"></i>
-        <span>View Public Showroom</span>
+      <a href="{{ url_for('public.index') }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100 bg-white d-flex align-items-center justify-content-center gap-1.5 py-1 text-dark" style="font-size: 0.74rem;">
+        <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i>
+        <span>Public Showroom</span>
       </a>
     </div>
   </aside>
@@ -248,51 +339,56 @@
   <div class="saas-main">
     <!-- Clean Topbar -->
     <header class="saas-topbar">
-      <div class="d-flex align-items-center gap-3">
-        <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar">
-          <i class="bi bi-list fs-5"></i>
+      <div class="d-flex align-items-center gap-2.5">
+        <button class="btn btn-sm btn-outline-secondary d-lg-none py-1 px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar">
+          <i class="bi bi-list fs-6"></i>
         </button>
         <div>
-          <h5 class="fw-bold font-heading text-dark mb-0">{% block page_title %}Administration{% endblock %}</h5>
+          <h5 class="fw-bold font-heading text-dark mb-0" style="font-size: 0.88rem;">{% block page_title %}Administration{% endblock %}</h5>
         </div>
       </div>
 
-      <div class="d-flex align-items-center gap-2 gap-sm-3">
-        <a href="{{ url_for('public.index') }}" target="_blank" class="btn btn-sm btn-outline-secondary d-none d-md-inline-flex align-items-center gap-1 border bg-white text-dark">
-          <i class="bi bi-eye"></i> View Showroom
+      <div class="d-flex align-items-center gap-2">
+        <span class="d-none d-md-inline-flex align-items-center gap-1 text-muted px-2 py-1 rounded bg-light border" style="font-size: 0.7rem;">
+          <i class="bi bi-database-check text-success"></i>
+          <span>Live Cloud Sync</span>
+        </span>
+        <a href="{{ url_for('public.index') }}" target="_blank" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1 border bg-white text-dark py-1 px-2.5">
+          <i class="bi bi-eye"></i> Showroom
         </a>
-        <a href="{{ url_for('admin.website_create') }}" class="btn btn-sm btn-dark d-inline-flex align-items-center gap-1 shadow-sm px-3">
+        <a href="{{ url_for('admin.website_create') }}" class="btn btn-sm btn-dark d-inline-flex align-items-center gap-1 shadow-sm py-1 px-2.5">
           <i class="bi bi-plus-lg"></i> <span>Add Showcase</span>
         </a>
         <div class="dropdown">
-          <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2 border bg-white" type="button" data-bs-toggle="dropdown">
+          <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1.5 border bg-white py-1 px-2.5" type="button" data-bs-toggle="dropdown">
             <i class="bi bi-person-circle"></i>
             <span class="d-none d-sm-inline">{{ current_user.username if current_user.is_authenticated else 'Admin' }}</span>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow-sm border">
-            <li><a class="dropdown-item" href="{{ url_for('admin.settings') }}"><i class="bi bi-sliders me-2"></i> Brand Settings</a></li>
-            <li><a class="dropdown-item" href="{{ url_for('public.index') }}" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i> Public Showroom</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="{{ url_for('admin.logout') }}"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</a></li>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border" style="font-size: 0.8rem;">
+            <li><a class="dropdown-item py-1.5" href="{{ url_for('admin.settings') }}"><i class="bi bi-sliders me-2"></i> Brand Settings</a></li>
+            <li><a class="dropdown-item py-1.5" href="{{ url_for('public.index') }}" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i> Public Showroom</a></li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><a class="dropdown-item text-danger py-1.5" href="{{ url_for('admin.logout') }}"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</a></li>
           </ul>
         </div>
       </div>
     </header>
 
     <!-- Offcanvas for Mobile Sidebar -->
-    <div class="offcanvas offcanvas-start bg-white border-end" tabindex="-1" id="adminMobileSidebar" style="width: 280px;">
-      <div class="offcanvas-header border-bottom px-4 py-3">
+    <div class="offcanvas offcanvas-start bg-white border-end" tabindex="-1" id="adminMobileSidebar" style="width: 250px;">
+      <div class="offcanvas-header border-bottom px-3 py-2.5">
         <div class="d-flex align-items-center gap-2">
-          <div class="bg-dark text-white rounded-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-            <i class="bi bi-layers-half text-warning"></i>
+          <div class="bg-dark text-white rounded-2 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+            <i class="bi bi-layers-half text-warning fs-6"></i>
           </div>
-          <h6 class="offcanvas-title font-heading text-dark fw-bold mb-0">{{ brand_name }} Admin</h6>
+          <h6 class="offcanvas-title font-heading text-dark fw-bold mb-0" style="font-size: 0.82rem;">{{ brand_name }} Admin</h6>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
       </div>
-      <div class="offcanvas-body p-3">
+      <div class="offcanvas-body p-2.5">
         <nav class="d-flex flex-column gap-1">
           <a href="{{ url_for('admin.dashboard') }}" class="saas-nav-link"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+          <a href="{{ url_for('admin.analytics') }}" class="saas-nav-link"><i class="bi bi-bar-chart-line"></i> Traffic &amp; Visitation</a>
           <a href="{{ url_for('admin.enquiries_list') }}" class="saas-nav-link"><i class="bi bi-inbox"></i> Client Enquiries</a>
           <a href="{{ url_for('admin.websites_list') }}" class="saas-nav-link"><i class="bi bi-display"></i> Website Showcases</a>
           <a href="{{ url_for('admin.categories_index') }}" class="saas-nav-link"><i class="bi bi-tag"></i> Categories</a>
@@ -300,7 +396,7 @@
           <a href="{{ url_for('admin.addons_index') }}" class="saas-nav-link"><i class="bi bi-puzzle"></i> Add-ons</a>
           <a href="{{ url_for('admin.testimonials_list') }}" class="saas-nav-link"><i class="bi bi-chat-heart"></i> Testimonials</a>
           <a href="{{ url_for('admin.settings') }}" class="saas-nav-link"><i class="bi bi-sliders"></i> Settings</a>
-          <hr class="border-secondary-subtle my-3">
+          <hr class="border-secondary-subtle my-2">
           <a href="{{ url_for('public.index') }}" target="_blank" class="saas-nav-link text-muted"><i class="bi bi-box-arrow-up-right"></i> View Public Site</a>
           <a href="{{ url_for('admin.logout') }}" class="saas-nav-link text-danger"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
         </nav>
@@ -308,13 +404,13 @@
     </div>
 
     <!-- Flash Messages -->
-    <div class="container-fluid px-4 px-xl-5 mt-3">
+    <div class="container-fluid px-3 px-xl-4 mt-2.5">
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
           {% for category, message in messages %}
-            <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show rounded-3 shadow-sm border" role="alert">
+            <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show rounded-2 shadow-sm border py-2 px-3 small" role="alert">
               {{ message }}
-              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
           {% endfor %}
         {% endif %}
@@ -322,7 +418,7 @@
     </div>
 
     <!-- Admin Body -->
-    <div class="container-fluid px-4 px-xl-5 py-4 flex-grow-1">
+    <div class="container-fluid px-3 px-xl-4 py-3 flex-grow-1">
       {% block content %}{% endblock %}
     </div>
   </div>
