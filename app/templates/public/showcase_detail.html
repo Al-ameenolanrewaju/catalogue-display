@@ -100,7 +100,7 @@
               <i class="bi bi-play-circle-fill text-warning"></i>
               <span id="liveDemoBtnText">Live Interactive View</span>
             </button>
-            <a href="{{ project.live_demo_url }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Open external live demo in new tab">
+            <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary" title="Open external live demo in new tab">
               <i class="bi bi-box-arrow-up-right"></i>
             </a>
             {% endif %}
@@ -136,7 +136,7 @@
             <div id="deviceScreenViewport" class="position-relative overflow-hidden bg-white" style="min-height: 480px;">
               <img id="mainShowcaseImage" src="{{ project.primary_image_url }}" alt="{{ project.title }}" class="w-100 d-block" style="object-fit: cover;">
               {% if project.live_demo_url %}
-              <iframe id="liveDemoIframe" src="" class="w-100 h-100 border-0 position-absolute top-0 start-0 d-none" style="min-height: 600px;" loading="lazy"></iframe>
+              <iframe id="liveDemoIframe" src="about:blank" data-demo-url="{{ project.live_demo_url }}" title="{{ project.title }} interactive live demo" class="w-100 h-100 border-0 position-absolute top-0 start-0 d-none" style="min-height: 600px;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
               {% endif %}
             </div>
           </div>
