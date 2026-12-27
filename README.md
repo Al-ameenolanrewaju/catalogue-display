@@ -47,7 +47,7 @@ A high-converting, standalone website sales catalogue and digital showroom desig
   - Unique enquiry reference code generation (e.g. `ENQ-2026-XXXX`).
   - Instant redirection to confirmation screen with a pre-formatted click-to-chat WhatsApp button:
     ```
-    👋 *New Website Enquiry - PageBuilders*
+    👋 *New Website Enquiry - GRIDLINE*
     📋 *Reference:* #ENQ-2026-XXXX
     👤 *Client Name:* Emeka Adeleke
     🏢 *Business:* Luxe Atelier
