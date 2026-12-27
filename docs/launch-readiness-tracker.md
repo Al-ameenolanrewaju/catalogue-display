@@ -1,6 +1,6 @@
 # GRIDLINE — Launch Readiness Tracker
 
-**Last reviewed:** 20 December 2026  
+**Last reviewed:** 27 December 2026  
 **Release rule:** Do not merge or deploy the catalogue website or the sample storefronts until all required launch gates below are complete and explicitly approved.
 
 ## Roadmap status
