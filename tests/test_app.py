@@ -669,3 +669,30 @@ def test_visitation_tracking_and_analytics(client):
     assert b"Path,Page Title,Device Type" in export_res.data
 
 
+
+
+
+def test_admin_website_form_displays_all_validation_errors(client):
+    """Invalid website submissions explain every validation failure to the admin."""
+    client.post('/admin/login', data={
+        'identity': 'admin',
+        'password': ADMIN_TEST_PASSWORD
+    }, follow_redirects=True)
+
+    response = client.post('/admin/websites/new', data={
+        'title': 'Validation Test Showcase',
+        'category_id': '1',
+        'intended_business_type': 'Retail Business',
+        'short_description': '',
+        'full_description': 'A complete description for this test project.',
+        'live_demo_url': 'not-a-valid-url',
+        'primary_image_url': '',
+        'gallery_image_urls': ''
+    })
+
+    assert response.status_code == 200
+    assert b'Please correct the following errors before saving:' in response.data
+    assert b'Short Description:' in response.data
+    assert b'Live Demo URL:' in response.data
+    assert b'Invalid URL' in response.data
+    assert WebsiteProject.query.filter_by(title='Validation Test Showcase').first() is None
