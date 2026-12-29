@@ -4,7 +4,25 @@ from wtforms import (
     StringField, PasswordField, BooleanField, SubmitField, 
     TextAreaField, DecimalField, IntegerField, SelectField
 )
-from wtforms.validators import DataRequired, Email, Length, Optional, URL, NumberRange
+from wtforms.validators import DataRequired, Email, Length, Optional, URL, NumberRange, ValidationError
+from urllib.parse import urlsplit
+
+
+def validate_http_url(form, field):
+    """Accept public HTTP(S) URLs without WTForms URL's overly strict TLD parsing."""
+    value = (field.data or '').strip()
+    if not value:
+        return
+    try:
+        parsed = urlsplit(value)
+        hostname = parsed.hostname
+        # Accessing .port also validates malformed port values.
+        parsed.port
+    except ValueError:
+        raise ValidationError('Enter a valid HTTP or HTTPS URL.')
+    if (parsed.scheme.lower() not in ('http', 'https') or not hostname
+            or any(char.isspace() for char in value)):
+        raise ValidationError('Enter a valid HTTP or HTTPS URL.')
 
 
 class LoginForm(FlaskForm):
@@ -29,7 +47,8 @@ class WebsiteProjectForm(FlaskForm):
                                          description='e.g., Luxury Boutique, Electronics Retailer, Law Firm')
     short_description = StringField('Short Description', validators=[DataRequired(), Length(max=255)])
     full_description = TextAreaField('Detailed Description', validators=[DataRequired()])
-    live_demo_url = StringField('Live Demo URL', validators=[Optional(), URL()])
+    live_demo_url = StringField('Live Demo URL', filters=[lambda value: value.strip() if value else value],
+                                validators=[Optional(), validate_http_url])
     features = TextAreaField('Included Features (one per line)', validators=[Optional()],
                              description='e.g., WhatsApp Ordering\nAutomated Inventory\nMobile Responsive')
     primary_image_file = FileField('Upload Primary Screenshot', validators=[
