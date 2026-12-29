@@ -696,3 +696,28 @@ def test_admin_website_form_displays_all_validation_errors(client):
     assert b'Live Demo URL:' in response.data
     assert b'Invalid URL' in response.data
     assert WebsiteProject.query.filter_by(title='Validation Test Showcase').first() is None
+
+
+
+def test_admin_accepts_valid_multilevel_live_demo_domain(client):
+    """A valid HTTPS URL on a .com.ng domain must pass live demo validation."""
+    client.post('/admin/login', data={
+        'identity': 'admin',
+        'password': ADMIN_TEST_PASSWORD
+    }, follow_redirects=True)
+
+    response = client.post('/admin/websites/new', data={
+        'title': 'Valid Demo URL Test',
+        'category_id': '1',
+        'intended_business_type': 'Logistics Business',
+        'short_description': 'A valid demo URL validation test.',
+        'full_description': 'A complete description for this test project.',
+        'live_demo_url': 'https://afrigen.com.ng',
+        'primary_image_url': '',
+        'gallery_image_urls': ''
+    })
+
+    assert response.status_code in (302, 303)
+    project = WebsiteProject.query.filter_by(title='Valid Demo URL Test').first()
+    assert project is not None
+    assert project.live_demo_url == 'https://afrigen.com.ng'
