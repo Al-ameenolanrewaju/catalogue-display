@@ -21,6 +21,19 @@
       <form method="POST" enctype="multipart/form-data">
         {{ form.hidden_tag() }}
 
+        {% if form.errors %}
+        <div class="alert alert-danger mb-4" role="alert" aria-labelledby="formErrorHeading">
+          <strong id="formErrorHeading">Please correct the following errors before saving:</strong>
+          <ul class="mb-0 mt-2">
+            {% for field_name, errors in form.errors.items() %}
+              {% for error in errors %}
+              <li>{{ form[field_name].label.text if form[field_name] is defined else field_name }}: {{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
         <div class="row g-3 mb-4">
           <div class="col-md-8">
             <label class="form-label small fw-bold text-charcoal">{{ form.title.label.text }} <span class="text-danger">*</span></label>
@@ -41,16 +54,19 @@
           <div class="col-12">
             <label class="form-label small fw-bold text-charcoal">{{ form.short_description.label.text }} <span class="text-danger">*</span></label>
             {{ form.short_description(class="form-control", placeholder="Concise summary for cards & previews...") }}
+            {% for error in form.short_description.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
           </div>
 
           <div class="col-12">
             <label class="form-label small fw-bold text-charcoal">{{ form.full_description.label.text }} <span class="text-danger">*</span></label>
             {{ form.full_description(class="form-control", rows="5", placeholder="Detailed explanation of the website concept, value proposition, and customer journey...") }}
+            {% for error in form.full_description.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
           </div>
 
           <div class="col-12">
             <label class="form-label small fw-bold text-charcoal">{{ form.live_demo_url.label.text }}</label>
             {{ form.live_demo_url(class="form-control", placeholder="https://demo-website.com") }}
+            {% for error in form.live_demo_url.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             <small class="text-muted">Working link that will be loaded in the interactive live preview frame.</small>
             <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
               <button type="button" id="checkDemoUrl" class="btn btn-outline-primary btn-sm">Check demo URL</button>
@@ -62,6 +78,7 @@
           <div class="col-12">
             <label class="form-label small fw-bold text-charcoal">{{ form.features.label.text }}</label>
             {{ form.features(class="form-control font-monospace small", rows="5") }}
+            {% for error in form.features.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             <small class="text-muted">{{ form.features.description }}</small>
           </div>
         </div>
@@ -72,17 +89,20 @@
           <div class="col-md-6">
             <label class="form-label small fw-bold text-charcoal">{{ form.primary_image_file.label.text }}</label>
             {{ form.primary_image_file(class="form-control") }}
+            {% for error in form.primary_image_file.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             <small class="text-muted">Upload file (PNG, JPG, WEBP). Stored persistently.</small>
           </div>
           <div class="col-md-6">
             <label class="form-label small fw-bold text-charcoal">{{ form.primary_image_url.label.text }}</label>
             {{ form.primary_image_url(class="form-control", placeholder="https://images.unsplash.com/...") }}
+            {% for error in form.primary_image_url.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             <small class="text-muted">{{ form.primary_image_url.description }}</small>
           </div>
 
           <div class="col-12">
             <label class="form-label small fw-bold text-charcoal">{{ form.gallery_image_urls.label.text }}</label>
             {{ form.gallery_image_urls(class="form-control font-monospace small", rows="3", placeholder="https://image1.jpg\nhttps://image2.jpg") }}
+            {% for error in form.gallery_image_urls.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
           </div>
         </div>
 
